@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Analysis | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(40,120,165,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #526978;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2878A5;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .page-header {
+            padding: 45px 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 13px;
+            background: rgba(84,169,154,0.13);
+            color: #327e73;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .page-header h1 {
+            font-size: clamp(27px, 4vw, 37px);
+        }
+
+        .page-header p {
+            color: #748493;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .download-btn {
+            border: none;
+            padding: 13px 20px;
+            background: #2878A5;
+            color: white;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #1e617f;
+            transform: translateY(-2px);
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin: 15px 0 30px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            box-shadow: 0 6px 22px rgba(37,59,75,0.05);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #748493;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            color: #2878A5;
+            margin-top: 10px;
+        }
+
+        .stat-note {
+            color: #54A99A;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.96);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 22px rgba(37,59,75,0.05);
+        }
+
+        .panel-heading {
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h2 {
+            font-size: 19px;
+        }
+
+        .panel-heading p {
+            font-size: 12px;
+            color: #748493;
+            margin-top: 5px;
+        }
+
+        /* READINESS SCORE */
+
+        .score-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            padding: 10px 0;
+        }
+
+        .score-circle {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #54A99A 0deg,
+                #54A99A var(--score-angle, 0deg),
+                #eaf0f3 var(--score-angle, 0deg),
+                #eaf0f3 360deg
+            );
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .score-inner {
+            width: 125px;
+            height: 125px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-inner strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 31px;
+            color: #2878A5;
+        }
+
+        .score-inner span {
+            font-size: 11px;
+            color: #748493;
+        }
+
+        .score-info h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .score-info p {
+            color: #748493;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .grade {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e9f6f1;
+            color: #327e73;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* SUBJECT PERFORMANCE */
+
+        .subject-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .subject-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .subject-top span:last-child {
+            color: #2878A5;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #edf2f5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #2878A5, #54A99A);
+            border-radius: 20px;
+            transition: width 0.8s ease;
+        }
+
+        /* INSIGHTS */
+
+        .insights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .insight-card {
+            padding: 20px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 6px 22px rgba(37,59,75,0.05);
+        }
+
+        .insight-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .insight-card h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .insight-card p {
+            font-size: 12px;
+            color: #748493;
+            line-height: 1.7;
+        }
+
+        /* HISTORY */
+
+        .history-panel {
+            margin-bottom: 45px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th {
+            color: #748493;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 14px 10px;
+            border-bottom: 1px solid #eaf0f3;
+        }
+
+        .history-table td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #f0f3f5;
+            font-size: 12px;
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score-badge {
+            padding: 5px 10px;
+            background: #e9f6f1;
+            color: #327e73;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2878A5;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.94);
+            padding: 26px;
+            text-align: center;
+            border-top: 1px solid rgba(40,120,165,0.1);
+        }
+
+        footer h3 {
+            color: #2878A5;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            color: #748493;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .score-layout {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .insights {
+                grid-template-columns: 1fr;
+            }
+
+            .history-panel {
+                overflow-x: auto;
+            }
+
+            .history-table {
+                min-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="reasoning.html">Reasoning</a>
+            <a href="coding.html">Coding</a>
+            <a href="interview.html">Interview</a>
+            <a href="performance.html" class="active">Performance</a>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HEADER -->
+
+        <section class="page-header">
+
+            <div>
+                <span class="tag">STUDENT ANALYTICS</span>
+
+                <h1>Performance Analysis</h1>
+
+                <p>
+                    Understand your progress, identify improvement areas
+                    and track your placement preparation journey.
+                </p>
+            </div>
+
+            <button class="download-btn" onclick="downloadReport()">
+                ↓ Download PDF Report
+            </button>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Quiz Attempts</div>
+                <div class="stat-value" id="totalAttempts">0</div>
+                <div class="stat-note">Your practice activity</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Average Score</div>
+                <div class="stat-value" id="averageScore">0%</div>
+                <div class="stat-note">Across all attempts</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Highest Score</div>
+                <div class="stat-value" id="highestScore">0%</div>
+                <div class="stat-note">Your personal best</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Performance Grade</div>
+                <div class="stat-value" id="performanceGrade">-</div>
+                <div class="stat-note">Based on average score</div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS -->
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>Overall Performance</h2>
+                    <p>Your average quiz performance</p>
+                </div>
+
+                <div class="score-layout">
+
+                    <div class="score-circle" id="scoreCircle">
+
+                        <div class="score-inner">
+                            <strong id="circleScore">0%</strong>
+                            <span>Average Score</span>
+                        </div>
+
+                    </div>
+
+                    <div class="score-info">
+
+                        <h3 id="performanceMessage">
+                            Start Practising
+                        </h3>
+
+                        <p id="performanceDescription">
+                            Complete practice quizzes to see your
+                            performance analysis here.
+                        </p>
+
+                        <span class="grade" id="gradeBadge">
+                            Not Rated
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>Subject-wise Performance</h2>
+                    <p>Average scores from your quiz history</p>
+                </div>
+
+                <div class="subject-list">
+
+                    <div>
+                        <div class="subject-top">
+                            <span>Aptitude</span>
+                            <span id="aptitudeScore">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="aptitudeBar"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="subject-top">
+                            <span>Reasoning</span>
+                            <span id="reasoningScore">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="reasoningBar"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="subject-top">
+                            <span>Coding</span>
+                            <span id="codingScore">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="codingBar"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSIGHTS -->
+
+        <div class="section-heading" style="margin:30px 0 18px;">
+            <h2 style="font-size:23px;">Your Performance Insights</h2>
+            <p style="color:#748493;font-size:12px;margin-top:5px;">
+                Suggestions based on your quiz results.
+            </p>
+        </div>
+
+        <section class="insights">
+
+            <div class="insight-card">
+                <div class="insight-icon">🏆</div>
+                <h3>Your Strongest Subject</h3>
+                <p id="strongestSubject">
+                    Complete quizzes to discover your strongest subject.
+                </p>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon">🎯</div>
+                <h3>Improvement Area</h3>
+                <p id="weakestSubject">
+                    Complete quizzes to identify your improvement area.
+                </p>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon">💡</div>
+                <h3>Preparation Advice</h3>
+                <p id="preparationAdvice">
+                    Practise regularly and review your incorrect answers.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ HISTORY -->
+
+        <section class="panel history-panel">
+
+            <div class="panel-heading">
+                <h2>Recent Quiz History</h2>
+                <p>Your latest practice attempts</p>
+            </div>
+
+            <div id="historyContainer">
+
+                <div class="empty-state">
+                    No quiz attempts found yet.
+                    Start practising to build your performance history.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <a href="dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <h3>Placement Preparation Portal</h3>
+
+        <p>Learn better. Practise smarter. Prepare confidently.</p>
+
+        <p style="margin-top:10px;">
+            © 2026 Placement Preparation Portal. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Read quiz history
+
+        const quizHistory =
+            JSON.parse(localStorage.getItem("quizHistory")) || [];
+
+        const studentName =
+            localStorage.getItem("studentName") || "Student";
+
+        const studentEmail =
+            localStorage.getItem("studentEmail") || "Not provided";
+
+
+        // Calculate percentage safely
+
+        function getPercentage(quiz) {
+
+            if (typeof quiz.percentage === "number") {
+                return Math.max(0, Math.min(100, quiz.percentage));
+            }
+
+            const score = Number(quiz.score) || 0;
+            const total = Number(quiz.total) || 0;
+
+            if (total <= 0) return 0;
+
+            return Math.max(0, Math.min(100, (score / total) * 100));
+        }
+
+
+        // Calculate overall statistics
+
+        const percentages = quizHistory.map(getPercentage);
+
+        const totalAttempts = quizHistory.length;
+
+        const average = totalAttempts
+            ? percentages.reduce((a, b) => a + b, 0) / totalAttempts
+            : 0;
+
+        const highest = totalAttempts
+            ? Math.max(...percentages)
+            : 0;
+
+
+        // Grade
+
+        function getGrade(score) {
+
+            if (score >= 90) return "A+";
+            if (score >= 80) return "A";
+            if (score >= 70) return "B";
+            if (score >= 60) return "C";
+            if (score >= 50) return "D";
+            return totalAttempts ? "Needs Improvement" : "-";
+
+        }
+
+
+        // Display statistics
+
+        document.getElementById("totalAttempts").textContent =
+            totalAttempts;
+
+        document.getElementById("averageScore").textContent =
+            Math.round(average) + "%";
+
+        document.getElementById("highestScore").textContent =
+            Math.round(highest) + "%";
+
+        document.getElementById("performanceGrade").textContent =
+            getGrade(average);
+
+
+        // Circle
+
+        document.getElementById("circleScore").textContent =
+            Math.round(average) + "%";
+
+        document.getElementById("scoreCircle").style.setProperty(
+            "--score-angle",
+            (average * 3.6) + "deg"
+        );
+
+
+        // Performance message
+
+        let message = "Keep Practising";
+        let description =
+            "Regular practice will help you improve your preparation.";
+        let advice =
+            "Practise consistently and review incorrect answers.";
+
+        if (totalAttempts === 0) {
+
+            message = "Start Your Journey";
+            description =
+                "Complete your first quiz to unlock your performance insights.";
+
+        } else if (average >= 90) {
+
+            message = "Excellent Performance!";
+            description =
+                "You are performing very well. Maintain your consistency.";
+            advice =
+                "Challenge yourself with advanced questions and timed mock tests.";
+
+        } else if (average >= 75) {
+
+            message = "Very Good Progress!";
+            description =
+                "You have a good foundation. Keep improving your accuracy.";
+            advice =
+                "Focus on speed, accuracy and regular revision.";
+
+        } else if (average >= 60) {
+
+            message = "Good Progress!";
+            description =
+                "You are building your skills. More practice can improve your results.";
+            advice =
+                "Revise important concepts and practise more questions.";
+
+        } else {
+
+            message = "Improvement Needed";
+            description =
+                "Use your quiz results to identify topics that need more attention.";
+            advice =
+                "Start with basic concepts and practise a small set of questions daily.";
+
+        }
+
+        document.getElementById("performanceMessage").textContent = message;
+        document.getElementById("performanceDescription").textContent = description;
+        document.getElementById("gradeBadge").textContent = getGrade(average);
+        document.getElementById("preparationAdvice").textContent = advice;
+
+
+        // Subject-wise performance
+
+        const subjects = [
+            {
+                name: "Aptitude",
+                keys: ["aptitude"]
+            },
+            {
+                name: "Reasoning",
+                keys: ["reasoning"]
+            },
+            {
+                name: "Coding",
+                keys: ["coding"]
+            }
+        ];
+
+        const subjectResults = [];
+
+        subjects.forEach(subject => {
+
+            const attempts = quizHistory.filter(quiz => {
+
+                const moduleName =
+                    String(quiz.module || quiz.subject || "").toLowerCase();
+
+                return subject.keys.some(key =>
+                    moduleName.includes(key)
+                );
+
+            });
+
+            const scores = attempts.map(getPercentage);
+
+            const subjectAverage = scores.length
+                ? scores.reduce((a, b) => a + b, 0) / scores.length
+                : 0;
+
+            subjectResults.push({
+                name: subject.name,
+                score: subjectAverage,
+                attempts: scores.length
+            });
+
+            document.getElementById(
+                subject.name.toLowerCase() + "Score"
+            ).textContent = Math.round(subjectAverage) + "%";
+
+            document.getElementById(
+                subject.name.toLowerCase() + "Bar"
+            ).style.width = subjectAverage + "%";
+
+        });
+
+
+        // Strongest and weakest subjects
+
+        const attemptedSubjects =
+            subjectResults.filter(subject => subject.attempts > 0);
+
+        if (attemptedSubjects.length > 0) {
+
+            const sortedSubjects =
+                [...attemptedSubjects].sort((a, b) => b.score - a.score);
+
+            const strongest = sortedSubjects[0];
+            const weakest = sortedSubjects[sortedSubjects.length - 1];
+
+            document.getElementById("strongestSubject").textContent =
+                strongest.name + " is your strongest subject with an average of " +
+                Math.round(strongest.score) + "%.";
+
+            document.getElementById("weakestSubject").textContent =
+                weakest.name + " needs more attention. Your average is " +
+                Math.round(weakest.score) + "%.";
+
+        }
+
+
+        // Recent quiz history
+
+        const historyContainer =
+            document.getElementById("historyContainer");
+
+        if (quizHistory.length > 0) {
+
+            const table = document.createElement("table");
+            table.className = "history-table";
+
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>MODULE</th>
+                        <th>SCORE</th>
+                        <th>PERCENTAGE</th>
+                        <th>DATE</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+
+            const tbody = table.querySelector("tbody");
+
+            quizHistory.slice().reverse().slice(0, 10).forEach(quiz => {
+
+                const row = document.createElement("tr");
+
+                const module = String(
+                    quiz.module || quiz.subject || "Practice Quiz"
+                );
+
+                const score = Number(quiz.score) || 0;
+                const total = Number(quiz.total) || 0;
+                const percentage = Math.round(getPercentage(quiz));
+
+                const dateValue = quiz.date || quiz.timestamp;
+                let dateText = "Date unavailable";
+
+                if (dateValue) {
+                    const parsedDate = new Date(dateValue);
+
+                    if (!isNaN(parsedDate.getTime())) {
+                        dateText = parsedDate.toLocaleDateString("en-IN");
+                    }
+                }
+
+                const moduleCell = document.createElement("td");
+                moduleCell.textContent = module;
+
+                const scoreCell = document.createElement("td");
+                scoreCell.textContent = score + "/" + total;
+
+                const percentageCell = document.createElement("td");
+                const badge = document.createElement("span");
+                badge.className = "score-badge";
+                badge.textContent = percentage + "%";
+                percentageCell.appendChild(badge);
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = dateText;
+
+                row.append(
+                    moduleCell,
+                    scoreCell,
+                    percentageCell,
+                    dateCell
+                );
+
+                tbody.appendChild(row);
+
+            });
+
+            historyContainer.innerHTML = "";
+            historyContainer.appendChild(table);
+
+        }
+
+
+        // Download PDF report
+
+        function downloadReport() {
+
+            if (!window.jspdf) {
+                alert("PDF library could not load. Please check your internet connection.");
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFontSize(19);
+            doc.text("Placement Preparation Portal", 15, 20);
+
+            doc.setFontSize(15);
+            doc.text("Student Performance Report", 15, 32);
+
+            doc.setFontSize(11);
+
+            doc.text("Student Name: " + studentName, 15, 48);
+            doc.text("Email: " + studentEmail, 15, 57);
+            doc.text("Report Date: " + new Date().toLocaleDateString("en-IN"), 15, 66);
+
+            doc.line(15, 73, 195, 73);
+
+            doc.setFontSize(13);
+            doc.text("Overall Performance", 15, 85);
+
+            doc.setFontSize(11);
+            doc.text("Total Quiz Attempts: " + totalAttempts, 15, 97);
+            doc.text("Average Score: " + Math.round(average) + "%", 15, 107);
+            doc.text("Highest Score: " + Math.round(highest) + "%", 15, 117);
+            doc.text("Performance Grade: " + getGrade(average), 15, 127);
+
+            doc.setFontSize(13);
+            doc.text("Subject-wise Performance", 15, 145);
+
+            doc.setFontSize(11);
+
+            let y = 157;
+
+            subjectResults.forEach(subject => {
+
+                doc.text(
+                    subject.name + ": " + Math.round(subject.score) + "%",
+                    15,
+                    y
+                );
+
+                y += 10;
+
+            });
+
+            doc.setFontSize(10);
+
+            doc.text(
+                "This report is generated from your Placement Preparation Portal quiz history.",
+                15,
+                y + 15,
+                { maxWidth: 175 }
+            );
+
+            doc.save("Placement-Preparation-Performance-Report.pdf");
+
+        }
+
+    </script>
+
+</body>
+</html>

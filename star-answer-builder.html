@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STAR Answer Builder | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 35px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 10px;
+            background: #2878A5;
+            color: white;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #1d607f;
+        }
+
+        .secondary {
+            background: #edf4f7;
+            color: #2878A5;
+        }
+
+        .secondary:hover {
+            background: #dcecf2;
+        }
+
+        .danger {
+            background: #fff0ed;
+            color: #b45d50;
+        }
+
+        .danger:hover {
+            background: #ffe2dc;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #fff, #eaf5f8);
+            border: 1px solid #e1edf1;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(37,59,75,.06);
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.7;
+            max-width: 750px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .card, .panel {
+            background: rgba(255,255,255,.97);
+            border: 1px solid #e6eef1;
+            border-radius: 17px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(37,59,75,.055);
+        }
+
+        .stat-label {
+            color: #748493;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .method {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .method-card {
+            padding: 17px;
+            background: white;
+            border: 1px solid #e5edf0;
+            border-radius: 14px;
+        }
+
+        .method-letter {
+            font-size: 27px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .method-card h3 {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .method-card p {
+            color: #82919d;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .muted {
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-top: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #dce6eb;
+            border-radius: 10px;
+            padding: 12px;
+            background: #fbfdfe;
+            color: #253B4B;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.7;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #54A99A;
+        }
+
+        .question-box {
+            background: #f1f8fa;
+            border: 1px solid #dcecf0;
+            border-radius: 13px;
+            padding: 17px;
+            margin-top: 18px;
+        }
+
+        .question-box strong {
+            display: block;
+            color: #2878A5;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-box p {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .letter {
+            width: 31px;
+            height: 31px;
+            border-radius: 9px;
+            background: #eaf4f7;
+            color: #2878A5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+        }
+
+        .section-heading h3 {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .preview {
+            background: #f8fafb;
+            border: 1px solid #e6eef1;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .preview h3 {
+            font-size: 16px;
+            margin: 0 0 15px;
+        }
+
+        .preview-part {
+            margin-bottom: 15px;
+        }
+
+        .preview-part strong {
+            color: #2878A5;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .preview-part p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .placeholder {
+            color: #a0abb3;
+            font-style: italic;
+        }
+
+        .sample-box {
+            background: #eff8f7;
+            border-radius: 13px;
+            padding: 17px;
+            margin-top: 18px;
+        }
+
+        .sample-box h3 {
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .sample-box p {
+            font-size: 12px;
+            color: #607483;
+            line-height: 1.7;
+            margin: 7px 0;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .saved-section {
+            margin-top: 25px;
+        }
+
+        .saved-item {
+            border-bottom: 1px solid #edf1f3;
+            padding: 16px 0;
+        }
+
+        .saved-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .saved-item h3 {
+            font-size: 14px;
+            margin: 0 0 6px;
+        }
+
+        .saved-meta {
+            color: #82919d;
+            font-size: 11px;
+        }
+
+        .saved-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .small-button {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: #edf4f7;
+            color: #2878A5;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: inherit;
+        }
+
+        .empty {
+            text-align: center;
+            background: #f7fafb;
+            padding: 23px;
+            border-radius: 12px;
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #82919d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .hero {
+                padding: 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .method {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card, .panel {
+                padding: 17px;
+            }
+
+            .saved-top {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            .topbar, .action-row, .stats, .method,
+            .saved-section, .sample-box {
+                display: none !important;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .panel, .preview {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <a href="dashboard.html" class="button">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">HR Interview Preparation</div>
+
+        <h1>STAR Interview Answer Builder</h1>
+
+        <p>
+            Prepare structured answers for behavioural interview questions.
+            Organise your real experiences using the STAR method and build
+            a collection of answers that you can revise before interviews.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <div class="stat-label">Prepared Answers</div>
+            <div class="stat-value" id="totalAnswers">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Questions Covered</div>
+            <div class="stat-value" id="questionsCovered">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Last Updated</div>
+            <div class="stat-value" id="lastUpdated" style="font-size:17px;">
+                Not yet
+            </div>
+        </div>
+
+    </section>
+
+    <section class="method">
+
+        <div class="method-card">
+            <div class="method-letter">S</div>
+            <h3>Situation</h3>
+            <p>Explain the background or situation you faced.</p>
+        </div>
+
+        <div class="method-card">
+            <div class="method-letter">T</div>
+            <h3>Task</h3>
+            <p>Describe your responsibility or goal.</p>
+        </div>
+
+        <div class="method-card">
+            <div class="method-letter">A</div>
+            <h3>Action</h3>
+            <p>Explain the specific steps you personally took.</p>
+        </div>
+
+        <div class="method-card">
+            <div class="method-letter">R</div>
+            <h3>Result</h3>
+            <p>Share the outcome and what you learned.</p>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div class="panel">
+
+            <h2>Build Your Interview Answer</h2>
+
+            <p class="muted">
+                Select a question and describe a real experience.
+                Your answer preview updates automatically.
+            </p>
+
+            <div class="field">
+                <label for="questionSelect">Choose an Interview Question</label>
+
+                <select id="questionSelect">
+                    <option value="">Select a question</option>
+                </select>
+            </div>
+
+            <div class="question-box">
+                <strong>INTERVIEW QUESTION</strong>
+                <p id="questionDisplay">
+                    Select a question to begin.
+                </p>
+            </div>
+
+            <div class="field">
+                <label for="customQuestion">
+                    Or Enter Your Own Question
+                </label>
+
+                <input id="customQuestion"
+                    type="text"
+                    placeholder="Enter your own behavioural interview question">
+            </div>
+
+            <div class="field">
+                <div class="section-heading">
+                    <div class="letter">S</div>
+                    <h3>Situation</h3>
+                </div>
+
+                <p class="muted">
+                    What was happening? Give the interviewer some context.
+                </p>
+
+                <textarea id="situation"
+                    placeholder="Example: During my college project, our team faced a challenge..."></textarea>
+            </div>
+
+            <div class="field">
+                <div class="section-heading">
+                    <div class="letter">T</div>
+                    <h3>Task</h3>
+                </div>
+
+                <p class="muted">
+                    What was your responsibility or what needed to be achieved?
+                </p>
+
+                <textarea id="task"
+                    placeholder="Example: My responsibility was to coordinate the work and complete my assigned module..."></textarea>
+            </div>
+
+            <div class="field">
+                <div class="section-heading">
+                    <div class="letter">A</div>
+                    <h3>Action</h3>
+                </div>
+
+                <p class="muted">
+                    What steps did you personally take to solve the problem?
+                </p>
+
+                <textarea id="action"
+                    placeholder="Example: I divided the work into smaller tasks, discussed problems with teammates and tested the solution..."></textarea>
+            </div>
+
+            <div class="field">
+                <div class="section-heading">
+                    <div class="letter">R</div>
+                    <h3>Result</h3>
+                </div>
+
+                <p class="muted">
+                    What happened in the end? Mention the result or lesson learned.
+                </p>
+
+                <textarea id="result"
+                    placeholder="Example: We completed the module successfully and I learned the importance of teamwork..."></textarea>
+            </div>
+
+            <div class="action-row">
+                <button class="button" onclick="saveAnswer()">
+                    Save Answer
+                </button>
+
+                <button class="button secondary" onclick="clearForm()">
+                    Clear Form
+                </button>
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="panel">
+
+                <h2>Live Answer Preview</h2>
+
+                <p class="muted">
+                    Review how your structured answer looks.
+                </p>
+
+                <div class="preview" id="answerPreview">
+
+                    <h3 id="previewQuestion">
+                        Your interview question
+                    </h3>
+
+                    <div class="preview-part">
+                        <strong>SITUATION</strong>
+                        <p id="previewSituation" class="placeholder">
+                            Your situation will appear here.
+                        </p>
+                    </div>
+
+                    <div class="preview-part">
+                        <strong>TASK</strong>
+                        <p id="previewTask" class="placeholder">
+                            Your task will appear here.
+                        </p>
+                    </div>
+
+                    <div class="preview-part">
+                        <strong>ACTION</strong>
+                        <p id="previewAction" class="placeholder">
+                            Your action will appear here.
+                        </p>
+                    </div>
+
+                    <div class="preview-part">
+                        <strong>RESULT</strong>
+                        <p id="previewResult" class="placeholder">
+                            Your result will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="action-row">
+                    <button class="button secondary"
+                        onclick="copyAnswer()">
+                        Copy Answer
+                    </button>
+
+                    <button class="button secondary"
+                        onclick="window.print()">
+                        Print / Save PDF
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="sample-box">
+
+                <h3>Sample STAR Answer</h3>
+
+                <p>
+                    <strong>Question:</strong>
+                    Tell me about a time you worked in a team.
+                </p>
+
+                <p>
+                    <strong>Situation:</strong>
+                    During a college project, our team needed to build
+                    a student preparation website.
+                </p>
+
+                <p>
+                    <strong>Task:</strong>
+                    I was responsible for developing and testing
+                    some of the website features.
+                </p>
+
+                <p>
+                    <strong>Action:</strong>
+                    I planned my work, communicated with teammates,
+                    completed my assigned tasks and tested the pages.
+                </p>
+
+                <p>
+                    <strong>Result:</strong>
+                    We completed our planned work and improved our
+                    teamwork and technical knowledge.
+                </p>
+
+                <p>
+                    <strong>Tip:</strong>
+                    Use your own genuine experience. Do not copy
+                    sample answers as if they happened to you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel saved-section">
+
+        <h2>My Prepared Answers</h2>
+
+        <p class="muted">
+            Your saved interview answers are available here for revision.
+        </p>
+
+        <div id="savedAnswers"></div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal.
+        Prepare your stories. Present your strengths.
+    </footer>
+
+</div>
+
+<script>
+    const STORAGE_KEY = "starInterviewAnswers";
+
+    const questions = [
+        "Tell me about a time you worked in a team.",
+        "Describe a challenge you faced and how you overcame it.",
+        "Tell me about a time you demonstrated leadership.",
+        "Describe a situation where you solved a difficult problem.",
+        "Tell me about a time you made a mistake and learned from it.",
+        "Describe a time you worked under pressure.",
+        "Tell me about a time you handled a disagreement.",
+        "Describe an achievement you are proud of.",
+        "Tell me about a time you learned a new skill quickly.",
+        "Describe a situation where you showed initiative.",
+        "Tell me about a time you managed multiple responsibilities.",
+        "Describe a time you received constructive feedback.",
+        "Tell me about a time you helped someone.",
+        "Describe a difficult decision you made.",
+        "Tell me about a time you adapted to a change."
+    ];
+
+    const fields = [
+        "situation",
+        "task",
+        "action",
+        "result"
+    ];
+
+    let answers = [];
+    let editingId = null;
+
+    function loadAnswers() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            answers = Array.isArray(saved) ? saved : [];
+        } catch {
+            answers = [];
+        }
+    }
+
+    function persistAnswers() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(answers)
+        );
+    }
+
+    function loadQuestions() {
+        const select = document.getElementById("questionSelect");
+
+        questions.forEach((question, index) => {
+            const option = document.createElement("option");
+
+            option.value = index;
+            option.textContent = question;
+
+            select.appendChild(option);
+        });
+
+        select.addEventListener("change", () => {
+            if (select.value !== "") {
+                document.getElementById("customQuestion").value = "";
+                document.getElementById("questionDisplay").textContent =
+                    questions[Number(select.value)];
+
+                updatePreview();
+            }
+        });
+    }
+
+    function getQuestion() {
+        return document.getElementById("customQuestion").value.trim()
+            || document.getElementById("questionDisplay").textContent;
+    }
+
+    function getFormData() {
+        return {
+            question: getQuestion(),
+            situation: document.getElementById("situation").value.trim(),
+            task: document.getElementById("task").value.trim(),
+            action: document.getElementById("action").value.trim(),
+            result: document.getElementById("result").value.trim()
+        };
+    }
+
+    function updatePreview() {
+        const data = getFormData();
+
+        document.getElementById("previewQuestion").textContent =
+            data.question || "Your interview question";
+
+        fields.forEach(field => {
+            const element = document.getElementById(
+                "preview" + field.charAt(0).toUpperCase() + field.slice(1)
+            );
+
+            element.textContent = data[field] ||
+                "Your " + field + " will appear here.";
+
+            element.classList.toggle("placeholder", !data[field]);
+        });
+    }
+
+    function saveAnswer() {
+        const data = getFormData();
+
+        if (!data.question ||
+            data.question === "Select a question to begin.") {
+            alert("Please select or enter an interview question.");
+            return;
+        }
+
+        const missing = fields.filter(field => !data[field]);
+
+        if (missing.length > 0) {
+            alert(
+                "Please complete all four STAR sections before saving."
+            );
+            return;
+        }
+
+        if (editingId !== null) {
+            const index = answers.findIndex(
+                item => item.id === editingId
+            );
+
+            if (index !== -1) {
+                answers[index] = {
+                    ...answers[index],
+                    ...data,
+                    updatedAt: new Date().toISOString()
+                };
+            }
+
+            editingId = null;
+        } else {
+            answers.unshift({
+                id: Date.now(),
+                ...data,
+                createdAt: new Date().toISOString()
+            });
+        }
+
+        persistAnswers();
+        renderAnswers();
+        updateStats();
+        clearForm();
+
+        alert("Your STAR interview answer has been saved.");
+    }
+
+    function clearForm() {
+        document.getElementById("questionSelect").value = "";
+        document.getElementById("customQuestion").value = "";
+        document.getElementById("questionDisplay").textContent =
+            "Select a question to begin.";
+
+        fields.forEach(field => {
+            document.getElementById(field).value = "";
+        });
+
+        editingId = null;
+
+        updatePreview();
+
+        const saveButton = document.querySelector(
+            '.action-row .button'
+        );
+
+        if (saveButton) {
+            saveButton.textContent = "Save Answer";
+        }
+    }
+
+    function editAnswer(id) {
+        const item = answers.find(answer => answer.id === id);
+
+        if (!item) return;
+
+        editingId = id;
+
+        document.getElementById("questionSelect").value = "";
+
+        const matchingIndex = questions.indexOf(item.question);
+
+        if (matchingIndex !== -1) {
+            document.getElementById("questionSelect").value =
+                matchingIndex;
+
+            document.getElementById("questionDisplay").textContent =
+                item.question;
+
+            document.getElementById("customQuestion").value = "";
+        } else {
+            document.getElementById("questionDisplay").textContent =
+                "Custom interview question";
+
+            document.getElementById("customQuestion").value =
+                item.question;
+        }
+
+        fields.forEach(field => {
+            document.getElementById(field).value = item[field] || "";
+        });
+
+        updatePreview();
+
+        document.querySelector(
+            '.action-row .button'
+        ).textContent = "Update Answer";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function deleteAnswer(id) {
+        if (!confirm("Delete this prepared answer?")) {
+            return;
+        }
+
+        answers = answers.filter(item => item.id !== id);
+
+        persistAnswers();
+        renderAnswers();
+        updateStats();
+    }
+
+    function copyAnswer() {
+        const data = getFormData();
+
+        const text = `
+Question: ${data.question}
+
+SITUATION:
+${data.situation}
+
+TASK:
+${data.task}
+
+ACTION:
+${data.action}
+
+RESULT:
+${data.result}
+        `.trim();
+
+        if (!data.question ||
+            fields.every(field => !data[field])) {
+            alert("Write an answer before copying.");
+            return;
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => alert("Answer copied successfully."))
+                .catch(() => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            alert("Answer copied successfully.");
+        } catch {
+            alert("Copy was not available in this browser.");
+        }
+
+        textarea.remove();
+    }
+
+    function renderAnswers() {
+        const container = document.getElementById("savedAnswers");
+
+        if (answers.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    You have not saved any answers yet.
+                    Create your first STAR interview answer above.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = answers.map(item => `
+            <div class="saved-item">
+
+                <div class="saved-top">
+
+                    <div>
+                        <h3>${escapeHTML(item.question)}</h3>
+
+                        <div class="saved-meta">
+                            Saved ${new Date(
+                                item.updatedAt || item.createdAt || Date.now()
+                            ).toLocaleDateString("en-IN")}
+                        </div>
+                    </div>
+
+                    <div class="saved-actions">
+                        <button class="small-button"
+                            onclick="editAnswer(${Number(item.id)})">
+                            Edit
+                        </button>
+
+                        <button class="small-button"
+                            onclick="copySavedAnswer(${Number(item.id)})">
+                            Copy
+                        </button>
+
+                        <button class="small-button"
+                            style="background:#fff0ed;color:#b45d50;"
+                            onclick="deleteAnswer(${Number(item.id)})">
+                            Delete
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        `).join("");
+    }
+
+    function copySavedAnswer(id) {
+        const item = answers.find(answer => answer.id === id);
+
+        if (!item) return;
+
+        const text = `
+Question: ${item.question}
+
+SITUATION:
+${item.situation}
+
+TASK:
+${item.task}
+
+ACTION:
+${item.action}
+
+RESULT:
+${item.result}
+        `.trim();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => alert("Saved answer copied."))
+                .catch(() => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function updateStats() {
+        document.getElementById("totalAnswers").textContent =
+            answers.length;
+
+        const covered = new Set(
+            answers.map(item => item.question)
+        );
+
+        document.getElementById("questionsCovered").textContent =
+            covered.size;
+
+        const latest = answers.length
+            ? new Date(
+                answers[0].updatedAt ||
+                answers[0].createdAt ||
+                Date.now()
+            ).toLocaleDateString("en-IN")
+            : "Not yet";
+
+        document.getElementById("lastUpdated").textContent = latest;
+    }
+
+    fields.forEach(field => {
+        document.getElementById(field).addEventListener(
+            "input",
+            updatePreview
+        );
+    });
+
+    document.getElementById("customQuestion").addEventListener(
+        "input",
+        () => {
+            if (document.getElementById("customQuestion").value.trim()) {
+                document.getElementById("questionSelect").value = "";
+            }
+
+            updatePreview();
+        }
+    );
+
+    loadAnswers();
+    loadQuestions();
+    renderAnswers();
+    updateStats();
+    updatePreview();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Quiz</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .question h3 {
+            color: #2563eb;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        #result {
+            display: none;
+            background: #dcfce7;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #result a {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💻 Coding Practice Quiz</h1>
+    <p>Test your programming knowledge</p>
+</header>
+
+<div class="container">
+
+<form id="quizForm">
+
+    <div class="question">
+        <h3>1. Which language is used for web development?</h3>
+        <label><input type="radio" name="c1" value="a"> C</label>
+        <label><input type="radio" name="c1" value="b"> JavaScript</label>
+        <label><input type="radio" name="c1" value="c"> Assembly</label>
+        <label><input type="radio" name="c1" value="d"> COBOL</label>
+    </div>
+
+    <div class="question">
+        <h3>2. Which symbol is used to end a statement in Java?</h3>
+        <label><input type="radio" name="c2" value="a"> :</label>
+        <label><input type="radio" name="c2" value="b"> ,</label>
+        <label><input type="radio" name="c2" value="c"> ;</label>
+        <label><input type="radio" name="c2" value="d"> .</label>
+    </div>
+
+    <div class="question">
+        <h3>3. Which keyword is used to create a class in Java?</h3>
+        <label><input type="radio" name="c3" value="a"> function</label>
+        <label><input type="radio" name="c3" value="b"> class</label>
+        <label><input type="radio" name="c3" value="c"> define</label>
+        <label><input type="radio" name="c3" value="d"> object</label>
+    </div>
+
+    <div class="question">
+        <h3>4. Which data type stores whole numbers in Java?</h3>
+        <label><input type="radio" name="c4" value="a"> String</label>
+        <label><input type="radio" name="c4" value="b"> Boolean</label>
+        <label><input type="radio" name="c4" value="c"> int</label>
+        <label><input type="radio" name="c4" value="d"> char</label>
+    </div>
+
+    <div class="question">
+        <h3>5. What is the output of 10 + 20 in Java?</h3>
+        <label><input type="radio" name="c5" value="a"> 1020</label>
+        <label><input type="radio" name="c5" value="b"> 10</label>
+        <label><input type="radio" name="c5" value="c"> 200</label>
+        <label><input type="radio" name="c5" value="d"> 30</label>
+    </div>
+
+    <button type="submit">Submit Quiz</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quizForm = document.getElementById("quizForm");
+
+quizForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = {
+        c1: "b",
+        c2: "c",
+        c3: "b",
+        c4: "c",
+        c5: "d"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const total = 5;
+    const percentage = Math.round((score / total) * 100);
+
+    // Save latest coding score
+    localStorage.setItem("codingScore", percentage);
+
+    // Get previous quiz history
+    let history = JSON.parse(
+        localStorage.getItem("quizHistory") || "[]"
+    );
+
+    // Add new coding attempt
+    history.unshift({
+        module: "Coding",
+        score: score,
+        total: total,
+        percentage: percentage,
+        date: new Date().toLocaleString()
+    });
+
+    // Save updated history
+    localStorage.setItem("quizHistory", JSON.stringify(history));
+
+    // Display result
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>🎉 Quiz Completed!</h2>
+        <h1>${score} / ${total}</h1>
+        <h2>Your Score: ${percentage}%</h2>
+        <p>Your result has been saved successfully!</p>
+        <br>
+        <a href="quiz-history.html">📚 View Quiz History</a>
+        <br><br>
+        <a href="performance.html">📊 View Performance</a>
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Assessment | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #253B4B;
+            --blue: #2878A5;
+            --teal: #54A99A;
+            --gold: #D6AD72;
+            --muted: #748493;
+            --border: #E7EDF1;
+            --soft: #F7FAFC;
+            --danger: #D75D5D;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 22px 65px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--blue);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 11px 17px;
+            font-weight: 700;
+        }
+
+        .hero {
+            padding: 36px;
+            border-radius: 24px;
+            background: linear-gradient(120deg, #EAF4F8, #F2F8F6);
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: white;
+            color: var(--teal);
+            padding: 7px 13px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 21px;
+            box-shadow: 0 7px 22px rgba(37, 59, 75, 0.04);
+        }
+
+        .stat-card span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .stat-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            margin: 9px 0 0;
+        }
+
+        .section-heading {
+            margin: 35px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            margin: 0 0 7px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .subject-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 7px 22px rgba(37, 59, 75, 0.04);
+            transition: 0.2s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            border-color: #B7D4E1;
+            box-shadow: 0 12px 25px rgba(37, 59, 75, 0.07);
+        }
+
+        .subject-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #EEF6F9;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .subject-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .subject-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 40px;
+            margin: 0 0 17px;
+        }
+
+        .subject-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            border: none;
+            background: var(--blue);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #21678F;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 26px;
+            box-shadow: 0 7px 22px rgba(37, 59, 75, 0.04);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .quiz-header h2 {
+            font-family: 'Manrope', sans-serif;
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .timer {
+            background: #EEF6F9;
+            color: var(--blue);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .progress-track {
+            height: 8px;
+            border-radius: 20px;
+            background: #EDF2F5;
+            overflow: hidden;
+            margin-bottom: 27px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--blue), var(--teal));
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .question-number {
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            line-height: 1.5;
+            margin: 0 0 22px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #FCFDFE;
+            color: var(--navy);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: #F1F7FA;
+        }
+
+        .option.correct {
+            background: #EAF7F0;
+            border-color: #65AD88;
+            color: #28734B;
+        }
+
+        .option.wrong {
+            background: #FFF0F0;
+            border-color: #E28A8A;
+            color: #B44D4D;
+        }
+
+        .option:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .explanation {
+            margin-top: 18px;
+            padding: 16px;
+            background: #F1F7FA;
+            border-radius: 12px;
+            border-left: 4px solid var(--blue);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 23px;
+        }
+
+        .quiz-actions button {
+            max-width: 190px;
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--muted);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .result {
+            text-align: center;
+            padding: 20px 5px;
+        }
+
+        .result-icon {
+            font-size: 58px;
+            margin-bottom: 12px;
+        }
+
+        .result h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            margin: 0 0 10px;
+        }
+
+        .result p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .score-circle {
+            width: 145px;
+            height: 145px;
+            margin: 25px auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #EEF6F8;
+            border: 9px solid #D4E9E7;
+        }
+
+        .score-circle strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 33px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .result-stat {
+            background: #F7FAFC;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .result-stat strong {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .result-stat span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .history-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .history-item h3 {
+            font-size: 14px;
+            margin: 0 0 5px;
+        }
+
+        .history-item p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .history-score {
+            font-weight: 800;
+            color: var(--teal);
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            padding: 30px;
+            text-align: center;
+            border: 1px dashed #DCE5EA;
+            border-radius: 13px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 35px 10px 10px;
+        }
+
+        @media(max-width: 850px) {
+            .subjects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .page {
+                padding: 20px 13px 45px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 19px 14px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">Placement Preparation Portal</div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-label">MEASURE YOUR TECHNICAL SKILLS</span>
+        <h1>Skill Assessment 🎯</h1>
+        <p>
+            Test your programming and technical knowledge with interactive
+            assessments. Understand your mistakes and improve your placement readiness.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Assessments</span>
+            <h2 id="totalAttempts">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Average Score</span>
+            <h2 id="averageScore">0%</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Best Score</span>
+            <h2 id="bestScore">0%</h2>
+        </div>
+
+    </section>
+
+    <section id="subjectSection">
+
+        <div class="section-heading">
+            <h2>Choose Your Subject</h2>
+            <p>Select a subject and start your technical assessment.</p>
+        </div>
+
+        <div class="subjects" id="subjectCards"></div>
+
+    </section>
+
+    <section id="quizSection" class="panel hidden">
+
+        <div class="quiz-header">
+            <h2 id="quizSubject">Assessment</h2>
+            <div class="timer" id="timer">⏱ 10:00</div>
+        </div>
+
+        <div class="progress-info">
+            <span id="questionProgress">Question 1 of 10</span>
+            <span id="answeredCount">Answered: 0</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="questionArea"></div>
+
+        <div class="quiz-actions">
+            <button type="button" class="secondary-btn" id="exitButton">
+                Exit Assessment
+            </button>
+
+            <button type="button" class="primary-btn" id="nextButton">
+                Next Question →
+            </button>
+        </div>
+
+    </section>
+
+    <section id="resultSection" class="panel hidden">
+
+        <div class="result">
+
+            <div class="result-icon" id="resultIcon">🏆</div>
+
+            <h2 id="resultTitle">Assessment Completed!</h2>
+
+            <p id="resultMessage"></p>
+
+            <div class="score-circle">
+                <strong id="resultPercentage">0%</strong>
+            </div>
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+                    <strong id="correctAnswers">0</strong>
+                    <span>Correct Answers</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong id="wrongAnswers">0</strong>
+                    <span>Wrong Answers</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong id="timeTaken">0 min</strong>
+                    <span>Time Taken</span>
+                </div>
+
+            </div>
+
+            <button type="button" class="primary-btn" id="retryButton">
+                Try Another Assessment
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="event-section">
+
+        <div class="section-heading">
+            <h2>Assessment History</h2>
+            <p>Review your previous assessment performance.</p>
+        </div>
+
+        <div class="panel">
+            <div class="history-list" id="historyList"></div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal. Learn. Practise. Improve.
+    </footer>
+
+</div>
+
+<script>
+
+    const STORAGE_KEY = "skillAssessmentHistory";
+
+    const questionBank = {
+
+        Java: [
+            {
+                q: "Which keyword is used to inherit a class in Java?",
+                options: ["implements", "extends", "inherits", "super"],
+                answer: 1,
+                explanation: "The extends keyword is used when one Java class inherits another class."
+            },
+            {
+                q: "Which method is the entry point of a Java application?",
+                options: ["start()", "run()", "main()", "execute()"],
+                answer: 2,
+                explanation: "The main() method is the standard entry point of a Java application."
+            },
+            {
+                q: "Which of these is not a primitive data type in Java?",
+                options: ["int", "boolean", "String", "char"],
+                answer: 2,
+                explanation: "String is a class in Java, not a primitive data type."
+            },
+            {
+                q: "Which keyword creates an object in Java?",
+                options: ["class", "new", "this", "static"],
+                answer: 1,
+                explanation: "The new keyword allocates memory and creates an object."
+            },
+            {
+                q: "Which concept allows the same method name with different parameters?",
+                options: ["Inheritance", "Encapsulation", "Overloading", "Abstraction"],
+                answer: 2,
+                explanation: "Method overloading allows methods to have the same name but different parameter lists."
+            },
+            {
+                q: "Which collection does not allow duplicate elements?",
+                options: ["List", "Set", "ArrayList", "Vector"],
+                answer: 1,
+                explanation: "A Set stores unique elements and does not allow duplicates."
+            },
+            {
+                q: "Which keyword prevents a class from being inherited?",
+                options: ["static", "private", "final", "abstract"],
+                answer: 2,
+                explanation: "A final class cannot be extended by another class."
+            },
+            {
+                q: "Which block is used to handle exceptions?",
+                options: ["try-catch", "if-else", "for-while", "switch-case"],
+                answer: 0,
+                explanation: "The try-catch block is used to handle exceptions in Java."
+            },
+            {
+                q: "Which keyword refers to the current object?",
+                options: ["super", "this", "current", "self"],
+                answer: 1,
+                explanation: "The this keyword refers to the current object."
+            },
+            {
+                q: "Which interface is commonly used to create a thread task?",
+                options: ["Serializable", "Runnable", "Comparable", "Cloneable"],
+                answer: 1,
+                explanation: "Runnable defines a task that can be executed by a thread."
+            }
+        ],
+
+        Python: [
+            {
+                q: "Which symbol is used for comments in Python?",
+                options: ["//", "#", "/*", "<!--"],
+                answer: 1,
+                explanation: "The # symbol starts a single-line comment in Python."
+            },
+            {
+                q: "Which data type stores key-value pairs?",
+                options: ["List", "Tuple", "Dictionary", "Set"],
+                answer: 2,
+                explanation: "A dictionary stores data in key-value pairs."
+            },
+            {
+                q: "Which keyword defines a function?",
+                options: ["function", "define", "def", "fun"],
+                answer: 2,
+                explanation: "Python uses the def keyword to define a function."
+            },
+            {
+                q: "Which collection is ordered and changeable?",
+                options: ["Tuple", "List", "Set", "Frozen set"],
+                answer: 1,
+                explanation: "A list is ordered and mutable, meaning its contents can be changed."
+            },
+            {
+                q: "What is the output of len('Hello')?",
+                options: ["4", "5", "6", "Error"],
+                answer: 1,
+                explanation: "Hello contains five characters."
+            },
+            {
+                q: "Which operator is used for exponentiation?",
+                options: ["^", "**", "//", "%"],
+                answer: 1,
+                explanation: "The ** operator performs exponentiation in Python."
+            },
+            {
+                q: "Which keyword is used for a conditional statement?",
+                options: ["when", "if", "check", "condition"],
+                answer: 1,
+                explanation: "The if keyword executes code based on a condition."
+            },
+            {
+                q: "Which function displays output?",
+                options: ["display()", "echo()", "print()", "show()"],
+                answer: 2,
+                explanation: "The print() function displays output in Python."
+            },
+            {
+                q: "Which keyword handles exceptions?",
+                options: ["catch", "except", "error", "handle"],
+                answer: 1,
+                explanation: "Python uses except with try to handle exceptions."
+            },
+            {
+                q: "Which value represents no value in Python?",
+                options: ["null", "undefined", "None", "void"],
+                answer: 2,
+                explanation: "None represents the absence of a value in Python."
+            }
+        ],
+
+        HTML: [
+            {
+                q: "What does HTML stand for?",
+                options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+                answer: 0,
+                explanation: "HTML stands for HyperText Markup Language."
+            },
+            {
+                q: "Which tag creates a hyperlink?",
+                options: ["<link>", "<a>", "<href>", "<url>"],
+                answer: 1,
+                explanation: "The anchor tag <a> creates hyperlinks."
+            },
+            {
+                q: "Which tag inserts an image?",
+                options: ["<picture>", "<img>", "<image>", "<src>"],
+                answer: 1,
+                explanation: "The img tag embeds an image in an HTML page."
+            },
+            {
+                q: "Which attribute provides alternative text for an image?",
+                options: ["title", "src", "alt", "name"],
+                answer: 2,
+                explanation: "The alt attribute provides alternative text for an image."
+            },
+            {
+                q: "Which tag represents the largest heading?",
+                options: ["<h6>", "<head>", "<h1>", "<heading>"],
+                answer: 2,
+                explanation: "The h1 tag represents the highest-level heading."
+            },
+            {
+                q: "Which tag creates an unordered list?",
+                options: ["<ol>", "<ul>", "<li>", "<list>"],
+                answer: 1,
+                explanation: "The ul tag creates an unordered or bulleted list."
+            },
+            {
+                q: "Which tag creates a line break?",
+                options: ["<break>", "<lb>", "<br>", "<line>"],
+                answer: 2,
+                explanation: "The br tag inserts a line break."
+            },
+            {
+                q: "Which attribute specifies a unique element identifier?",
+                options: ["class", "id", "style", "type"],
+                answer: 1,
+                explanation: "The id attribute identifies a unique HTML element."
+            },
+            {
+                q: "Which tag defines a table row?",
+                options: ["<td>", "<th>", "<tr>", "<table-row>"],
+                answer: 2,
+                explanation: "The tr tag defines a row in an HTML table."
+            },
+            {
+                q: "Which HTML element contains visible page content?",
+                options: ["<head>", "<meta>", "<body>", "<title>"],
+                answer: 2,
+                explanation: "The body element contains the visible content of a webpage."
+            }
+        ],
+
+        CSS: [
+            {
+                q: "What does CSS stand for?",
+                options: ["Creative Style System", "Cascading Style Sheets", "Computer Style Syntax", "Colorful Style Sheets"],
+                answer: 1,
+                explanation: "CSS stands for Cascading Style Sheets."
+            },
+            {
+                q: "Which property changes text color?",
+                options: ["font-color", "text-color", "color", "background"],
+                answer: 2,
+                explanation: "The color property changes text color."
+            },
+            {
+                q: "Which property changes the background color?",
+                options: ["background-color", "color", "bg", "background-style"],
+                answer: 0,
+                explanation: "The background-color property sets an element's background color."
+            },
+            {
+                q: "Which symbol selects an ID in CSS?",
+                options: [".", "#", "*", "&"],
+                answer: 1,
+                explanation: "The # symbol is used to select an element by its ID."
+            },
+            {
+                q: "Which symbol selects a class?",
+                options: ["#", ".", "@", "$"],
+                answer: 1,
+                explanation: "The dot symbol selects elements by class name."
+            },
+            {
+                q: "Which property controls space inside an element?",
+                options: ["margin", "padding", "border", "outline"],
+                answer: 1,
+                explanation: "Padding controls the space between content and its border."
+            },
+            {
+                q: "Which layout system is one-dimensional?",
+                options: ["Grid", "Flexbox", "Table", "Position"],
+                answer: 1,
+                explanation: "Flexbox is designed for one-dimensional layouts."
+            },
+            {
+                q: "Which property rounds element corners?",
+                options: ["corner", "border-round", "border-radius", "radius"],
+                answer: 2,
+                explanation: "The border-radius property rounds element corners."
+            },
+            {
+                q: "Which unit is relative to the root font size?",
+                options: ["px", "em", "rem", "vh"],
+                answer: 2,
+                explanation: "The rem unit is relative to the root element's font size."
+            },
+            {
+                q: "Which property makes a layout responsive using breakpoints?",
+                options: ["@media", "responsive", "screen-size", "device"],
+                answer: 0,
+                explanation: "CSS @media queries apply styles based on screen or device conditions."
+            }
+        ],
+
+        JavaScript: [
+            {
+                q: "Which keyword declares a block-scoped variable that can be reassigned?",
+                options: ["var", "let", "const", "static"],
+                answer: 1,
+                explanation: "let declares a block-scoped variable that can be reassigned."
+            },
+            {
+                q: "Which method selects an element by its ID?",
+                options: ["getElementById()", "queryClass()", "getByName()", "selectId()"],
+                answer: 0,
+                explanation: "document.getElementById() selects an element using its ID."
+            },
+            {
+                q: "Which operator checks strict equality?",
+                options: ["=", "==", "===", "!="],
+                answer: 2,
+                explanation: "The === operator checks equality without type conversion."
+            },
+            {
+                q: "Which method adds an element to the end of an array?",
+                options: ["pop()", "push()", "shift()", "slice()"],
+                answer: 1,
+                explanation: "push() adds one or more elements to the end of an array."
+            },
+            {
+                q: "Which keyword defines a function?",
+                options: ["method", "function", "def", "func"],
+                answer: 1,
+                explanation: "The function keyword defines a traditional JavaScript function."
+            },
+            {
+                q: "Which method converts JSON text into a JavaScript object?",
+                options: ["JSON.stringify()", "JSON.parse()", "JSON.object()", "JSON.convert()"],
+                answer: 1,
+                explanation: "JSON.parse() converts JSON text into a JavaScript value."
+            },
+            {
+                q: "Which event occurs when a user clicks an element?",
+                options: ["change", "hover", "click", "load"],
+                answer: 2,
+                explanation: "The click event occurs when the user clicks an element."
+            },
+            {
+                q: "Which value represents an intentional absence of a value?",
+                options: ["undefined", "null", "NaN", "false"],
+                answer: 1,
+                explanation: "null represents an intentional absence of a value."
+            },
+            {
+                q: "Which array method creates a new array by transforming elements?",
+                options: ["map()", "push()", "pop()", "join()"],
+                answer: 0,
+                explanation: "map() creates a new array from the results of a callback function."
+            },
+            {
+                q: "Which keyword is used to handle errors?",
+                options: ["try-catch", "if-else", "for-in", "switch"],
+                answer: 0,
+                explanation: "try-catch is used to handle exceptions in JavaScript."
+            }
+        ],
+
+        SQL: [
+            {
+                q: "Which SQL command retrieves data?",
+                options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+                answer: 2,
+                explanation: "SELECT retrieves records from a database."
+            },
+            {
+                q: "Which clause filters rows?",
+                options: ["ORDER BY", "WHERE", "GROUP BY", "JOIN"],
+                answer: 1,
+                explanation: "WHERE filters records based on a condition."
+            },
+            {
+                q: "Which command adds new records?",
+                options: ["ADD", "INSERT", "CREATE", "UPDATE"],
+                answer: 1,
+                explanation: "INSERT adds new rows to a database table."
+            },
+            {
+                q: "Which command modifies existing records?",
+                options: ["UPDATE", "ALTER", "CHANGE", "MODIFY TABLE"],
+                answer: 0,
+                explanation: "UPDATE modifies existing records in a table."
+            },
+            {
+                q: "Which clause sorts query results?",
+                options: ["SORT", "ORDER BY", "GROUP BY", "HAVING"],
+                answer: 1,
+                explanation: "ORDER BY sorts the result set."
+            },
+            {
+                q: "Which key uniquely identifies each row?",
+                options: ["Foreign key", "Primary key", "Duplicate key", "Secondary value"],
+                answer: 1,
+                explanation: "A primary key uniquely identifies each record in a table."
+            },
+            {
+                q: "Which function counts rows?",
+                options: ["SUM()", "AVG()", "COUNT()", "TOTAL()"],
+                answer: 2,
+                explanation: "COUNT() returns the number of rows or non-NULL values, depending on its argument."
+            },
+            {
+                q: "Which join returns matching records from both tables?",
+                options: ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "FULL OUTER JOIN"],
+                answer: 0,
+                explanation: "INNER JOIN returns rows that match the join condition in both tables."
+            },
+            {
+                q: "Which command removes a table structure?",
+                options: ["DELETE", "REMOVE", "DROP", "CLEAR"],
+                answer: 2,
+                explanation: "DROP TABLE removes the table structure and its data."
+            },
+            {
+                q: "Which clause groups rows with the same values?",
+                options: ["ORDER BY", "GROUP BY", "WHERE", "DISTINCT"],
+                answer: 1,
+                explanation: "GROUP BY groups rows for aggregate calculations."
+            }
+        ]
+
+    };
+
+    const subjects = [
+        {
+            name: "Java",
+            icon: "☕",
+            description: "Test your knowledge of Java basics, OOP, collections and exceptions."
+        },
+        {
+            name: "Python",
+            icon: "🐍",
+            description: "Practise Python syntax, functions, data types and programming concepts."
+        },
+        {
+            name: "HTML",
+            icon: "🌐",
+            description: "Evaluate your understanding of HTML tags, forms and page structure."
+        },
+        {
+            name: "CSS",
+            icon: "🎨",
+            description: "Test styling, selectors, layouts, responsive design and CSS properties."
+        },
+        {
+            name: "JavaScript",
+            icon: "⚡",
+            description: "Practise variables, functions, arrays, DOM and JavaScript fundamentals."
+        },
+        {
+            name: "SQL",
+            icon: "🗄️",
+            description: "Test queries, filtering, joins, keys and database fundamentals."
+        }
+    ];
+
+    let currentSubject = "";
+    let questions = [];
+    let currentQuestion = 0;
+    let selectedAnswers = [];
+    let answerChecked = false;
+    let score = 0;
+    let timerInterval = null;
+    let timeRemaining = 600;
+    let startedAt = 0;
+
+    function loadHistory() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveHistory(history) {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(history)
+        );
+    }
+
+    function renderSubjects() {
+
+        const container = document.getElementById("subjectCards");
+        container.replaceChildren();
+
+        subjects.forEach(subject => {
+
+            const card = document.createElement("article");
+            card.className = "subject-card";
+
+            const icon = document.createElement("div");
+            icon.className = "subject-icon";
+            icon.textContent = subject.icon;
+
+            const heading = document.createElement("h3");
+            heading.textContent = subject.name;
+
+            const description = document.createElement("p");
+            description.textContent = subject.description;
+
+            const info = document.createElement("div");
+            info.className = "subject-info";
+
+            const questionsLabel = document.createElement("span");
+            questionsLabel.textContent = "10 Questions";
+
+            const timeLabel = document.createElement("span");
+            timeLabel.textContent = "10 Minutes";
+
+            info.append(questionsLabel, timeLabel);
+
+            const button = document.createElement("button");
+            button.className = "primary-btn";
+            button.textContent = "Start Assessment →";
+
+            button.addEventListener("click", () => {
+                startAssessment(subject.name);
+            });
+
+            card.append(icon, heading, description, info, button);
+            container.appendChild(card);
+        });
+    }
+
+    function startAssessment(subject) {
+
+        currentSubject = subject;
+        questions = [...questionBank[subject]];
+
+        currentQuestion = 0;
+        selectedAnswers = new Array(questions.length).fill(null);
+        answerChecked = false;
+        score = 0;
+
+        timeRemaining = 600;
+        startedAt = Date.now();
+
+        document.getElementById("subjectSection").classList.add("hidden");
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("quizSection").classList.remove("hidden");
+
+        document.getElementById("quizSubject").textContent =
+            subject + " Assessment";
+
+        renderQuestion();
+        startTimer();
+
+        document.getElementById("quizSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function startTimer() {
+
+        clearInterval(timerInterval);
+
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+
+            timeRemaining--;
+
+            updateTimerDisplay();
+
+            if (timeRemaining <= 0) {
+                finishAssessment(true);
+            }
+
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+
+        document.getElementById("timer").textContent =
+            `⏱ ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function renderQuestion() {
+
+        const question = questions[currentQuestion];
+        const area = document.getElementById("questionArea");
+
+        area.replaceChildren();
+
+        document.getElementById("questionProgress").textContent =
+            `Question ${currentQuestion + 1} of ${questions.length}`;
+
+        const answered = selectedAnswers.filter(
+            answer => answer !== null
+        ).length;
+
+        document.getElementById("answeredCount").textContent =
+            `Answered: ${answered}`;
+
+        document.getElementById("progressFill").style.width =
+            ((currentQuestion + 1) / questions.length * 100) + "%";
+
+        const number = document.createElement("div");
+        number.className = "question-number";
+        number.textContent = `QUESTION ${currentQuestion + 1}`;
+
+        const heading = document.createElement("h3");
+        heading.className = "question-text";
+        heading.textContent = question.q;
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        question.options.forEach((option, index) => {
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "option";
+            button.textContent =
+                String.fromCharCode(65 + index) + ". " + option;
+
+            if (answerChecked) {
+
+                button.disabled = true;
+
+                if (index === question.answer) {
+                    button.classList.add("correct");
+                } else if (index === selectedAnswers[currentQuestion]) {
+                    button.classList.add("wrong");
+                }
+
+            } else if (selectedAnswers[currentQuestion] !== null) {
+
+                button.classList.add(
+                    selectedAnswers[currentQuestion] === index
+                        ? "correct"
+                        : ""
+                );
+            }
+
+            button.addEventListener("click", () => {
+
+                if (answerChecked) return;
+
+                selectedAnswers[currentQuestion] = index;
+                answerChecked = true;
+
+                if (index === question.answer) {
+                    score++;
+                }
+
+                renderQuestion();
+            });
+
+            options.appendChild(button);
+        });
+
+        area.append(number, heading, options);
+
+        if (answerChecked) {
+
+            const explanation = document.createElement("div");
+            explanation.className = "explanation";
+
+            const isCorrect =
+                selectedAnswers[currentQuestion] === question.answer;
+
+            explanation.textContent =
+                (isCorrect ? "✓ Correct! " : "✗ Incorrect. ") +
+                question.explanation;
+
+            area.appendChild(explanation);
+        }
+
+        const nextButton = document.getElementById("nextButton");
+
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "Finish Assessment"
+                : "Next Question →";
+
+        nextButton.disabled = !answerChecked;
+        nextButton.style.opacity = answerChecked ? "1" : "0.55";
+    }
+
+    document.getElementById("nextButton").addEventListener(
+        "click",
+        () => {
+
+            if (!answerChecked) return;
+
+            if (currentQuestion < questions.length - 1) {
+
+                currentQuestion++;
+                answerChecked = false;
+
+                renderQuestion();
+
+            } else {
+
+                finishAssessment(false);
+            }
+        }
+    );
+
+    document.getElementById("exitButton").addEventListener(
+        "click",
+        () => {
+
+            const confirmed = confirm(
+                "Are you sure you want to exit this assessment? Your current attempt will not be saved."
+            );
+
+            if (!confirmed) return;
+
+            clearInterval(timerInterval);
+
+            document.getElementById("quizSection").classList.add("hidden");
+            document.getElementById("subjectSection").classList.remove("hidden");
+
+            renderStats();
+        }
+    );
+
+    function finishAssessment(timeExpired) {
+
+        clearInterval(timerInterval);
+
+        const total = questions.length;
+
+        const correct = score;
+        const wrong = total - correct;
+
+        const percentage = Math.round(
+            (correct / total) * 100
+        );
+
+        const elapsedSeconds = Math.min(
+            600,
+            Math.floor((Date.now() - startedAt) / 1000)
+        );
+
+        const minutes = Math.floor(elapsedSeconds / 60);
+        const seconds = elapsedSeconds % 60;
+
+        const history = loadHistory();
+
+        history.unshift({
+            id: Date.now().toString(),
+            subject: currentSubject,
+            score: correct,
+            total,
+            percentage,
+            date: new Date().toISOString(),
+            timeTaken: elapsedSeconds
+        });
+
+        saveHistory(history);
+
+        document.getElementById("quizSection").classList.add("hidden");
+        document.getElementById("resultSection").classList.remove("hidden");
+
+        document.getElementById("resultIcon").textContent =
+            percentage >= 80 ? "🏆" :
+            percentage >= 50 ? "👏" : "📘";
+
+        document.getElementById("resultTitle").textContent =
+            timeExpired ? "Time's Up!" : "Assessment Completed!";
+
+        document.getElementById("resultMessage").textContent =
+            percentage >= 80
+                ? "Excellent work! You have demonstrated strong knowledge in " + currentSubject + "."
+                : percentage >= 50
+                    ? "Good effort! Review the explanations and keep practising " + currentSubject + "."
+                    : "Keep learning! Review the fundamentals and try again.";
+
+        document.getElementById("resultPercentage").textContent =
+            percentage + "%";
+
+        document.getElementById("correctAnswers").textContent = correct;
+        document.getElementById("wrongAnswers").textContent = wrong;
+
+        document.getElementById("timeTaken").textContent =
+            `${minutes}m ${seconds}s`;
+
+        renderStats();
+        renderHistory();
+
+        document.getElementById("resultSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function renderStats() {
+
+        const history = loadHistory();
+
+        const total = history.length;
+
+        const average = total
+            ? Math.round(
+                history.reduce((sum, item) => sum + item.percentage, 0) / total
+            )
+            : 0;
+
+        const best = total
+            ? Math.max(...history.map(item => item.percentage))
+            : 0;
+
+        document.getElementById("totalAttempts").textContent = total;
+
+        document.getElementById("averageScore").textContent =
+            average + "%";
+
+        document.getElementById("bestScore").textContent =
+            best + "%";
+    }
+
+    function renderHistory() {
+
+        const history = loadHistory();
+        const container = document.getElementById("historyList");
+
+        container.replaceChildren();
+
+        if (history.length === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent =
+                "No assessment attempts yet. Complete your first assessment to see your history.";
+
+            container.appendChild(empty);
+            return;
+        }
+
+        history.slice(0, 10).forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "history-item";
+
+            const info = document.createElement("div");
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.subject;
+
+            const date = document.createElement("p");
+
+            const dateValue = new Date(item.date);
+
+            date.textContent = Number.isNaN(dateValue.getTime())
+                ? "Date unavailable"
+                : dateValue.toLocaleString("en-IN");
+
+            info.append(heading, date);
+
+            const scoreLabel = document.createElement("div");
+            scoreLabel.className = "history-score";
+            scoreLabel.textContent =
+                `${item.score}/${item.total} · ${item.percentage}%`;
+
+            row.append(info, scoreLabel);
+            container.appendChild(row);
+        });
+    }
+
+    document.getElementById("retryButton").addEventListener(
+        "click",
+        () => {
+
+            document.getElementById("resultSection").classList.add("hidden");
+            document.getElementById("subjectSection").classList.remove("hidden");
+
+            renderStats();
+            renderHistory();
+
+            document.getElementById("subjectSection").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    );
+
+    renderSubjects();
+    renderStats();
+    renderHistory();
+
+</script>
+
+</body>
+</html>

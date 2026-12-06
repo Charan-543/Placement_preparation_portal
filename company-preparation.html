@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Preparation | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2878a5;
+            --teal: #54a99a;
+            --gold: #d6ad72;
+            --dark: #253b4b;
+            --muted: #748493;
+            --border: #e6edf2;
+            --soft: #f3f8fb;
+            --shadow: 0 12px 35px rgba(37,59,75,.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 7%;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 35px auto 65px;
+        }
+
+        .hero {
+            padding: 40px;
+            border-radius: 24px;
+            background: linear-gradient(120deg, rgba(40,120,165,.96), rgba(84,169,154,.92));
+            color: white;
+            box-shadow: var(--shadow);
+            margin-bottom: 27px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 39px);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            line-height: 1.7;
+            opacity: .94;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .overview-card {
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 21px;
+            box-shadow: var(--shadow);
+        }
+
+        .overview-card span {
+            font-size: 24px;
+        }
+
+        .overview-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            margin: 9px 0 4px;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-top: 22px;
+        }
+
+        .company-card {
+            background: rgba(255,255,255,.97);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: .2s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .company-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #eaf3f7;
+            color: var(--primary);
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .company-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .company-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 58px;
+        }
+
+        .company-card button {
+            margin-top: 17px;
+            width: 100%;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 17px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e668e;
+        }
+
+        .btn-secondary {
+            background: #eaf3f7;
+            color: var(--primary);
+        }
+
+        .detail-section {
+            display: none;
+            margin-top: 27px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-card {
+            background: rgba(255,255,255,.97);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .topic {
+            padding: 12px;
+            background: var(--soft);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 11px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 13px;
+            background: var(--soft);
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .check-item input {
+            margin-top: 3px;
+            accent-color: var(--teal);
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .check-item.done span {
+            text-decoration: line-through;
+            color: #84939e;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #e8eef2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--primary), var(--teal));
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .general-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tip-card {
+            padding: 19px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 15px;
+        }
+
+        .tip-card span {
+            font-size: 23px;
+        }
+
+        .tip-card h4 {
+            margin: 10px 0 6px;
+            font-size: 14px;
+        }
+
+        .tip-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #fff8eb;
+            border: 1px solid #f1dfbd;
+            border-radius: 13px;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #806638;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .company-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .general-tips {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: 12px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 22px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+            }
+
+            .company-grid,
+            .general-tips,
+            .topic-list {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-card {
+                padding: 18px;
+            }
+
+            .detail-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="job-tracker.html">Job Tracker</a>
+        <a href="interview.html">Interview</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="hero-tag">COMPANY-WISE PLACEMENT PREPARATION</span>
+
+        <h1>Prepare for Your Dream Company.</h1>
+
+        <p>
+            Explore company-specific preparation guides, strengthen
+            your technical skills, practise aptitude, and track your
+            preparation journey in one place.
+        </p>
+    </section>
+
+    <section class="overview">
+
+        <div class="overview-card">
+            <span>🏢</span>
+            <h3>6 Companies</h3>
+            <p>Explore preparation guides for major recruiters.</p>
+        </div>
+
+        <div class="overview-card">
+            <span>📚</span>
+            <h3>Structured Learning</h3>
+            <p>Organise your aptitude, coding and interview preparation.</p>
+        </div>
+
+        <div class="overview-card">
+            <span>📈</span>
+            <h3>Progress Tracking</h3>
+            <p>Save completed preparation tasks automatically.</p>
+        </div>
+
+    </section>
+
+    <section>
+        <h2 class="section-title">Explore Companies</h2>
+
+        <p class="muted">
+            Select a company to explore its preparation roadmap.
+        </p>
+
+        <div class="company-grid" id="companyGrid"></div>
+    </section>
+
+    <section class="detail-section" id="detailSection">
+
+        <div class="detail-header">
+
+            <div>
+                <h2 class="section-title" id="detailTitle"></h2>
+                <p class="muted" id="detailDescription"></p>
+            </div>
+
+            <button class="btn btn-secondary" id="backButton">
+                ← Back to Companies
+            </button>
+
+        </div>
+
+        <div class="detail-card">
+
+            <h3>Recommended Skill Areas</h3>
+
+            <div class="topic-list" id="topicList"></div>
+
+        </div>
+
+        <div class="detail-card">
+
+            <h3>Preparation Checklist</h3>
+
+            <p class="muted">
+                Mark each task as completed when you finish preparing it.
+            </p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-text" id="progressText">
+                0% completed
+            </div>
+
+            <br>
+
+            <div class="checklist" id="checklist"></div>
+
+        </div>
+
+        <div class="detail-card">
+
+            <h3>Useful Preparation Links</h3>
+
+            <div class="topic-list">
+
+                <div class="topic">
+                    <a href="aptitude.html" style="color:#2878a5;font-weight:700;">
+                        Aptitude Practice →
+                    </a>
+                </div>
+
+                <div class="topic">
+                    <a href="reasoning.html" style="color:#2878a5;font-weight:700;">
+                        Reasoning Practice →
+                    </a>
+                </div>
+
+                <div class="topic">
+                    <a href="coding.html" style="color:#2878a5;font-weight:700;">
+                        Coding Practice →
+                    </a>
+                </div>
+
+                <div class="topic">
+                    <a href="interview.html" style="color:#2878a5;font-weight:700;">
+                        Interview Preparation →
+                    </a>
+                </div>
+
+                <div class="topic">
+                    <a href="resume-builder.html" style="color:#2878a5;font-weight:700;">
+                        Resume Builder →
+                    </a>
+                </div>
+
+                <div class="topic">
+                    <a href="mock-interview.html" style="color:#2878a5;font-weight:700;">
+                        Mock Interview →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section style="margin-top:35px;">
+
+        <h2 class="section-title">Smart Preparation Tips</h2>
+
+        <p class="muted">
+            Build strong fundamentals before focusing on company-specific
+            preparation.
+        </p>
+
+        <div class="general-tips">
+
+            <div class="tip-card">
+                <span>🧠</span>
+                <h4>Strengthen Fundamentals</h4>
+                <p>Understand DSA, DBMS, operating systems and computer networks.</p>
+            </div>
+
+            <div class="tip-card">
+                <span>💻</span>
+                <h4>Practise Coding</h4>
+                <p>Solve programming problems regularly using Java or Python.</p>
+            </div>
+
+            <div class="tip-card">
+                <span>📊</span>
+                <h4>Improve Aptitude</h4>
+                <p>Practise percentages, ratios, averages and logical reasoning.</p>
+            </div>
+
+            <div class="tip-card">
+                <span>🎤</span>
+                <h4>Prepare for Interviews</h4>
+                <p>Practise explaining your projects and technical concepts.</p>
+            </div>
+
+            <div class="tip-card">
+                <span>📄</span>
+                <h4>Build Your Resume</h4>
+                <p>Highlight projects, technical skills and measurable achievements.</p>
+            </div>
+
+            <div class="tip-card">
+                <span>🔁</span>
+                <h4>Revise Consistently</h4>
+                <p>Review previously studied concepts and track your progress.</p>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <strong>Important:</strong> These are general preparation
+            recommendations, not official recruitment criteria. Selection
+            rounds, eligibility, technologies and assessment patterns can
+            change between companies, roles and hiring drives. Always check
+            the current official careers page and job description.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn • Practise • Succeed.
+</footer>
+
+<script>
+    const companies = {
+
+        tcs: {
+            name: "TCS",
+            icon: "TCS",
+            description: "Prepare for opportunities at Tata Consultancy Services.",
+            topics: [
+                "Quantitative Aptitude",
+                "Logical Reasoning",
+                "Verbal Ability",
+                "Programming Fundamentals",
+                "Data Structures and Algorithms",
+                "Coding Problem Solving",
+                "Database Management Systems",
+                "Communication Skills"
+            ],
+            tasks: [
+                "Practise percentages, ratios and averages.",
+                "Solve logical reasoning problems.",
+                "Revise verbal ability and grammar.",
+                "Practise Java or Python fundamentals.",
+                "Study arrays, strings and sorting.",
+                "Revise DBMS and SQL queries.",
+                "Prepare your academic project explanation.",
+                "Practise common HR interview questions."
+            ]
+        },
+
+        deloitte: {
+            name: "Deloitte",
+            icon: "D",
+            description: "Build analytical, technical and communication skills.",
+            topics: [
+                "Quantitative Aptitude",
+                "Logical Reasoning",
+                "Verbal Communication",
+                "Programming Fundamentals",
+                "SQL and DBMS",
+                "Problem Solving",
+                "Project Explanation",
+                "Behavioural Interview Preparation"
+            ],
+            tasks: [
+                "Practise quantitative aptitude questions.",
+                "Improve logical and analytical reasoning.",
+                "Revise programming fundamentals.",
+                "Practise SQL queries and joins.",
+                "Study basic data structures.",
+                "Prepare your resume and project explanation.",
+                "Practise behavioural interview questions.",
+                "Improve spoken communication."
+            ]
+        },
+
+        infosys: {
+            name: "Infosys",
+            icon: "I",
+            description: "Develop problem-solving and programming fundamentals.",
+            topics: [
+                "Mathematical Aptitude",
+                "Logical Reasoning",
+                "Verbal Ability",
+                "Programming Concepts",
+                "Data Structures",
+                "Algorithms",
+                "Pseudocode",
+                "Technical Interviews"
+            ],
+            tasks: [
+                "Practise mathematical aptitude.",
+                "Solve logical reasoning exercises.",
+                "Revise verbal ability.",
+                "Study programming concepts.",
+                "Practise arrays and strings.",
+                "Learn searching and sorting algorithms.",
+                "Solve coding problems regularly.",
+                "Prepare technical interview answers."
+            ]
+        },
+
+        accenture: {
+            name: "Accenture",
+            icon: "A",
+            description: "Prepare for technology and problem-solving roles.",
+            topics: [
+                "Cognitive Aptitude",
+                "Logical Reasoning",
+                "Communication Skills",
+                "Coding Fundamentals",
+                "Pseudocode",
+                "SQL",
+                "Cloud Fundamentals",
+                "Technical Interviews"
+            ],
+            tasks: [
+                "Practise numerical aptitude.",
+                "Improve logical reasoning.",
+                "Revise communication fundamentals.",
+                "Practise pseudocode questions.",
+                "Solve basic coding problems.",
+                "Learn SQL and database concepts.",
+                "Understand cloud computing basics.",
+                "Prepare your project explanation."
+            ]
+        },
+
+        wipro: {
+            name: "Wipro",
+            icon: "W",
+            description: "Strengthen core programming and analytical abilities.",
+            topics: [
+                "Quantitative Aptitude",
+                "Logical Reasoning",
+                "English Communication",
+                "Programming Fundamentals",
+                "Data Structures",
+                "Computer Networks",
+                "DBMS",
+                "Interview Preparation"
+            ],
+            tasks: [
+                "Practise quantitative aptitude.",
+                "Solve reasoning problems.",
+                "Improve English communication.",
+                "Revise C, Java or Python.",
+                "Study basic data structures.",
+                "Revise DBMS and computer networks.",
+                "Practise coding questions.",
+                "Prepare HR and technical answers."
+            ]
+        },
+
+        jpmorgan: {
+            name: "JPMorgan Chase",
+            icon: "JPMC",
+            description: "Build strong computer science and analytical foundations.",
+            topics: [
+                "Data Structures and Algorithms",
+                "Problem Solving",
+                "Java or Python",
+                "Object-Oriented Programming",
+                "DBMS and SQL",
+                "Operating Systems",
+                "Computer Networks",
+                "Technical Interview Preparation"
+            ],
+            tasks: [
+                "Study arrays, linked lists and trees.",
+                "Practise searching and sorting.",
+                "Solve algorithmic coding problems.",
+                "Strengthen Java or Python.",
+                "Revise object-oriented programming.",
+                "Study DBMS and SQL.",
+                "Revise operating systems and networks.",
+                "Practise explaining projects and design decisions."
+            ]
+        }
+
+    };
+
+    const STORAGE_KEY = "companyPreparationProgress";
+
+    let progress = loadProgress();
+    let currentCompany = null;
+
+    function loadProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            return saved && typeof saved === "object" && !Array.isArray(saved)
+                ? saved
+                : {};
+
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function saveProgress() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function renderCompanies() {
+
+        const grid = document.getElementById("companyGrid");
+
+        grid.innerHTML = Object.entries(companies).map(([id, company]) => {
+
+            const completed = (progress[id] || []).filter(Boolean).length;
+
+            const percentage = Math.round(
+                completed / company.tasks.length * 100
+            );
+
+            return `
+                <article class="company-card">
+
+                    <div class="company-icon">
+                        ${escapeHTML(company.icon)}
+                    </div>
+
+                    <h3>${escapeHTML(company.name)}</h3>
+
+                    <p>${escapeHTML(company.description)}</p>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${percentage}%"></div>
+                    </div>
+
+                    <div class="progress-text">
+                        ${percentage}% preparation completed
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openCompany('${id}')"
+                    >
+                        Explore Preparation →
+                    </button>
+
+                </article>
+            `;
+
+        }).join("");
+    }
+
+    function openCompany(id) {
+
+        const company = companies[id];
+
+        if (!company) return;
+
+        currentCompany = id;
+
+        const savedTasks = progress[id] || [];
+
+        document.getElementById("detailTitle").textContent =
+            company.name + " Preparation Roadmap";
+
+        document.getElementById("detailDescription").textContent =
+            company.description;
+
+        document.getElementById("topicList").innerHTML =
+            company.topics.map(topic => `
+                <div class="topic">✓ ${escapeHTML(topic)}</div>
+            `).join("");
+
+        document.getElementById("checklist").innerHTML =
+            company.tasks.map((task, index) => `
+                <label class="check-item ${savedTasks[index] ? "done" : ""}">
+
+                    <input
+                        type="checkbox"
+                        ${savedTasks[index] ? "checked" : ""}
+                        onchange="toggleTask(${index}, this.checked)"
+                    >
+
+                    <span>${escapeHTML(task)}</span>
+
+                </label>
+            `).join("");
+
+        document.getElementById("detailSection").style.display = "block";
+
+        document.getElementById("detailSection").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        updateCompanyProgress();
+    }
+
+    function toggleTask(index, checked) {
+
+        if (!currentCompany) return;
+
+        if (!progress[currentCompany]) {
+            progress[currentCompany] = [];
+        }
+
+        progress[currentCompany][index] = checked;
+
+        saveProgress();
+
+        const item = document.querySelectorAll(".check-item")[index];
+
+        if (item) {
+            item.classList.toggle("done", checked);
+        }
+
+        updateCompanyProgress();
+        renderCompanies();
+    }
+
+    function updateCompanyProgress() {
+
+        const company = companies[currentCompany];
+
+        if (!company) return;
+
+        const tasks = progress[currentCompany] || [];
+
+        const completed = company.tasks.filter(
+            (_, index) => tasks[index]
+        ).length;
+
+        const percentage = Math.round(
+            completed / company.tasks.length * 100
+        );
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+        document.getElementById("progressText").textContent =
+            `${completed} of ${company.tasks.length} tasks completed • ${percentage}%`;
+    }
+
+    document.getElementById("backButton")
+        .addEventListener("click", () => {
+
+            document.getElementById("detailSection").style.display = "none";
+
+            document.getElementById("companyGrid").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            currentCompany = null;
+        });
+
+    renderCompanies();
+
+</script>
+
+</body>
+</html>

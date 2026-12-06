@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Calendar | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #253B4B;
+            --blue: #2878A5;
+            --teal: #54A99A;
+            --gold: #D6AD72;
+            --muted: #748493;
+            --border: #E7EDF1;
+            --white: #FFFFFF;
+            --soft: #F7FAFC;
+            --danger: #D75D5D;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--navy);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 32px 22px 65px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 11px 17px;
+            border-radius: 11px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #EAF4F8, #F2F8F6);
+            padding: 35px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 13px;
+            background: white;
+            color: var(--teal);
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 7px 22px rgba(37, 59, 75, 0.04);
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            margin: 9px 0 0;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+            gap: 23px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 23px;
+            box-shadow: 0 7px 22px rgba(37, 59, 75, 0.04);
+        }
+
+        .panel h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin: 0 0 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .month-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .month-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .month-controls button {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--blue);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .month-controls button:hover {
+            background: #EEF6FA;
+        }
+
+        .weekdays, .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .weekday {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 9px 0;
+        }
+
+        .day {
+            min-height: 91px;
+            border: 1px solid #EDF1F4;
+            border-radius: 11px;
+            padding: 8px;
+            background: #FCFDFE;
+            cursor: pointer;
+            transition: 0.2s;
+            overflow: hidden;
+        }
+
+        .day:hover {
+            border-color: #A9CCDB;
+            background: #F2F8FA;
+        }
+
+        .day.other-month {
+            opacity: 0.35;
+        }
+
+        .day.today {
+            border: 2px solid var(--blue);
+            background: #F0F7FA;
+        }
+
+        .day.selected {
+            background: #E8F3F8;
+            border: 2px solid var(--teal);
+        }
+
+        .day-number {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .event-dot {
+            display: block;
+            padding: 4px 5px;
+            border-radius: 5px;
+            margin-top: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .event-dot.interview {
+            background: #EAF1FC;
+            color: #4B6EAA;
+        }
+
+        .event-dot.deadline {
+            background: #FFF3E7;
+            color: #B77C3D;
+        }
+
+        .event-dot.preparation {
+            background: #EAF6F1;
+            color: #438B70;
+        }
+
+        .event-dot.exam {
+            background: #F2EDFA;
+            color: #8064A6;
+        }
+
+        .event-dot.other {
+            background: #F1F3F5;
+            color: #687985;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .legend-color {
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+        }
+
+        .event-form {
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: #FCFDFE;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40, 120, 165, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #21678F;
+        }
+
+        .cancel-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 9px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .selected-date {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 13px;
+            margin: 0 0 17px;
+        }
+
+        .event-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .event-card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 15px;
+        }
+
+        .event-card.completed {
+            opacity: 0.65;
+        }
+
+        .event-card.completed h3 {
+            text-decoration: line-through;
+        }
+
+        .event-card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .event-card h3 {
+            font-size: 15px;
+            margin: 0 0 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .event-meta {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .category-label {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #EAF4F8;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .event-description {
+            color: #667987;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .event-actions button {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: #EEF5F8;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .event-actions .delete {
+            background: #FFF0F0;
+            color: var(--danger);
+        }
+
+        .empty-state {
+            padding: 28px 15px;
+            text-align: center;
+            border: 1px dashed #DCE5EA;
+            background: #FAFCFD;
+            border-radius: 13px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .event-section {
+            margin-top: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+        }
+
+        .filter-select {
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--navy);
+            background: white;
+            font-size: 12px;
+        }
+
+        .notice {
+            background: #F3F8F6;
+            border: 1px solid #DCEDE7;
+            color: #5C8278;
+            padding: 13px 15px;
+            border-radius: 11px;
+            margin-top: 22px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 35px 10px 10px;
+        }
+
+        @media(max-width: 950px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .page {
+                padding: 20px 12px 45px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .panel {
+                padding: 16px 12px;
+            }
+
+            .day {
+                min-height: 65px;
+                padding: 5px;
+            }
+
+            .event-dot {
+                font-size: 8px;
+                padding: 3px;
+            }
+
+            .weekday {
+                font-size: 9px;
+            }
+
+            .month-title {
+                font-size: 17px;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">Placement Preparation Portal</div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-label">PLAN YOUR NEXT MILESTONE</span>
+        <h1>Placement Calendar 📅</h1>
+        <p>
+            Organise your placement journey. Schedule interviews, company
+            deadlines, exams, mock tests and daily preparation activities.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Events</span>
+            <h2 id="totalEvents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Upcoming Events</span>
+            <h2 id="upcomingEvents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed Events</span>
+            <h2 id="completedEvents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Today's Events</span>
+            <h2 id="todayEvents">0</h2>
+        </div>
+
+    </section>
+
+    <main class="main-grid">
+
+        <section class="panel">
+
+            <div class="calendar-header">
+
+                <div class="month-title" id="monthTitle"></div>
+
+                <div class="month-controls">
+                    <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+                    <button type="button" id="todayButton" aria-label="Go to today">•</button>
+                    <button type="button" id="nextMonth" aria-label="Next month">›</button>
+                </div>
+
+            </div>
+
+            <div class="weekdays">
+                <div class="weekday">SUN</div>
+                <div class="weekday">MON</div>
+                <div class="weekday">TUE</div>
+                <div class="weekday">WED</div>
+                <div class="weekday">THU</div>
+                <div class="weekday">FRI</div>
+                <div class="weekday">SAT</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#4B6EAA"></span>
+                    Interview
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#B77C3D"></span>
+                    Deadline
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#438B70"></span>
+                    Preparation
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#8064A6"></span>
+                    Exam
+                </div>
+            </div>
+
+            <div class="event-section">
+
+                <div class="section-heading">
+                    <h2>Events on Selected Date</h2>
+                    <span id="selectedDateText" class="event-meta"></span>
+                </div>
+
+                <div id="selectedEvents" class="event-list"></div>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2 id="formHeading">Add New Event</h2>
+
+            <p class="subtitle" id="formSubtitle">
+                Add an important activity to your placement calendar.
+            </p>
+
+            <form id="eventForm" class="event-form">
+
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input
+                        type="text"
+                        id="eventTitle"
+                        placeholder="Example: Deloitte Interview"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory">Category</label>
+
+                    <select id="eventCategory" required>
+                        <option value="Interview">Interview</option>
+                        <option value="Deadline">Deadline</option>
+                        <option value="Preparation">Preparation</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate">Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventTime">Time (Optional)</label>
+                    <input type="time" id="eventTime">
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Description (Optional)</label>
+                    <textarea
+                        id="eventDescription"
+                        placeholder="Add important details..."
+                        maxlength="1000"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn" id="saveButton">
+                    + Save Event
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelButton"
+                    hidden
+                >
+                    Cancel Editing
+                </button>
+
+            </form>
+
+            <div class="event-section">
+
+                <div class="section-heading">
+                    <h2>All Events</h2>
+
+                    <select id="eventFilter" class="filter-select">
+                        <option value="All">All Categories</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Deadline">Deadline</option>
+                        <option value="Preparation">Preparation</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="allEvents" class="event-list"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="notice">
+        🔒 Your calendar events are stored in this browser using local storage.
+        This is a personal planning calendar, not a live company recruitment feed.
+    </div>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal. Plan Smart. Prepare Better.
+    </footer>
+
+</div>
+
+<script>
+
+    const STORAGE_KEY = "placementCalendarEvents";
+
+    let events = loadEvents();
+
+    let currentDate = new Date();
+    let selectedDate = getDateKey(new Date());
+    let editingId = null;
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthTitle = document.getElementById("monthTitle");
+    const eventForm = document.getElementById("eventForm");
+
+    const eventTitle = document.getElementById("eventTitle");
+    const eventCategory = document.getElementById("eventCategory");
+    const eventDate = document.getElementById("eventDate");
+    const eventTime = document.getElementById("eventTime");
+    const eventDescription = document.getElementById("eventDescription");
+
+    const selectedEvents = document.getElementById("selectedEvents");
+    const allEvents = document.getElementById("allEvents");
+
+    function loadEvents() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveEvents() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(events)
+        );
+    }
+
+    function getDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function formatDate(dateString) {
+        const [year, month, day] = dateString.split("-").map(Number);
+
+        return new Date(year, month - 1, day).toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            }
+        );
+    }
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+    function updateStats() {
+
+        const today = getDateKey(new Date());
+
+        const upcoming = events.filter(event =>
+            !event.completed && event.date >= today
+        );
+
+        const completed = events.filter(event =>
+            event.completed
+        );
+
+        const todayCount = events.filter(event =>
+            event.date === today
+        );
+
+        document.getElementById("totalEvents").textContent =
+            events.length;
+
+        document.getElementById("upcomingEvents").textContent =
+            upcoming.length;
+
+        document.getElementById("completedEvents").textContent =
+            completed.length;
+
+        document.getElementById("todayEvents").textContent =
+            todayCount.length;
+    }
+
+    function renderCalendar() {
+
+        calendarGrid.replaceChildren();
+
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        monthTitle.textContent = currentDate.toLocaleDateString(
+            "en-IN",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const todayKey = getDateKey(new Date());
+
+        const totalCells = Math.ceil(
+            (firstDay + daysInMonth) / 7
+        ) * 7;
+
+        for (let index = 0; index < totalCells; index++) {
+
+            const dateNumber = index - firstDay + 1;
+
+            const date = new Date(year, month, dateNumber);
+
+            const dateKey = getDateKey(date);
+
+            const isCurrentMonth =
+                date.getMonth() === month;
+
+            const dayEvents = events.filter(
+                event => event.date === dateKey
+            );
+
+            const day = createElement("div", "day");
+
+            if (!isCurrentMonth) {
+                day.classList.add("other-month");
+            }
+
+            if (dateKey === todayKey) {
+                day.classList.add("today");
+            }
+
+            if (dateKey === selectedDate) {
+                day.classList.add("selected");
+            }
+
+            day.appendChild(
+                createElement(
+                    "div",
+                    "day-number",
+                    String(date.getDate())
+                )
+            );
+
+            dayEvents.slice(0, 2).forEach(event => {
+
+                const categoryClass =
+                    event.category.toLowerCase().replace(/\s+/g, "-");
+
+                const dot = createElement(
+                    "span",
+                    "event-dot " + categoryClass,
+                    event.title
+                );
+
+                day.appendChild(dot);
+            });
+
+            if (dayEvents.length > 2) {
+                day.appendChild(
+                    createElement(
+                        "span",
+                        "event-meta",
+                        `+${dayEvents.length - 2} more`
+                    )
+                );
+            }
+
+            day.addEventListener("click", () => {
+
+                selectedDate = dateKey;
+
+                eventDate.value = selectedDate;
+
+                if (!isCurrentMonth) {
+                    currentDate = new Date(
+                        date.getFullYear(),
+                        date.getMonth(),
+                        1
+                    );
+                }
+
+                renderAll();
+            });
+
+            calendarGrid.appendChild(day);
+        }
+    }
+
+    function createEventCard(event) {
+
+        const card = createElement(
+            "article",
+            "event-card" + (event.completed ? " completed" : "")
+        );
+
+        const top = createElement("div", "event-card-top");
+
+        const headingArea = createElement("div", "");
+
+        headingArea.appendChild(
+            createElement(
+                "span",
+                "category-label",
+                event.category
+            )
+        );
+
+        headingArea.appendChild(
+            createElement("h3", "", event.title)
+        );
+
+        top.appendChild(headingArea);
+        card.appendChild(top);
+
+        let metaText = formatDate(event.date);
+
+        if (event.time) {
+            metaText += " · " + event.time;
+        }
+
+        card.appendChild(
+            createElement("div", "event-meta", metaText)
+        );
+
+        if (event.description) {
+            card.appendChild(
+                createElement(
+                    "p",
+                    "event-description",
+                    event.description
+                )
+            );
+        }
+
+        const actions = createElement("div", "event-actions");
+
+        const completeButton = createElement(
+            "button",
+            "",
+            event.completed ? "↩ Reopen" : "✓ Complete"
+        );
+
+        completeButton.type = "button";
+
+        completeButton.addEventListener("click", () => {
+            toggleComplete(event.id);
+        });
+
+        const editButton = createElement(
+            "button",
+            "",
+            "✏️ Edit"
+        );
+
+        editButton.type = "button";
+
+        editButton.addEventListener("click", () => {
+            editEvent(event.id);
+        });
+
+        const deleteButton = createElement(
+            "button",
+            "delete",
+            "🗑 Delete"
+        );
+
+        deleteButton.type = "button";
+
+        deleteButton.addEventListener("click", () => {
+            deleteEvent(event.id);
+        });
+
+        actions.appendChild(completeButton);
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        card.appendChild(actions);
+
+        return card;
+    }
+
+    function renderSelectedEvents() {
+
+        selectedEvents.replaceChildren();
+
+        document.getElementById("selectedDateText").textContent =
+            formatDate(selectedDate);
+
+        const dateEvents = events
+            .filter(event => event.date === selectedDate)
+            .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+
+        if (dateEvents.length === 0) {
+
+            const empty = createElement("div", "empty-state");
+
+            empty.appendChild(
+                createElement("strong", "", "No events scheduled")
+            );
+
+            empty.appendChild(
+                createElement(
+                    "span",
+                    "",
+                    "Select another date or add a new event using the form."
+                )
+            );
+
+            selectedEvents.appendChild(empty);
+            return;
+        }
+
+        dateEvents.forEach(event => {
+            selectedEvents.appendChild(
+                createEventCard(event)
+            );
+        });
+    }
+
+    function renderAllEvents() {
+
+        allEvents.replaceChildren();
+
+        const filter = document.getElementById("eventFilter").value;
+
+        const filtered = events
+            .filter(event =>
+                filter === "All" || event.category === filter
+            )
+            .sort((a, b) => {
+                const dateComparison = a.date.localeCompare(b.date);
+
+                if (dateComparison !== 0) {
+                    return dateComparison;
+                }
+
+                return (a.time || "").localeCompare(b.time || "");
+            });
+
+        if (filtered.length === 0) {
+
+            const empty = createElement("div", "empty-state");
+
+            empty.appendChild(
+                createElement("strong", "", "No events found")
+            );
+
+            empty.appendChild(
+                createElement(
+                    "span",
+                    "",
+                    "Add an event or change the selected category."
+                )
+            );
+
+            allEvents.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach(event => {
+            allEvents.appendChild(
+                createEventCard(event)
+            );
+        });
+    }
+
+    function renderAll() {
+        renderCalendar();
+        renderSelectedEvents();
+        renderAllEvents();
+        updateStats();
+    }
+
+    eventForm.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const title = eventTitle.value.trim();
+        const category = eventCategory.value;
+        const date = eventDate.value;
+
+        if (!title || !date) {
+            alert("Please enter an event title and date.");
+            return;
+        }
+
+        const now = new Date().toISOString();
+
+        if (editingId) {
+
+            const index = events.findIndex(
+                event => event.id === editingId
+            );
+
+            if (index !== -1) {
+
+                events[index] = {
+                    ...events[index],
+                    title,
+                    category,
+                    date,
+                    time: eventTime.value,
+                    description: eventDescription.value.trim(),
+                    updatedAt: now
+                };
+            }
+
+        } else {
+
+            events.push({
+                id: Date.now().toString() +
+                    Math.random().toString(36).slice(2),
+                title,
+                category,
+                date,
+                time: eventTime.value,
+                description: eventDescription.value.trim(),
+                completed: false,
+                createdAt: now,
+                updatedAt: now
+            });
+        }
+
+        selectedDate = date;
+
+        currentDate = new Date(
+            Number(date.slice(0, 4)),
+            Number(date.slice(5, 7)) - 1,
+            1
+        );
+
+        saveEvents();
+        resetForm();
+        renderAll();
+    });
+
+    function editEvent(id) {
+
+        const event = events.find(item => item.id === id);
+
+        if (!event) return;
+
+        editingId = id;
+
+        eventTitle.value = event.title;
+        eventCategory.value = event.category;
+        eventDate.value = event.date;
+        eventTime.value = event.time || "";
+        eventDescription.value = event.description || "";
+
+        document.getElementById("formHeading").textContent =
+            "Edit Event";
+
+        document.getElementById("formSubtitle").textContent =
+            "Update the details of your placement activity.";
+
+        document.getElementById("saveButton").textContent =
+            "Update Event";
+
+        document.getElementById("cancelButton").hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function resetForm() {
+
+        eventForm.reset();
+
+        editingId = null;
+
+        document.getElementById("formHeading").textContent =
+            "Add New Event";
+
+        document.getElementById("formSubtitle").textContent =
+            "Add an important activity to your placement calendar.";
+
+        document.getElementById("saveButton").textContent =
+            "+ Save Event";
+
+        document.getElementById("cancelButton").hidden = true;
+
+        eventDate.value = selectedDate;
+    }
+
+    function toggleComplete(id) {
+
+        const event = events.find(item => item.id === id);
+
+        if (!event) return;
+
+        event.completed = !event.completed;
+        event.updatedAt = new Date().toISOString();
+
+        saveEvents();
+        renderAll();
+    }
+
+    function deleteEvent(id) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this event?"
+        );
+
+        if (!confirmed) return;
+
+        events = events.filter(event => event.id !== id);
+
+        if (editingId === id) {
+            resetForm();
+        }
+
+        saveEvents();
+        renderAll();
+    }
+
+    document.getElementById("prevMonth").addEventListener(
+        "click",
+        () => {
+            currentDate = new Date(
+                currentDate.getFullYear(),
+                currentDate.getMonth() - 1,
+                1
+            );
+
+            renderAll();
+        }
+    );
+
+    document.getElementById("nextMonth").addEventListener(
+        "click",
+        () => {
+            currentDate = new Date(
+                currentDate.getFullYear(),
+                currentDate.getMonth() + 1,
+                1
+            );
+
+            renderAll();
+        }
+    );
+
+    document.getElementById("todayButton").addEventListener(
+        "click",
+        () => {
+            currentDate = new Date();
+            selectedDate = getDateKey(new Date());
+
+            eventDate.value = selectedDate;
+
+            renderAll();
+        }
+    );
+
+    document.getElementById("cancelButton").addEventListener(
+        "click",
+        resetForm
+    );
+
+    document.getElementById("eventFilter").addEventListener(
+        "change",
+        renderAllEvents
+    );
+
+    eventDate.value = selectedDate;
+
+    renderAll();
+
+</script>
+
+</body>
+</html>

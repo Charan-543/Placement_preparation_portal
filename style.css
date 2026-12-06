@@ -1,0 +1,1226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+}
+
+/* Navigation */
+
+header {
+    background-color: #172554;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 16px;
+}
+
+/* Home Section */
+
+#home {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+#home h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #facc15;
+    color: #172554;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* About Section */
+
+#about {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#about h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+/* Preparation Section */
+
+#courses {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#courses h2 {
+    color: #172554;
+    margin-bottom: 30px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    width: 230px;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 20px;
+}
+
+/* Contact Section */
+
+#contact {
+    text-align: center;
+    padding: 40px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.start-btn {
+    display: inline-block;
+    background-color: #facc15;
+    color: #172554;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.start-btn:hover {
+    background-color: white;
+}
+/* Aptitude Page */
+
+.aptitude-banner {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.aptitude-banner h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.aptitude-banner p {
+    font-size: 18px;
+}
+
+#topics {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#topics h2 {
+    color: #172554;
+    margin-bottom: 30px;
+}
+
+#practice {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#practice h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+.explore-btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.explore-btn:hover {
+    background-color: #172554;
+}
+/* Quiz Page */
+
+.quiz-banner {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.quiz-container {
+    background-color: white;
+    width: 80%;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.question {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f4f6fb;
+    border-radius: 8px;
+}
+
+.question h3 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.question label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.quiz-container button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-container button:hover {
+    background-color: #172554;
+}
+
+#result {
+    margin-top: 25px;
+    color: #15803d;
+    text-align: center;
+}
+/* Reasoning Page */
+
+.reasoning-banner {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.reasoning-banner h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.reasoning-banner p {
+    font-size: 18px;
+}
+
+#topics {
+    background-color: #f4f6fb;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#topics h2 {
+    color: #172554;
+    margin-bottom: 35px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+/* Reasoning Quiz Design */
+
+#reasoningQuizForm .question {
+    background-color: #f4f6fb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+#reasoningQuizForm .question label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+}
+
+#reasoningQuizForm .question h3 {
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+#reasoningResult {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #15803d;
+}
+.coding-banner {
+    background-color: #15803d;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.coding-banner h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.coding-banner p {
+    font-size: 18px;
+}
+#codingQuizForm .question {
+    background-color: #f4f6fb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+#codingQuizForm .question label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+}
+
+#codingQuizForm .question h3 {
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+#codingResult {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #15803d;
+}
+.interview-banner {
+    background-color: #7c3aed;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.interview-banner h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.interview-banner p {
+    font-size: 18px;
+}
+.hr-container {
+    width: 85%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.hr-card {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hr-card h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.hr-card p {
+    color: #444;
+    line-height: 1.7;
+}
+.register-banner {
+    background-color: #0f766e;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.register-container {
+    background-color: white;
+    width: 85%;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.register-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.register-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.register-container input,
+.register-container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.register-container button:hover {
+    background-color: #115e59;
+}
+
+#registerMessage {
+    text-align: center;
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+}
+.login-banner {
+    background-color: #1d4ed8;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.login-container {
+    background-color: white;
+    width: 85%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-container button:hover {
+    background-color: #172554;
+}
+
+#loginMessage {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+}
+.dashboard-banner {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.dashboard-banner h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.dashboard-container {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.dashboard-container h2 {
+    color: #172554;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    margin-bottom: 20px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.dashboard-card a:hover {
+    background-color: #172554;
+}
+
+.dashboard-info {
+    background-color: #f4f6fb;
+    padding: 40px 30px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.dashboard-info h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.dashboard-info ul {
+    max-width: 600px;
+    margin: auto;
+    line-height: 2;
+}
+/* Tablet Screen */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-top: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quiz-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+}
+
+
+/* Mobile Screen */
+
+@media screen and (max-width: 480px) {
+
+    header h2 {
+        font-size: 20px;
+    }
+
+    nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    .home h1 {
+        font-size: 25px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .quiz-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .register-container,
+    .login-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .coding-banner h1,
+    .interview-banner h1,
+    .reasoning-banner h1,
+    .aptitude-banner h1 {
+        font-size: 27px;
+    }
+
+}
+/* Professional Preparation Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    color: #172554;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+@media screen and (max-width: 600px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Student Profile Page */
+
+.profile-banner {
+    background-color: #4338ca;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.profile-container {
+    background-color: white;
+    width: 85%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.profile-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.profile-container h2 {
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.profile-details {
+    text-align: left;
+}
+
+.profile-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-item strong {
+    color: #172554;
+}
+
+.profile-item span {
+    color: #555;
+    text-align: right;
+}
+
+.profile-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.profile-btn:hover {
+    background-color: #172554;
+}
+
+@media screen and (max-width: 480px) {
+    .profile-container {
+        padding: 20px;
+    }
+
+    .profile-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-item span {
+        text-align: left;
+    }
+}
+.performance-banner {
+    background-color: #0369a1;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.performance-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.performance-card {
+    background-color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.performance-card h3 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.performance-card p {
+    color: #15803d;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+    .performance-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Search Feature */
+
+.search-container {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.search-container input {
+    width: 80%;
+    max-width: 500px;
+    padding: 15px;
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #172554;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+/* Contact Page */
+
+.contact-banner {
+    background-color: #0f766e;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contact-container {
+    background-color: white;
+    width: 85%;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.contact-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.contact-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.contact-container textarea {
+    resize: vertical;
+}
+
+.contact-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.contact-container button:hover {
+    background-color: #115e59;
+}
+
+#contactResult {
+    text-align: center;
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+}
+/* Forgot Password Page */
+
+.forgot-banner {
+    background-color: #9333ea;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.forgot-container {
+    background-color: white;
+    width: 85%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.forgot-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.forgot-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.forgot-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.forgot-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.forgot-container button:hover {
+    background-color: #6b21a8;
+}
+
+#forgotMessage {
+    text-align: center;
+    margin-top: 20px;
+    color: green;
+}
+
+.back-login {
+    text-align: center;
+    margin-top: 20px;
+}
+/* ADMIN DASHBOARD */
+
+.admin-banner {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.admin-container {
+    padding: 40px 8%;
+}
+
+.admin-container h2 {
+    margin: 30px 0 20px;
+    color: #243b55;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.admin-stat-card h3 {
+    color: #007bff;
+    font-size: 30px;
+}
+
+.admin-modules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.admin-modules a {
+    background: #243b55;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.admin-modules a:hover {
+    background: #007bff;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.admin-table th,
+.admin-table td {
+    border: 1px solid #ddd;
+    padding: 14px;
+    text-align: center;
+}
+
+.admin-table th {
+    background: #243b55;
+    color: white;
+}
+
+.admin-note {
+    margin-top: 20px;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .admin-stats,
+    .admin-modules {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-stats,
+    .admin-modules {
+        grid-template-columns: 1fr;
+    }
+}
+/* RESPONSIVE WEBSITE DESIGN */
+
+/* Tablet screens */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+
+    header h2 {
+        font-size: 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-modules {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-container {
+        padding: 20px 5%;
+    }
+
+    .admin-table {
+        font-size: 12px;
+    }
+
+}
+/* DARK MODE BUTTON */
+
+#darkModeButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #243b55;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    z-index: 9999;
+    font-size: 14px;
+}
+
+/* DARK MODE BACKGROUND */
+
+body.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+/* DARK MODE HEADINGS */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode label {
+    color: white;
+}
+
+/* DARK MODE CARDS */
+
+body.dark-mode .card,
+body.dark-mode .admin-stat-card,
+body.dark-mode .admin-container,
+body.dark-mode .quiz-container,
+body.dark-mode .register-container,
+body.dark-mode .login-container,
+body.dark-mode .profile-container,
+body.dark-mode .performance-card,
+body.dark-mode .contact-container,
+body.dark-mode .forgot-container {
+    background: #252525;
+    color: white;
+}
+
+/* DARK MODE INPUTS */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #333;
+    color: white;
+    border: 1px solid #777;
+}
+
+/* DARK MODE TABLE */
+
+body.dark-mode table {
+    background: #252525;
+    color: white;
+}
+
+body.dark-mode td {
+    color: white;
+    border-color: #555;
+}
+/* LOGOUT BUTTON */
+
+.logout-btn {
+    background: #e63946;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.logout-btn:hover {
+    background: #b71c1c;
+}

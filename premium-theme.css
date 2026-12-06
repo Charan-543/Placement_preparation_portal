@@ -1,0 +1,157 @@
+/* =========================================
+   PLACEMENT PREPARATION PORTAL
+   PREMIUM IMAGE SLIDESHOW BACKGROUND
+========================================= */
+
+:root {
+    --ocean-blue: #2878A5;
+    --soft-teal: #54A99A;
+    --champagne: #D6AD72;
+    --pearl-white: #F7FAFC;
+    --dark-text: #253B4B;
+    --muted-text: #748493;
+}
+
+/* Main page */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: transparent !important;
+    color: var(--dark-text);
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+/* Background slideshow */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1920"),
+        url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920"),
+        url("https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920"),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: premiumBackgroundSlideshow 32s infinite;
+}
+
+/* Soft light overlay */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        rgba(247, 250, 252, 0.93),
+        rgba(239, 247, 249, 0.89),
+        rgba(255, 255, 255, 0.92)
+    );
+}
+
+/* Smooth image transitions */
+
+@keyframes premiumBackgroundSlideshow {
+
+    0%, 22% {
+        background-image:
+            url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1920");
+    }
+
+    25%, 47% {
+        background-image:
+            url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920");
+    }
+
+    50%, 72% {
+        background-image:
+            url("https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920");
+    }
+
+    75%, 97% {
+        background-image:
+            url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920");
+    }
+
+    100% {
+        background-image:
+            url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1920");
+    }
+}
+
+/* Premium cards */
+
+.card,
+.feature-card,
+.stat-card,
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(37, 59, 75, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover,
+.feature-card:hover,
+.stat-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(37, 59, 75, 0.12);
+}
+
+/* Premium buttons */
+
+button,
+.btn {
+    transition: all 0.25s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Text colours */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--dark-text);
+}
+
+p {
+    color: var(--muted-text);
+}
+
+/* Accessibility: reduce animation */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Interview | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2878a5;
+            --teal: #54a99a;
+            --gold: #d6ad72;
+            --dark: #253b4b;
+            --muted: #748493;
+            --white: #ffffff;
+            --border: #e6edf2;
+            --soft: #f3f8fb;
+            --shadow: 0 12px 35px rgba(37, 59, 75, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        button, textarea, select {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 7%;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 35px auto 65px;
+        }
+
+        .hero {
+            padding: 38px;
+            border-radius: 24px;
+            background: linear-gradient(120deg, rgba(40,120,165,.96), rgba(84,169,154,.92));
+            color: white;
+            box-shadow: var(--shadow);
+            margin-bottom: 27px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 39px);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            line-height: 1.7;
+            opacity: .94;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 23px;
+            align-items: start;
+        }
+
+        .card {
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .setup-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: white;
+            color: var(--dark);
+            outline: none;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(40,120,165,.09);
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 19px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e668e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #eaf3f7;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #dcecf3;
+        }
+
+        .btn-light {
+            background: #f0f4f6;
+            color: var(--dark);
+        }
+
+        .btn-light:hover {
+            background: #e5edf1;
+        }
+
+        .interview-area {
+            display: none;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .timer {
+            background: #fff7e9;
+            color: #9b7134;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .timer.warning {
+            background: #fff0ed;
+            color: #c45c4b;
+        }
+
+        .question-box {
+            background: var(--soft);
+            border: 1px solid #e6eef3;
+            border-radius: 16px;
+            padding: 23px;
+            margin-bottom: 20px;
+        }
+
+        .question-category {
+            color: var(--teal);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .question-box h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .answer-area {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px;
+            outline: none;
+            line-height: 1.7;
+            color: var(--dark);
+        }
+
+        .answer-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .rating-area {
+            margin-top: 22px;
+        }
+
+        .rating-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 10px;
+        }
+
+        .rating-option {
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .rating-option.active {
+            background: #e8f3f8;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 23px;
+        }
+
+        .side-card {
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 21px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .side-card h3 {
+            font-size: 16px;
+            margin-bottom: 13px;
+        }
+
+        .tip {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+
+        .tip-icon {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #eaf4f7;
+            border-radius: 8px;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .stat:last-child {
+            border: none;
+        }
+
+        .stat strong {
+            color: var(--primary);
+        }
+
+        .history-item {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 12px;
+            background: white;
+        }
+
+        .history-item h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .history-item p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 20px 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            font-size: 13px;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf7ef;
+            color: #267548;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ed;
+            color: #b74e41;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .side-column {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: 12px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 22px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .card {
+                padding: 19px;
+            }
+
+            .setup-row {
+                grid-template-columns: 1fr;
+            }
+
+            .side-column {
+                grid-template-columns: 1fr;
+            }
+
+            .question-box h2 {
+                font-size: 18px;
+            }
+
+            .question-top {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="interview.html">Interview</a>
+        <a href="performance.html">Performance</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="hero-tag">CAREER DEVELOPMENT • INTERVIEW PRACTICE</span>
+
+        <h1>Practice Like a Professional.</h1>
+
+        <p>
+            Build confidence before your real placement interview.
+            Practise HR and technical questions, prepare your answers,
+            and evaluate your own performance.
+        </p>
+    </section>
+
+    <div class="layout">
+
+        <div class="main-column">
+
+            <!-- SETUP SECTION -->
+
+            <section class="card" id="setupSection">
+
+                <h2 class="section-title">Start Your Mock Interview</h2>
+
+                <p class="muted">
+                    Choose your interview category and practice duration
+                    to begin your preparation.
+                </p>
+
+                <div class="setup-row">
+
+                    <div>
+                        <label for="categorySelect">Interview Category</label>
+
+                        <select id="categorySelect">
+                            <option value="HR">HR Interview</option>
+                            <option value="Technical">Technical Interview</option>
+                            <option value="Java">Java Interview</option>
+                            <option value="Python">Python Interview</option>
+                            <option value="SQL">Database & SQL Interview</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="durationSelect">Answer Time</label>
+
+                        <select id="durationSelect">
+                            <option value="60">1 Minute</option>
+                            <option value="120" selected>2 Minutes</option>
+                            <option value="180">3 Minutes</option>
+                            <option value="300">5 Minutes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-primary" id="startButton">
+                    Start Interview Practice →
+                </button>
+
+            </section>
+
+            <!-- INTERVIEW SECTION -->
+
+            <section class="card interview-area" id="interviewArea">
+
+                <div class="question-top">
+
+                    <span class="question-number" id="questionNumber">
+                        QUESTION 1
+                    </span>
+
+                    <div class="timer" id="timer">
+                        02:00
+                    </div>
+
+                </div>
+
+                <div class="question-box">
+
+                    <div class="question-category" id="questionCategory">
+                        HR INTERVIEW
+                    </div>
+
+                    <h2 id="questionText">
+                        Tell me about yourself.
+                    </h2>
+
+                </div>
+
+                <label for="answerInput">Your Answer</label>
+
+                <textarea
+                    id="answerInput"
+                    class="answer-area"
+                    placeholder="Write your interview answer here...
+
+Try to structure your answer clearly.
+Include examples wherever possible."
+                ></textarea>
+
+                <div class="answer-info">
+                    <span>Write your answer in your own words.</span>
+                    <span id="wordCount">0 words</span>
+                </div>
+
+                <div class="rating-area">
+
+                    <label>How confident are you with your answer?</label>
+
+                    <div class="rating-options">
+
+                        <button class="rating-option" data-rating="1">
+                            1 - Poor
+                        </button>
+
+                        <button class="rating-option" data-rating="2">
+                            2 - Average
+                        </button>
+
+                        <button class="rating-option" data-rating="3">
+                            3 - Good
+                        </button>
+
+                        <button class="rating-option" data-rating="4">
+                            4 - Very Good
+                        </button>
+
+                        <button class="rating-option" data-rating="5">
+                            5 - Excellent
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="action-row">
+
+                    <button class="btn btn-primary" id="saveNextButton">
+                        Save & Next Question →
+                    </button>
+
+                    <button class="btn btn-secondary" id="skipButton">
+                        Skip Question
+                    </button>
+
+                    <button class="btn btn-light" id="endButton">
+                        End Practice
+                    </button>
+
+                </div>
+
+                <div id="practiceMessage" class="message"></div>
+
+            </section>
+
+            <!-- HISTORY SECTION -->
+
+            <section class="card">
+
+                <h2 class="section-title">Your Practice History</h2>
+
+                <p class="muted">
+                    Review your previously completed interview answers
+                    and self-ratings.
+                </p>
+
+                <div id="historyList"></div>
+
+            </section>
+
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <aside class="side-column">
+
+            <div class="side-card">
+
+                <h3>Interview Tips</h3>
+
+                <div class="tip">
+                    <span class="tip-icon">🎯</span>
+                    <span>Understand the question before answering.</span>
+                </div>
+
+                <div class="tip">
+                    <span class="tip-icon">💬</span>
+                    <span>Speak clearly and use simple language.</span>
+                </div>
+
+                <div class="tip">
+                    <span class="tip-icon">⭐</span>
+                    <span>Give real examples from your academic projects.</span>
+                </div>
+
+                <div class="tip">
+                    <span class="tip-icon">🤝</span>
+                    <span>Stay confident and maintain a positive attitude.</span>
+                </div>
+
+                <div class="tip">
+                    <span class="tip-icon">📚</span>
+                    <span>Revise your core technical subjects regularly.</span>
+                </div>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Your Practice Overview</h3>
+
+                <div class="stat">
+                    <span>Questions Answered</span>
+                    <strong id="answeredCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Practice Sessions</span>
+                    <strong id="sessionCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Average Self-Rating</span>
+                    <strong id="averageRating">—</strong>
+                </div>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Remember</h3>
+
+                <p class="muted">
+                    A good interview is not about memorising every answer.
+                    It is about understanding concepts and communicating
+                    your thoughts confidently.
+                </p>
+
+                <br>
+
+                <a href="hr-questions.html" class="btn btn-secondary">
+                    Explore HR Questions →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn • Practise • Succeed.
+</footer>
+
+<script>
+    const questionBank = {
+
+        HR: [
+            "Tell me about yourself.",
+            "What are your greatest strengths and weaknesses?",
+            "Why should we hire you?",
+            "Why do you want to join our company?",
+            "Where do you see yourself in five years?",
+            "Tell me about a challenge you faced and how you handled it.",
+            "Are you comfortable working in a team?",
+            "How do you handle pressure and deadlines?",
+            "What motivates you to achieve your goals?",
+            "Do you have any questions for the interviewer?"
+        ],
+
+        Technical: [
+            "Explain the Software Development Life Cycle (SDLC).",
+            "What is the difference between a compiler and an interpreter?",
+            "Explain the four pillars of Object-Oriented Programming.",
+            "What is the difference between an array and a linked list?",
+            "What is the difference between a process and a thread?",
+            "Explain primary key and foreign key in DBMS.",
+            "What is the difference between HTTP and HTTPS?",
+            "What is an API? Explain with an example.",
+            "What is the difference between SQL and NoSQL?",
+            "Explain the concept of cloud computing."
+        ],
+
+        Java: [
+            "What is Java and why is it platform independent?",
+            "Explain the difference between JDK, JRE and JVM.",
+            "What are the four pillars of OOP in Java?",
+            "What is the difference between == and equals()?",
+            "What is method overloading and method overriding?",
+            "What is the difference between an abstract class and an interface?",
+            "Explain exception handling in Java.",
+            "What is a constructor in Java?",
+            "What is the difference between ArrayList and LinkedList?",
+            "What is multithreading in Java?"
+        ],
+
+        Python: [
+            "What is Python and what are its important features?",
+            "What is the difference between a list and a tuple?",
+            "What are Python dictionaries?",
+            "What is indentation and why is it important?",
+            "What is the difference between == and is?",
+            "Explain functions in Python.",
+            "What is exception handling in Python?",
+            "What are modules and packages?",
+            "What is list comprehension?",
+            "Explain the difference between mutable and immutable objects."
+        ],
+
+        SQL: [
+            "What is DBMS and why do we use it?",
+            "What is the difference between SQL and MySQL?",
+            "Explain primary key and foreign key.",
+            "What is the difference between DELETE, DROP and TRUNCATE?",
+            "What is a JOIN? Explain its types.",
+            "What is database normalization?",
+            "What is the difference between WHERE and HAVING?",
+            "What is an aggregate function in SQL?",
+            "What is a subquery?",
+            "What is an index in a database?"
+        ]
+
+    };
+
+    const setupSection = document.getElementById("setupSection");
+    const interviewArea = document.getElementById("interviewArea");
+
+    const categorySelect = document.getElementById("categorySelect");
+    const durationSelect = document.getElementById("durationSelect");
+
+    const questionText = document.getElementById("questionText");
+    const questionCategory = document.getElementById("questionCategory");
+    const questionNumber = document.getElementById("questionNumber");
+
+    const answerInput = document.getElementById("answerInput");
+    const wordCount = document.getElementById("wordCount");
+    const timerDisplay = document.getElementById("timer");
+
+    const practiceMessage = document.getElementById("practiceMessage");
+
+    const STORAGE_KEY = "mockInterviewHistory";
+
+    let selectedQuestions = [];
+    let currentIndex = 0;
+    let remainingTime = 120;
+    let timerInterval = null;
+    let selectedRating = 0;
+    let sessionAnswers = [];
+    let currentCategory = "HR";
+    let sessionStarted = false;
+
+    function getHistory() {
+        try {
+            const history = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(history) ? history : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveHistory(history) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    }
+
+    function shuffleQuestions(questions) {
+        const shuffled = [...questions];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
+        }
+
+        return shuffled;
+    }
+
+    function startPractice() {
+
+        currentCategory = categorySelect.value;
+
+        selectedQuestions = shuffleQuestions(
+            questionBank[currentCategory]
+        );
+
+        currentIndex = 0;
+        sessionAnswers = [];
+        sessionStarted = true;
+
+        setupSection.style.display = "none";
+        interviewArea.style.display = "block";
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+
+        if (currentIndex >= selectedQuestions.length) {
+            finishPractice();
+            return;
+        }
+
+        selectedRating = 0;
+
+        answerInput.value = "";
+        wordCount.textContent = "0 words";
+
+        document.querySelectorAll(".rating-option").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        questionNumber.textContent =
+            "QUESTION " + (currentIndex + 1) +
+            " OF " + selectedQuestions.length;
+
+        questionCategory.textContent =
+            currentCategory.toUpperCase() + " INTERVIEW";
+
+        questionText.textContent =
+            selectedQuestions[currentIndex];
+
+        practiceMessage.className = "message";
+        practiceMessage.textContent = "";
+
+        startTimer();
+    }
+
+    function startTimer() {
+
+        clearInterval(timerInterval);
+
+        remainingTime = Number(durationSelect.value);
+
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+
+            remainingTime--;
+
+            updateTimerDisplay();
+
+            if (remainingTime <= 0) {
+
+                clearInterval(timerInterval);
+
+                practiceMessage.textContent =
+                    "Time is up! You can still save your answer.";
+
+                practiceMessage.className = "message error";
+            }
+
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+
+        const minutes = Math.floor(remainingTime / 60);
+        const seconds = remainingTime % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+
+        timerDisplay.classList.toggle(
+            "warning",
+            remainingTime <= 15
+        );
+    }
+
+    answerInput.addEventListener("input", () => {
+
+        const words = answerInput.value.trim()
+            ? answerInput.value.trim().split(/\s+/).length
+            : 0;
+
+        wordCount.textContent = words + " words";
+    });
+
+    document.querySelectorAll(".rating-option").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedRating = Number(button.dataset.rating);
+
+            document.querySelectorAll(".rating-option").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+        });
+
+    });
+
+    function saveCurrentAnswer() {
+
+        const answer = answerInput.value.trim();
+
+        if (!answer) {
+
+            practiceMessage.textContent =
+                "Please write your answer before saving.";
+
+            practiceMessage.className = "message error";
+
+            answerInput.focus();
+
+            return false;
+        }
+
+        if (selectedRating === 0) {
+
+            practiceMessage.textContent =
+                "Please select a self-rating before saving.";
+
+            practiceMessage.className = "message error";
+
+            return false;
+        }
+
+        sessionAnswers.push({
+
+            question: selectedQuestions[currentIndex],
+
+            category: currentCategory,
+
+            answer: answer,
+
+            rating: selectedRating,
+
+            date: new Date().toISOString()
+
+        });
+
+        return true;
+    }
+
+    function nextQuestion() {
+
+        if (!saveCurrentAnswer()) {
+            return;
+        }
+
+        clearInterval(timerInterval);
+
+        currentIndex++;
+
+        showQuestion();
+    }
+
+    function skipQuestion() {
+
+        clearInterval(timerInterval);
+
+        currentIndex++;
+
+        showQuestion();
+    }
+
+    function finishPractice() {
+
+        clearInterval(timerInterval);
+
+        if (sessionAnswers.length > 0) {
+
+            const history = getHistory();
+
+            const session = {
+
+                id: Date.now(),
+
+                category: currentCategory,
+
+                date: new Date().toISOString(),
+
+                answers: sessionAnswers,
+
+                totalAnswered: sessionAnswers.length,
+
+                averageRating:
+                    sessionAnswers.reduce(
+                        (total, item) => total + item.rating, 0
+                    ) / sessionAnswers.length
+
+            };
+
+            history.unshift(session);
+
+            saveHistory(history);
+
+        }
+
+        sessionStarted = false;
+
+        interviewArea.style.display = "none";
+        setupSection.style.display = "block";
+
+        answerInput.value = "";
+
+        alert(
+            sessionAnswers.length > 0
+            ? "Your practice session has been saved successfully!"
+            : "Practice session ended. No answers were saved."
+        );
+
+        sessionAnswers = [];
+
+        renderHistory();
+        updateStats();
+    }
+
+    document.getElementById("startButton")
+        .addEventListener("click", startPractice);
+
+    document.getElementById("saveNextButton")
+        .addEventListener("click", nextQuestion);
+
+    document.getElementById("skipButton")
+        .addEventListener("click", skipQuestion);
+
+    document.getElementById("endButton")
+        .addEventListener("click", () => {
+
+            const confirmEnd = confirm(
+                "Are you sure you want to end this practice session?"
+            );
+
+            if (confirmEnd) {
+                finishPractice();
+            }
+
+        });
+
+    function renderHistory() {
+
+        const history = getHistory();
+
+        const historyList = document.getElementById("historyList");
+
+        if (history.length === 0) {
+
+            historyList.innerHTML = `
+                <div class="empty-history">
+                    <p>No interview practice sessions yet.</p>
+                    <p>Start your first practice session above!</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        historyList.innerHTML = history.slice(0, 10).map(session => {
+
+            const date = new Date(session.date).toLocaleString();
+
+            const rating = Number(session.averageRating || 0).toFixed(1);
+
+            return `
+                <div class="history-item">
+
+                    <h4>${escapeHTML(session.category)} Interview</h4>
+
+                    <p>
+                        ${session.totalAnswered} questions answered
+                        • Self-rating: ${rating}/5
+                    </p>
+
+                    <p>${escapeHTML(date)}</p>
+
+                    <details style="margin-top:10px;">
+
+                        <summary style="cursor:pointer;color:#2878a5;font-size:13px;font-weight:700;">
+                            View Answers
+                        </summary>
+
+                        <div style="margin-top:12px;">
+
+                            ${session.answers.map(item => `
+                                <div style="padding:12px 0;border-top:1px solid #e6edf2;">
+
+                                    <strong style="font-size:13px;">
+                                        ${escapeHTML(item.question)}
+                                    </strong>
+
+                                    <p style="margin-top:7px;white-space:pre-wrap;">
+                                        ${escapeHTML(item.answer)}
+                                    </p>
+
+                                    <p style="margin-top:6px;">
+                                        Self-rating: ${item.rating}/5
+                                    </p>
+
+                                </div>
+                            `).join("")}
+
+                        </div>
+
+                    </details>
+
+                </div>
+            `;
+
+        }).join("");
+    }
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[char];
+        });
+    }
+
+    function updateStats() {
+
+        const history = getHistory();
+
+        const allAnswers = history.flatMap(
+            session => session.answers || []
+        );
+
+        document.getElementById("answeredCount").textContent =
+            allAnswers.length;
+
+        document.getElementById("sessionCount").textContent =
+            history.length;
+
+        if (allAnswers.length > 0) {
+
+            const average =
+                allAnswers.reduce(
+                    (total, item) => total + Number(item.rating || 0), 0
+                ) / allAnswers.length;
+
+            document.getElementById("averageRating").textContent =
+                average.toFixed(1) + "/5";
+
+        } else {
+
+            document.getElementById("averageRating").textContent = "—";
+        }
+    }
+
+    renderHistory();
+    updateStats();
+
+</script>
+
+</body>
+</html>

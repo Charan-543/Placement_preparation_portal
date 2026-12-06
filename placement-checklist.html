@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Preparation Checklist | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 35px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            background: #2878A5;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .button:hover {
+            background: #1d607f;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #ffffff, #eaf5f8);
+            border: 1px solid #e1edf1;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(37,59,75,.06);
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .card,
+        .panel {
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e6eef1;
+            border-radius: 17px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(37,59,75,.055);
+        }
+
+        .card-label {
+            color: #748493;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 9px;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #edf2f4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #54A99A, #2878A5);
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 18px;
+        }
+
+        .category-list {
+            display: grid;
+            gap: 9px;
+        }
+
+        .category-btn {
+            width: 100%;
+            border: 1px solid #e5edf0;
+            background: white;
+            padding: 13px;
+            border-radius: 11px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #435c6b;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #edf6f8;
+            border-color: #b8d6e0;
+            color: #2878A5;
+        }
+
+        .category-count {
+            color: #82919d;
+            font-size: 11px;
+        }
+
+        .task-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .task-heading h2 {
+            margin: 0;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .task {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid #e8eef1;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .task input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #54A99A;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-title {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .task-description {
+            color: #82919d;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 4px;
+        }
+
+        .task.done .task-title {
+            color: #82919d;
+            text-decoration: line-through;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            border: 1px solid #e2eaee;
+            background: white;
+            color: #748493;
+            border-radius: 7px;
+            padding: 6px 9px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .icon-btn:hover {
+            background: #edf6f8;
+            color: #2878A5;
+        }
+
+        .delete-btn:hover {
+            background: #fff0ed;
+            color: #bd6258;
+        }
+
+        .add-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #edf1f3;
+        }
+
+        .add-form h3 {
+            font-size: 15px;
+            margin: 0 0 13px;
+        }
+
+        .add-form input,
+        .add-form textarea,
+        .add-form select {
+            width: 100%;
+            padding: 11px 12px;
+            margin-bottom: 10px;
+            border: 1px solid #dce6eb;
+            border-radius: 9px;
+            background: #fbfdfe;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .add-form textarea {
+            min-height: 65px;
+            resize: vertical;
+        }
+
+        .add-form input:focus,
+        .add-form textarea:focus,
+        .add-form select:focus {
+            border-color: #54A99A;
+        }
+
+        .secondary {
+            background: #edf4f7;
+            color: #2878A5;
+        }
+
+        .secondary:hover {
+            background: #dcecf2;
+        }
+
+        .message {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            background: #f7fafb;
+            border-radius: 12px;
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #82919d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .overview {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .overview .card:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .hero {
+                padding: 23px;
+            }
+
+            .card,
+            .panel {
+                padding: 17px;
+            }
+
+            .card-value {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <a href="dashboard.html" class="button">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">Your Placement Roadmap</div>
+
+        <h1>Placement Preparation Checklist</h1>
+
+        <p>
+            Follow a structured preparation roadmap.
+            Complete each task step by step, monitor your progress
+            and build the skills needed for placement opportunities.
+        </p>
+    </section>
+
+    <section class="overview">
+
+        <div class="card">
+            <div class="card-label">Overall Preparation Progress</div>
+
+            <div class="card-value" id="overallPercent">0%</div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="overallBar"></div>
+            </div>
+
+            <div class="card-label" style="margin-top:10px;" id="progressText">
+                0 of 0 tasks completed
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Completed Tasks</div>
+            <div class="card-value" id="completedTasks">0</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Remaining Tasks</div>
+            <div class="card-value" id="remainingTasks">0</div>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <aside class="panel">
+
+            <h2>Preparation Categories</h2>
+
+            <div class="category-list" id="categoryList"></div>
+
+            <button class="button secondary"
+                    style="width:100%; margin-top:18px;"
+                    onclick="resetProgress()">
+                Reset All Progress
+            </button>
+
+        </aside>
+
+        <main class="panel">
+
+            <div class="task-heading">
+                <h2 id="categoryTitle">Aptitude</h2>
+
+                <span class="category-count" id="categoryProgress">
+                    0% completed
+                </span>
+            </div>
+
+            <div class="progress-track" style="margin-bottom:20px;">
+                <div class="progress-fill" id="categoryBar"></div>
+            </div>
+
+            <div class="task-list" id="taskList"></div>
+
+            <form class="add-form" id="addTaskForm">
+
+                <h3>Add Your Own Preparation Task</h3>
+
+                <input type="text" id="customTitle"
+                       placeholder="Enter your task title"
+                       maxlength="100" required>
+
+                <textarea id="customDescription"
+                          placeholder="Add a short description (optional)"
+                          maxlength="300"></textarea>
+
+                <select id="customCategory"></select>
+
+                <button type="submit" class="button">
+                    + Add Task
+                </button>
+
+                <div class="message" id="message"></div>
+
+            </form>
+
+        </main>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal.
+        Consistency creates confidence.
+    </footer>
+
+</div>
+
+<script>
+    const STORAGE_KEY = "placementPreparationChecklist";
+
+    const categories = [
+        {
+            name: "Aptitude",
+            icon: "📊",
+            tasks: [
+                ["Percentages", "Practise percentage calculations and shortcuts."],
+                ["Profit and Loss", "Understand cost price, selling price and discount."],
+                ["Time and Work", "Solve work efficiency and combined work problems."],
+                ["Speed, Time and Distance", "Practise trains, boats and relative speed."],
+                ["Number System", "Revise divisibility, factors, LCM and HCF."],
+                ["Averages", "Solve average and weighted average problems."],
+                ["Simple and Compound Interest", "Understand interest formulas and applications."]
+            ]
+        },
+        {
+            name: "Reasoning",
+            icon: "🧠",
+            tasks: [
+                ["Number Series", "Identify patterns and missing numbers."],
+                ["Coding and Decoding", "Practise letter and number coding."],
+                ["Blood Relations", "Solve family relationship problems."],
+                ["Direction Sense", "Practise directions and distance questions."],
+                ["Seating Arrangement", "Solve linear and circular arrangements."],
+                ["Syllogisms", "Understand statements and logical conclusions."],
+                ["Puzzles", "Practise logical and analytical puzzles."]
+            ]
+        },
+        {
+            name: "Programming",
+            icon: "💻",
+            tasks: [
+                ["Java Fundamentals", "Revise variables, data types and operators."],
+                ["Conditional Statements", "Practise if, else and switch."],
+                ["Loops", "Understand for, while and do-while loops."],
+                ["Arrays and Strings", "Solve common array and string problems."],
+                ["Functions", "Practise methods and parameter passing."],
+                ["Object-Oriented Programming", "Understand inheritance, polymorphism and encapsulation."],
+                ["Exception Handling", "Practise try, catch and finally."]
+            ]
+        },
+        {
+            name: "Data Structures & Algorithms",
+            icon: "⚙️",
+            tasks: [
+                ["Time Complexity", "Understand Big O notation."],
+                ["Searching and Sorting", "Practise binary search and sorting algorithms."],
+                ["Linked Lists", "Implement basic linked-list operations."],
+                ["Stacks and Queues", "Practise stack and queue operations."],
+                ["Trees", "Understand traversal and binary search trees."],
+                ["Graphs", "Learn BFS and DFS."],
+                ["Dynamic Programming", "Practise beginner-level DP problems."]
+            ]
+        },
+        {
+            name: "Core Subjects",
+            icon: "📚",
+            tasks: [
+                ["DBMS", "Revise database concepts and normalization."],
+                ["SQL", "Practise SELECT, JOIN, GROUP BY and subqueries."],
+                ["Operating Systems", "Understand processes, threads and scheduling."],
+                ["Computer Networks", "Revise OSI, TCP/IP, DNS and HTTP."],
+                ["OOP Concepts", "Understand the four major OOP principles."],
+                ["Software Engineering", "Revise SDLC and software development models."]
+            ]
+        },
+        {
+            name: "Resume & Projects",
+            icon: "📄",
+            tasks: [
+                ["Prepare Resume", "Create a clear, updated one-page resume."],
+                ["Review Project Details", "Understand your project architecture and modules."],
+                ["Prepare Project Explanation", "Practise explaining problem, solution and technology."],
+                ["Update GitHub", "Organize repositories and project documentation."],
+                ["Review LinkedIn Profile", "Update your skills, education and projects."]
+            ]
+        },
+        {
+            name: "Interview Preparation",
+            icon: "🎯",
+            tasks: [
+                ["Self Introduction", "Prepare a confident 60–90 second introduction."],
+                ["HR Questions", "Practise strengths, weaknesses and career goals."],
+                ["Technical Questions", "Revise questions from your core subjects."],
+                ["Mock Interview", "Complete at least one practice interview."],
+                ["Communication Skills", "Practise clear and structured answers."],
+                ["Company Research", "Understand the company and role before interviews."]
+            ]
+        }
+    ];
+
+    let selectedCategory = "Aptitude";
+    let customTasks = [];
+    let completedIds = [];
+
+    function loadProgress() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "{}"
+            );
+
+            if (Array.isArray(saved.customTasks)) {
+                customTasks = saved.customTasks;
+            }
+
+            if (Array.isArray(saved.completedIds)) {
+                completedIds = saved.completedIds;
+            }
+        } catch (error) {
+            customTasks = [];
+            completedIds = [];
+        }
+    }
+
+    function saveProgress() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            customTasks,
+            completedIds
+        }));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function getAllTasks() {
+        const standard = [];
+
+        categories.forEach(category => {
+            category.tasks.forEach((task, index) => {
+                standard.push({
+                    id: `standard-${category.name}-${index}`,
+                    category: category.name,
+                    title: task[0],
+                    description: task[1],
+                    custom: false
+                });
+            });
+        });
+
+        return [...standard, ...customTasks];
+    }
+
+    function getCategoryTasks(categoryName) {
+        return getAllTasks().filter(task =>
+            task.category === categoryName
+        );
+    }
+
+    function renderCategories() {
+        const list = document.getElementById("categoryList");
+
+        const html = categories.map(category => {
+            const tasks = getCategoryTasks(category.name);
+
+            const done = tasks.filter(task =>
+                completedIds.includes(task.id)
+            ).length;
+
+            const active = selectedCategory === category.name
+                ? "active"
+                : "";
+
+            return `
+                <button class="category-btn ${active}"
+                    onclick="selectCategory('${category.name}')">
+
+                    <span>${category.icon} ${category.name}</span>
+
+                    <span class="category-count">
+                        ${done}/${tasks.length}
+                    </span>
+
+                </button>
+            `;
+        }).join("");
+
+        list.innerHTML = html;
+    }
+
+    function renderTasks() {
+        const tasks = getCategoryTasks(selectedCategory);
+
+        const completed = tasks.filter(task =>
+            completedIds.includes(task.id)
+        ).length;
+
+        const percentage = tasks.length
+            ? Math.round(completed / tasks.length * 100)
+            : 0;
+
+        document.getElementById("categoryTitle").textContent =
+            selectedCategory;
+
+        document.getElementById("categoryProgress").textContent =
+            `${percentage}% completed`;
+
+        document.getElementById("categoryBar").style.width =
+            percentage + "%";
+
+        const list = document.getElementById("taskList");
+
+        if (tasks.length === 0) {
+            list.innerHTML = `
+                <div class="empty">
+                    No tasks in this category yet.
+                    Add your own task below.
+                </div>
+            `;
+        } else {
+            list.innerHTML = tasks.map(task => {
+
+                const done = completedIds.includes(task.id);
+
+                return `
+                    <div class="task ${done ? "done" : ""}">
+
+                        <input type="checkbox"
+                            ${done ? "checked" : ""}
+                            onchange="toggleTask('${task.id}')"
+                            aria-label="Mark ${escapeHTML(task.title)} complete">
+
+                        <div class="task-content">
+                            <div class="task-title">
+                                ${escapeHTML(task.title)}
+                            </div>
+
+                            <div class="task-description">
+                                ${escapeHTML(task.description)}
+                            </div>
+                        </div>
+
+                        ${
+                            task.custom
+                            ? `<div class="task-actions">
+                                <button class="icon-btn delete-btn"
+                                    onclick="deleteTask('${task.id}')">
+                                    Delete
+                                </button>
+                            </div>`
+                            : ""
+                        }
+
+                    </div>
+                `;
+            }).join("");
+        }
+
+        renderCategories();
+        renderOverview();
+    }
+
+    function selectCategory(name) {
+        selectedCategory = name;
+
+        document.getElementById("customCategory").value = name;
+
+        renderTasks();
+    }
+
+    function toggleTask(id) {
+        if (completedIds.includes(id)) {
+            completedIds = completedIds.filter(item => item !== id);
+        } else {
+            completedIds.push(id);
+        }
+
+        saveProgress();
+        renderTasks();
+    }
+
+    function renderOverview() {
+        const tasks = getAllTasks();
+
+        const total = tasks.length;
+
+        const completed = tasks.filter(task =>
+            completedIds.includes(task.id)
+        ).length;
+
+        const remaining = total - completed;
+
+        const percentage = total
+            ? Math.round(completed / total * 100)
+            : 0;
+
+        document.getElementById("overallPercent").textContent =
+            percentage + "%";
+
+        document.getElementById("overallBar").style.width =
+            percentage + "%";
+
+        document.getElementById("progressText").textContent =
+            `${completed} of ${total} tasks completed`;
+
+        document.getElementById("completedTasks").textContent =
+            completed;
+
+        document.getElementById("remainingTasks").textContent =
+            remaining;
+    }
+
+    function deleteTask(id) {
+        if (!confirm("Delete this custom task?")) return;
+
+        customTasks = customTasks.filter(task =>
+            task.id !== id
+        );
+
+        completedIds = completedIds.filter(item =>
+            item !== id
+        );
+
+        saveProgress();
+        renderTasks();
+    }
+
+    document.getElementById("addTaskForm").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById("customTitle")
+                .value.trim();
+
+            const description = document.getElementById(
+                "customDescription"
+            ).value.trim();
+
+            const category = document.getElementById(
+                "customCategory"
+            ).value;
+
+            if (!title) return;
+
+            customTasks.push({
+                id: "custom-" + Date.now() + "-" +
+                    Math.random().toString(16).slice(2),
+                category,
+                title,
+                description: description || "Personal preparation task.",
+                custom: true
+            });
+
+            saveProgress();
+
+            this.reset();
+
+            document.getElementById("customCategory").value =
+                selectedCategory;
+
+            const message = document.getElementById("message");
+
+            message.textContent = "Your task has been added successfully.";
+            message.style.color = "#368b70";
+
+            setTimeout(() => {
+                message.textContent = "";
+            }, 3000);
+
+            renderTasks();
+        }
+    );
+
+    function resetProgress() {
+        if (!confirm(
+            "Reset all checklist progress and remove custom tasks?"
+        )) return;
+
+        completedIds = [];
+        customTasks = [];
+
+        saveProgress();
+        renderTasks();
+    }
+
+    function initialize() {
+        loadProgress();
+
+        const select = document.getElementById("customCategory");
+
+        select.innerHTML = categories.map(category => `
+            <option value="${category.name}">
+                ${category.name}
+            </option>
+        `).join("");
+
+        select.value = selectedCategory;
+
+        renderTasks();
+    }
+
+    initialize();
+</script>
+
+</body>
+</html>

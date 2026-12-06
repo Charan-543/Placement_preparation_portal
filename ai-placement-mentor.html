@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Placement Mentor | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f7fafc;
+    color: #253b4b;
+    font-family: "DM Sans", "Manrope", Arial, sans-serif;
+}
+
+.mentor-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.mentor-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.mentor-heading h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.mentor-heading p {
+    color: #748493;
+}
+
+.chat-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(37,59,75,.08);
+    border: 1px solid #e8eef2;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: linear-gradient(120deg,#2878a5,#54a99a);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.mentor-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.mentor-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.mentor-profile h3 {
+    margin: 0 0 5px;
+}
+
+.mentor-profile span {
+    font-size: 12px;
+}
+
+.clear-button {
+    background: rgba(255,255,255,.17);
+    color: white;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 9px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    height: 510px;
+    overflow-y: auto;
+    padding: 25px;
+    background: #fbfdfe;
+    scroll-behavior: smooth;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    min-width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e7f1f7;
+}
+
+.message.user .message-avatar {
+    background: #e2f2ed;
+}
+
+.message-content {
+    max-width: 82%;
+    padding: 15px 19px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid #e9eef2;
+    box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+    background: #eaf5f3;
+    border-color: #d9ebe5;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+    color: #2878a5;
+    margin: 18px 0 10px;
+}
+
+.message-content h1 { font-size: 23px; }
+.message-content h2 { font-size: 20px; }
+.message-content h3 { font-size: 17px; }
+
+.message-content p {
+    margin: 10px 0;
+}
+
+.message-content strong {
+    font-weight: 750;
+    color: #253b4b;
+}
+
+.message-content ul,
+.message-content ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.message-content li {
+    margin: 7px 0;
+}
+
+.message-content hr {
+    border: none;
+    height: 1px;
+    background: #e2eaf0;
+    margin: 20px 0;
+}
+
+.message-content code {
+    background: #edf3f7;
+    color: #2878a5;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+}
+
+.message-content pre {
+    background: #172b3a;
+    color: #eaf3f8;
+    padding: 17px;
+    border-radius: 11px;
+    overflow-x: auto;
+}
+
+.message-content pre code {
+    background: transparent;
+    color: inherit;
+}
+
+.message-content table {
+    border-collapse: collapse;
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+}
+
+.message-content th,
+.message-content td {
+    border: 1px solid #e2eaf0;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.message-content th {
+    background: #edf5f8;
+}
+
+.message-actions {
+    margin-top: 10px;
+}
+
+.speak-button {
+    background: #edf5f8;
+    border: 1px solid #dce9ef;
+    color: #2878a5;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.speak-button:hover {
+    background: #e1f0ed;
+}
+
+.typing {
+    color: #748493;
+    font-style: italic;
+}
+
+.quick-prompts {
+    padding: 17px 22px;
+    border-top: 1px solid #edf1f4;
+}
+
+.quick-prompts p {
+    color: #748493;
+    font-size: 13px;
+}
+
+.prompt-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.prompt-button {
+    background: #f0f6f8;
+    border: 1px solid #dce9ef;
+    color: #2878a5;
+    padding: 9px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.prompt-button:hover {
+    background: #e1f0ed;
+}
+
+.chat-input-area {
+    padding: 18px 22px 22px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-top: 1px solid #edf1f4;
+}
+
+#messageInput {
+    flex: 1;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    min-height: 50px;
+    max-height: 130px;
+    font-family: inherit;
+}
+
+#messageInput:focus {
+    border-color: #54a99a;
+}
+
+.send-button {
+    background: #2878a5;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 15px 22px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.send-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.voice-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid #dce9ef;
+    background: #edf5f8;
+    color: #2878a5;
+    font-size: 21px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.voice-button:hover {
+    background: #dcefeb;
+}
+
+.voice-button.listening {
+    background: #d9534f;
+    color: white;
+    border-color: #d9534f;
+    animation: pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 7px rgba(217,83,79,.15);
+    }
+}
+
+.voice-status {
+    text-align: center;
+    font-size: 12px;
+    color: #748493;
+    padding: 5px 15px 12px;
+    min-height: 28px;
+}
+
+.status-note {
+    text-align: center;
+    font-size: 11px;
+    color: #8998a4;
+    padding: 0 15px 16px;
+}
+
+@media(max-width:650px) {
+    .mentor-container {
+        padding: 10px;
+        margin: 15px auto;
+    }
+
+    .mentor-heading h1 {
+        font-size: 25px;
+    }
+
+    .chat-messages {
+        height: 480px;
+        padding: 15px;
+    }
+
+    .message-content {
+        max-width: 88%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .chat-input-area {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .voice-button {
+        width: 43px;
+        height: 46px;
+    }
+
+    .send-button {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mentor-container">
+
+    <div class="mentor-heading">
+        <h1>AI Placement Mentor</h1>
+        <p>Your intelligent companion for learning, interview preparation and career growth.</p>
+    </div>
+
+    <div class="chat-card">
+
+        <div class="chat-header">
+
+            <div class="mentor-profile">
+                <div class="mentor-avatar">🤖</div>
+
+                <div>
+                    <h3>AI Placement Mentor</h3>
+                    <span>Powered by Google Gemini</span>
+                </div>
+            </div>
+
+            <button class="clear-button" id="clearChat">
+                Clear Chat
+            </button>
+
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="message">
+                <div class="message-avatar">🤖</div>
+
+                <div class="message-content">
+                    <h3>Welcome to Placement Preparation Portal!</h3>
+
+                    <p>
+                        I'm your AI Placement Mentor.
+                        You can type your questions or use the microphone
+                        to speak with me.
+                    </p>
+
+                    <p><strong>What would you like to learn today?</strong></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quick-prompts">
+
+            <p>Suggested questions</p>
+
+            <div class="prompt-list">
+
+                <button class="prompt-button"
+                data-prompt="Create a personalized 30-day placement preparation plan for me.">
+                    📅 Placement Plan
+                </button>
+
+                <button class="prompt-button"
+                data-prompt="Explain all four pillars of Object-Oriented Programming in Java with examples.">
+                    ☕ Java OOP
+                </button>
+
+                <button class="prompt-button"
+                data-prompt="Teach me SQL joins with practical examples.">
+                    🗄️ SQL Learning
+                </button>
+
+                <button class="prompt-button"
+                data-prompt="Ask me five technical interview questions one by one.">
+                    🎯 Interview Practice
+                </button>
+
+                <button class="prompt-button"
+                data-prompt="Teach me aptitude shortcuts for placement examinations.">
+                    🧠 Aptitude Help
+                </button>
+
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+
+            <button class="voice-button"
+                    id="micButton"
+                    title="Speak your question">
+                🎤
+            </button>
+
+            <textarea
+                id="messageInput"
+                placeholder="Type your question or click the microphone..."
+                rows="1"></textarea>
+
+            <button class="voice-button"
+                    id="stopVoiceButton"
+                    title="Stop AI speaking">
+                ⏹
+            </button>
+
+            <button class="send-button" id="sendButton">
+                Send ➤
+            </button>
+
+        </div>
+
+        <div class="voice-status" id="voiceStatus">
+            🎤 Voice assistant ready
+        </div>
+
+        <div class="status-note">
+            AI-generated responses may occasionally contain mistakes.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const API_URL = "http://localhost:5000/api/ai-mentor";
+
+const chatMessages = document.getElementById("chatMessages");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const micButton = document.getElementById("micButton");
+const stopVoiceButton = document.getElementById("stopVoiceButton");
+const voiceStatus = document.getElementById("voiceStatus");
+
+let isSending = false;
+let recognition = null;
+let isListening = false;
+
+// ========================================
+// MARKDOWN CONFIGURATION
+// ========================================
+
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
+function formatMarkdown(text) {
+    const html = marked.parse(text);
+    return DOMPurify.sanitize(html);
+}
+
+// ========================================
+// STUDENT CONTEXT
+// ========================================
+
+function getStudentContext() {
+
+    let quizHistory = [];
+    let plannerProgress = {};
+
+    try {
+
+        quizHistory = JSON.parse(
+            localStorage.getItem("quizHistory") || "[]"
+        );
+
+        plannerProgress = JSON.parse(
+            localStorage.getItem("studyPlannerProgress") || "{}"
+        );
+
+    } catch (error) {
+        console.warn("Student context unavailable:", error);
+    }
+
+    return {
+        studentName: localStorage.getItem("studentName") || "Student",
+        quizHistory: Array.isArray(quizHistory) ? quizHistory.slice(-10) : [],
+        studyPlannerProgress: plannerProgress
+    };
+}
+
+// ========================================
+// ADD CHAT MESSAGE
+// ========================================
+
+function addMessage(text, sender) {
+
+    const message = document.createElement("div");
+    message.className = "message " + sender;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = sender === "user" ? "👤" : "🤖";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    if (sender === "assistant") {
+
+        content.innerHTML = formatMarkdown(text);
+
+    } else {
+
+        content.textContent = text;
+
+    }
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    if (sender === "assistant") {
+
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        const speakButton = document.createElement("button");
+        speakButton.className = "speak-button";
+        speakButton.textContent = "🔊 Listen to response";
+
+        speakButton.addEventListener("click", () => {
+
+            const plainText = content.innerText;
+
+            speakText(plainText);
+
+        });
+
+        actions.appendChild(speakButton);
+        content.appendChild(actions);
+
+    }
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
+}
+
+// ========================================
+// TYPING INDICATOR
+// ========================================
+
+function showTyping() {
+
+    const message = document.createElement("div");
+
+    message.className = "message";
+    message.id = "typingMessage";
+
+    message.innerHTML = `
+        <div class="message-avatar">🤖</div>
+        <div class="message-content typing">
+            AI Mentor is thinking...
+        </div>
+    `;
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTyping() {
+
+    const typing = document.getElementById("typingMessage");
+
+    if (typing) {
+        typing.remove();
+    }
+}
+
+// ========================================
+// VOICE OUTPUT
+// ========================================
+
+function speakText(text) {
+
+    if (!("speechSynthesis" in window)) {
+
+        alert("Your browser does not support voice output.");
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    // Remove Markdown-related formatting
+    const cleanText = text
+        .replace(/```[\s\S]*?```/g, " Code example omitted. ")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+
+    // Indian English voice preference
+    utterance.lang = "en-IN";
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const indianVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === "en-in"
+    );
+
+    if (indianVoice) {
+        utterance.voice = indianVoice;
+    }
+
+    utterance.onstart = () => {
+        voiceStatus.textContent = "🔊 AI Mentor is speaking...";
+    };
+
+    utterance.onend = () => {
+        voiceStatus.textContent = "🎤 Voice assistant ready";
+    };
+
+    utterance.onerror = () => {
+        voiceStatus.textContent = "Voice playback stopped or unavailable.";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+// Stop AI voice
+stopVoiceButton.addEventListener("click", () => {
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    voiceStatus.textContent = "⏹ Voice stopped";
+
+});
+
+// ========================================
+// VOICE INPUT
+// ========================================
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+
+        isListening = true;
+
+        micButton.classList.add("listening");
+        micButton.textContent = "🔴";
+
+        voiceStatus.textContent = "🎤 Listening... Speak now.";
+
+    };
+
+    recognition.onresult = (event) => {
+
+        let finalTranscript = "";
+        let interimTranscript = "";
+
+        for (
+            let i = event.resultIndex;
+            i < event.results.length;
+            i++
+        ) {
+
+            const transcript = event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+                finalTranscript += transcript;
+            } else {
+                interimTranscript += transcript;
+            }
+
+        }
+
+        if (finalTranscript) {
+
+            messageInput.value =
+                (messageInput.value + " " + finalTranscript).trim();
+
+        }
+
+        if (interimTranscript) {
+
+            voiceStatus.textContent =
+                "🎤 Hearing: " + interimTranscript;
+
+        }
+
+    };
+
+    recognition.onerror = (event) => {
+
+        voiceStatus.textContent =
+            "Voice recognition error: " + event.error;
+
+    };
+
+    recognition.onend = () => {
+
+        isListening = false;
+
+        micButton.classList.remove("listening");
+        micButton.textContent = "🎤";
+
+        if (messageInput.value.trim()) {
+
+            voiceStatus.textContent =
+                "Voice captured! Click Send to ask Gemini.";
+
+        } else {
+
+            voiceStatus.textContent =
+                "🎤 Voice assistant ready";
+
+        }
+
+    };
+
+} else {
+
+    micButton.disabled = true;
+
+    micButton.title = "Speech recognition is not supported in this browser";
+
+    voiceStatus.textContent =
+        "Voice input is unavailable in this browser. Try Chrome.";
+
+}
+
+// Microphone button
+micButton.addEventListener("click", () => {
+
+    if (!recognition) {
+
+        alert("Please use Google Chrome for voice input.");
+
+        return;
+    }
+
+    if (isListening) {
+
+        recognition.stop();
+
+    } else {
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        try {
+            recognition.start();
+        } catch (error) {
+            console.error("Microphone error:", error);
+        }
+
+    }
+
+});
+
+// ========================================
+// SEND MESSAGE TO GEMINI
+// ========================================
+
+async function sendMessage(customMessage = null) {
+
+    if (isSending) return;
+
+    const messageText = (
+        customMessage || messageInput.value
+    ).trim();
+
+    if (!messageText) return;
+
+    isSending = true;
+    sendButton.disabled = true;
+
+    if (isListening && recognition) {
+        recognition.stop();
+    }
+
+    addMessage(messageText, "user");
+
+    messageInput.value = "";
+
+    showTyping();
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                message: messageText,
+
+                context: getStudentContext()
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        removeTyping();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error ||
+                data.message ||
+                "Unable to generate AI response."
+            );
+
+        }
+
+        addMessage(data.reply, "assistant");
+
+        voiceStatus.textContent =
+            "✅ AI response received. Click Listen to hear it.";
+
+    } catch (error) {
+
+        removeTyping();
+
+        console.error("AI Mentor Error:", error);
+
+        addMessage(
+            "### Connection Error\n\n" +
+            "I couldn't connect to the AI service.\n\n" +
+            "**Details:** " + error.message,
+            "assistant"
+        );
+
+    } finally {
+
+        isSending = false;
+        sendButton.disabled = false;
+
+    }
+
+}
+
+// ========================================
+// SEND BUTTON
+// ========================================
+
+sendButton.addEventListener("click", () => {
+    sendMessage();
+});
+
+// Enter to send
+messageInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+});
+
+// ========================================
+// QUICK PROMPTS
+// ========================================
+
+document.querySelectorAll(".prompt-button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        sendMessage(button.dataset.prompt);
+
+    });
+
+});
+
+// ========================================
+// CLEAR CHAT
+// ========================================
+
+document.getElementById("clearChat").addEventListener("click", () => {
+
+    if (!confirm("Are you sure you want to clear this conversation?")) {
+        return;
+    }
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    if (isListening && recognition) {
+        recognition.stop();
+    }
+
+    chatMessages.innerHTML = "";
+
+    addMessage(
+        "### Welcome back!\n\nI'm ready to help you with your placement preparation. You can type or speak your questions.",
+        "assistant"
+    );
+
+    voiceStatus.textContent = "🎤 Voice assistant ready";
+
+});
+
+</script>
+
+</body>
+</html>

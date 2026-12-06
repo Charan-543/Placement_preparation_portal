@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasoning Quiz</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .question h3 {
+            color: #2563eb;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        #result {
+            display: none;
+            background: #dcfce7;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #result a {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 Reasoning Practice Quiz</h1>
+    <p>Test your logical thinking skills</p>
+</header>
+
+<div class="container">
+
+<form id="quizForm">
+
+    <div class="question">
+        <h3>1. Find the next number: 2, 4, 6, 8, ?</h3>
+        <label><input type="radio" name="r1" value="a"> 9</label>
+        <label><input type="radio" name="r1" value="b"> 10</label>
+        <label><input type="radio" name="r1" value="c"> 12</label>
+        <label><input type="radio" name="r1" value="d"> 14</label>
+    </div>
+
+    <div class="question">
+        <h3>2. Find the odd one out.</h3>
+        <label><input type="radio" name="r2" value="a"> Apple</label>
+        <label><input type="radio" name="r2" value="b"> Mango</label>
+        <label><input type="radio" name="r2" value="c"> Banana</label>
+        <label><input type="radio" name="r2" value="d"> Carrot</label>
+    </div>
+
+    <div class="question">
+        <h3>3. If CAT = DBU, then DOG = ?</h3>
+        <label><input type="radio" name="r3" value="a"> EPH</label>
+        <label><input type="radio" name="r3" value="b"> CNG</label>
+        <label><input type="radio" name="r3" value="c"> FPH</label>
+        <label><input type="radio" name="r3" value="d"> EOG</label>
+    </div>
+
+    <div class="question">
+        <h3>4. Find the next number: 5, 10, 15, 20, ?</h3>
+        <label><input type="radio" name="r4" value="a"> 22</label>
+        <label><input type="radio" name="r4" value="b"> 24</label>
+        <label><input type="radio" name="r4" value="c"> 25</label>
+        <label><input type="radio" name="r4" value="d"> 30</label>
+    </div>
+
+    <div class="question">
+        <h3>5. A is taller than B. B is taller than C. Who is shortest?</h3>
+        <label><input type="radio" name="r5" value="a"> A</label>
+        <label><input type="radio" name="r5" value="b"> B</label>
+        <label><input type="radio" name="r5" value="c"> C</label>
+        <label><input type="radio" name="r5" value="d"> Cannot say</label>
+    </div>
+
+    <div class="question">
+        <h3>6. Find the missing number: 3, 6, 12, 24, ?</h3>
+        <label><input type="radio" name="r6" value="a"> 30</label>
+        <label><input type="radio" name="r6" value="b"> 36</label>
+        <label><input type="radio" name="r6" value="c"> 48</label>
+        <label><input type="radio" name="r6" value="d"> 50</label>
+    </div>
+
+    <div class="question">
+        <h3>7. If today is Monday, what day will it be after 3 days?</h3>
+        <label><input type="radio" name="r7" value="a"> Wednesday</label>
+        <label><input type="radio" name="r7" value="b"> Thursday</label>
+        <label><input type="radio" name="r7" value="c"> Friday</label>
+        <label><input type="radio" name="r7" value="d"> Saturday</label>
+    </div>
+
+    <div class="question">
+        <h3>8. Find the odd number.</h3>
+        <label><input type="radio" name="r8" value="a"> 4</label>
+        <label><input type="radio" name="r8" value="b"> 9</label>
+        <label><input type="radio" name="r8" value="c"> 16</label>
+        <label><input type="radio" name="r8" value="d"> 20</label>
+    </div>
+
+    <div class="question">
+        <h3>9. Complete the series: A, C, E, G, ?</h3>
+        <label><input type="radio" name="r9" value="a"> H</label>
+        <label><input type="radio" name="r9" value="b"> I</label>
+        <label><input type="radio" name="r9" value="c"> J</label>
+        <label><input type="radio" name="r9" value="d"> K</label>
+    </div>
+
+    <div class="question">
+        <h3>10. Which is the largest?</h3>
+        <label><input type="radio" name="r10" value="a"> 0.5</label>
+        <label><input type="radio" name="r10" value="b"> 0.25</label>
+        <label><input type="radio" name="r10" value="c"> 0.75</label>
+        <label><input type="radio" name="r10" value="d"> 0.1</label>
+    </div>
+
+    <button type="submit">Submit Quiz</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quizForm = document.getElementById("quizForm");
+
+quizForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = {
+        r1: "b",
+        r2: "d",
+        r3: "a",
+        r4: "c",
+        r5: "c",
+        r6: "c",
+        r7: "b",
+        r8: "d",
+        r9: "b",
+        r10: "c"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const total = 10;
+    const percentage = Math.round((score / total) * 100);
+
+    // Save latest reasoning score
+    localStorage.setItem("reasoningScore", percentage);
+
+    // Get previous quiz history
+    let history = JSON.parse(
+        localStorage.getItem("quizHistory") || "[]"
+    );
+
+    // Add new reasoning attempt
+    history.unshift({
+        module: "Reasoning",
+        score: score,
+        total: total,
+        percentage: percentage,
+        date: new Date().toLocaleString()
+    });
+
+    // Save updated history
+    localStorage.setItem("quizHistory", JSON.stringify(history));
+
+    // Display result
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>🎉 Quiz Completed!</h2>
+        <h1>${score} / ${total}</h1>
+        <h2>Your Score: ${percentage}%</h2>
+        <p>Your result has been saved successfully!</p>
+        <br>
+        <a href="quiz-history.html">📚 View Quiz History</a>
+        <br><br>
+        <a href="performance.html">📊 View Performance</a>
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

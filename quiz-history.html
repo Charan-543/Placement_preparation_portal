@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz History | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 17px 6%;
+            background: rgba(255,255,255,0.94);
+            border-bottom: 1px solid #e8eff2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            color: #2878A5;
+            font-size: 17px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #627786;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .page {
+            width: min(1120px, 90%);
+            margin: auto;
+            padding: 38px 0 60px;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 32px;
+            border-radius: 18px;
+            color: white;
+            background:
+                linear-gradient(105deg,
+                    rgba(37,80,111,0.94),
+                    rgba(84,169,154,0.87)
+                ),
+                url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1400&q=85");
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            opacity: 0.9;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            padding: 21px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 5px 20px rgba(37,59,75,0.05);
+        }
+
+        .summary-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: #eaf4f8;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .summary-card h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #2878A5;
+            font-size: 25px;
+        }
+
+        .summary-card p {
+            font-size: 11px;
+            color: #82919c;
+            margin-top: 5px;
+        }
+
+        /* HISTORY PANEL */
+
+        .history-panel {
+            background: rgba(255,255,255,0.97);
+            padding: 26px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(37,59,75,0.05);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+        }
+
+        .panel-header p {
+            font-size: 11px;
+            color: #82919c;
+            margin-top: 5px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 11px 13px;
+            border: 1px solid #dce6eb;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: #253B4B;
+            font-size: 12px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #2878A5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e9eff2;
+            color: #82919c;
+            font-size: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f0f3f5;
+            font-size: 12px;
+        }
+
+        .module {
+            font-weight: 700;
+            color: #2878A5;
+        }
+
+        .score {
+            font-weight: 700;
+        }
+
+        .percentage {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e9f6f1;
+            color: #327e73;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .percentage.medium {
+            background: #fff5e7;
+            color: #a87835;
+        }
+
+        .percentage.low {
+            background: #fff0ee;
+            color: #bd665a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 15px;
+            display: none;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 42px;
+            margin-bottom: 13px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 12px;
+            color: #82919c;
+        }
+
+        /* BUTTONS */
+
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2878A5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e648c;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #fff0ee;
+            color: #bd665a;
+        }
+
+        .btn-danger:hover {
+            background: #ffe3df;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2878A5;
+            border: 1px solid #cbdfe8;
+        }
+
+        .button-row p {
+            color: #82919c;
+            font-size: 11px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #82919c;
+            font-size: 11px;
+        }
+
+        @media(max-width: 850px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .page {
+                width: 92%;
+                padding-top: 22px;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero-icon {
+                font-size: 38px;
+            }
+
+            .hero h1 {
+                font-size: 21px;
+            }
+
+            .summary-grid {
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-card h2 {
+                font-size: 22px;
+            }
+
+            .history-panel {
+                padding: 17px;
+            }
+
+            .button-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="reasoning.html">Reasoning</a>
+            <a href="coding.html">Coding</a>
+            <a href="performance.html">Performance</a>
+        </div>
+
+    </nav>
+
+
+    <main class="page">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div>
+                <h1>Your Quiz History</h1>
+
+                <p>
+                    Review your previous practice attempts,
+                    track your scores and understand your
+                    learning progress over time.
+                </p>
+            </div>
+
+            <div class="hero-icon">📚</div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-icon">📝</div>
+                <h2 id="totalAttempts">0</h2>
+                <p>Total Quiz Attempts</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon">📊</div>
+                <h2 id="averageScore">0%</h2>
+                <p>Average Score</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon">🏆</div>
+                <h2 id="bestScore">0%</h2>
+                <p>Highest Score</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon">🎯</div>
+                <h2 id="completedSubjects">0</h2>
+                <p>Subjects Practiced</p>
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY TABLE -->
+
+        <section class="history-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Previous Attempts</h2>
+                    <p>All your saved quiz attempts appear here.</p>
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by subject..."
+                >
+
+                <select id="subjectFilter">
+                    <option value="all">All Subjects</option>
+                    <option value="aptitude">Aptitude</option>
+                    <option value="reasoning">Reasoning</option>
+                    <option value="coding">Coding</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highest">Highest Score</option>
+                    <option value="lowest">Lowest Score</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>SCORE</th>
+                            <th>PERCENTAGE</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">📖</div>
+
+                <h3 id="emptyTitle">No Quiz Attempts Yet</h3>
+
+                <p id="emptyDescription">
+                    Start practising to build your quiz history.
+                </p>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-row">
+
+                <p id="recordCount">Showing 0 attempts</p>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+                    <button class="btn btn-outline" id="refreshButton">
+                        ↻ Refresh
+                    </button>
+
+                    <button class="btn btn-danger" id="clearButton">
+                        Clear History
+                    </button>
+
+                    <a href="aptitude.html">
+                        <button class="btn btn-primary">
+                            Start Practice →
+                        </button>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        © 2026 Placement Preparation Portal. All rights reserved.
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let quizHistory = [];
+
+        const historyTable = document.getElementById("historyTable");
+
+        function getPercentage(quiz) {
+
+            if (
+                typeof quiz.percentage === "number" &&
+                Number.isFinite(quiz.percentage)
+            ) {
+                return Math.max(0, Math.min(100, quiz.percentage));
+            }
+
+            const score = Number(quiz.score);
+            const total = Number(quiz.total);
+
+            if (Number.isFinite(score) && Number.isFinite(total) && total > 0) {
+                return Math.max(0, Math.min(100, (score / total) * 100));
+            }
+
+            return 0;
+        }
+
+
+        function getQuizDate(quiz) {
+
+            const value = quiz.date || quiz.createdAt || quiz.timestamp;
+
+            if (!value) {
+                return null;
+            }
+
+            const date = new Date(value);
+
+            return Number.isNaN(date.getTime()) ? null : date;
+        }
+
+
+        function formatDate(quiz) {
+
+            const date = getQuizDate(quiz);
+
+            if (!date) {
+                return "Date unavailable";
+            }
+
+            return date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+
+        }
+
+
+        function getSubject(quiz) {
+
+            return String(
+                quiz.module ||
+                quiz.subject ||
+                quiz.category ||
+                "General"
+            );
+
+        }
+
+
+        function loadHistory() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem("quizHistory") || "[]"
+                );
+
+                quizHistory = Array.isArray(saved) ? saved : [];
+
+            } catch (error) {
+
+                quizHistory = [];
+
+            }
+
+            updateSummary();
+            displayHistory();
+
+        }
+
+
+        function updateSummary() {
+
+            const total = quizHistory.length;
+
+            const percentages = quizHistory.map(getPercentage);
+
+            const average = total
+                ? percentages.reduce((sum, value) => sum + value, 0) / total
+                : 0;
+
+            const highest = total ? Math.max(...percentages) : 0;
+
+            const subjects = new Set(
+                quizHistory.map(quiz => getSubject(quiz).toLowerCase())
+            );
+
+            document.getElementById("totalAttempts").textContent = total;
+
+            document.getElementById("averageScore").textContent =
+                Math.round(average) + "%";
+
+            document.getElementById("bestScore").textContent =
+                Math.round(highest) + "%";
+
+            document.getElementById("completedSubjects").textContent =
+                subjects.size;
+
+        }
+
+
+        function displayHistory() {
+
+            const search =
+                document.getElementById("searchInput").value.toLowerCase().trim();
+
+            const subject =
+                document.getElementById("subjectFilter").value;
+
+            const sort =
+                document.getElementById("sortFilter").value;
+
+
+            let filtered = quizHistory.filter(quiz => {
+
+                const name = getSubject(quiz).toLowerCase();
+
+                const matchesSearch = name.includes(search);
+
+                const matchesSubject =
+                    subject === "all" ||
+                    name.includes(subject);
+
+                return matchesSearch && matchesSubject;
+
+            });
+
+
+            if (sort === "newest") {
+
+                filtered.sort((a, b) =>
+                    (getQuizDate(b)?.getTime() || 0) -
+                    (getQuizDate(a)?.getTime() || 0)
+                );
+
+            } else if (sort === "oldest") {
+
+                filtered.sort((a, b) =>
+                    (getQuizDate(a)?.getTime() || 0) -
+                    (getQuizDate(b)?.getTime() || 0)
+                );
+
+            } else if (sort === "highest") {
+
+                filtered.sort((a, b) =>
+                    getPercentage(b) - getPercentage(a)
+                );
+
+            } else if (sort === "lowest") {
+
+                filtered.sort((a, b) =>
+                    getPercentage(a) - getPercentage(b)
+                );
+
+            }
+
+
+            historyTable.innerHTML = "";
+
+
+            filtered.forEach(quiz => {
+
+                const percentage = getPercentage(quiz);
+
+                const score = quiz.score ?? 0;
+
+                const total = quiz.total ?? 0;
+
+                let badgeClass = "";
+
+                if (percentage < 50) {
+                    badgeClass = "low";
+                } else if (percentage < 75) {
+                    badgeClass = "medium";
+                }
+
+                const row = document.createElement("tr");
+
+
+                const subjectCell = document.createElement("td");
+                subjectCell.className = "module";
+                subjectCell.textContent = getSubject(quiz);
+
+                const scoreCell = document.createElement("td");
+                scoreCell.className = "score";
+                scoreCell.textContent = `${score} / ${total}`;
+
+                const percentageCell = document.createElement("td");
+
+                const badge = document.createElement("span");
+                badge.className = "percentage " + badgeClass;
+                badge.textContent = Math.round(percentage) + "%";
+
+                percentageCell.appendChild(badge);
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = formatDate(quiz);
+
+
+                row.appendChild(subjectCell);
+                row.appendChild(scoreCell);
+                row.appendChild(percentageCell);
+                row.appendChild(dateCell);
+
+                historyTable.appendChild(row);
+
+            });
+
+
+            const emptyState = document.getElementById("emptyState");
+
+            emptyState.style.display =
+                filtered.length === 0 ? "block" : "none";
+
+
+            if (quizHistory.length === 0) {
+
+                document.getElementById("emptyTitle").textContent =
+                    "No Quiz Attempts Yet";
+
+                document.getElementById("emptyDescription").textContent =
+                    "Start practising to build your quiz history.";
+
+            } else if (filtered.length === 0) {
+
+                document.getElementById("emptyTitle").textContent =
+                    "No Matching Results";
+
+                document.getElementById("emptyDescription").textContent =
+                    "Try changing your search or subject filter.";
+
+            }
+
+
+            document.getElementById("recordCount").textContent =
+                `Showing ${filtered.length} of ${quizHistory.length} attempts`;
+
+        }
+
+
+        // Search
+
+        document.getElementById("searchInput")
+            .addEventListener("input", displayHistory);
+
+
+        // Subject filter
+
+        document.getElementById("subjectFilter")
+            .addEventListener("change", displayHistory);
+
+
+        // Sorting
+
+        document.getElementById("sortFilter")
+            .addEventListener("change", displayHistory);
+
+
+        // Refresh
+
+        document.getElementById("refreshButton")
+            .addEventListener("click", loadHistory);
+
+
+        // Clear history
+
+        document.getElementById("clearButton")
+            .addEventListener("click", function() {
+
+                if (quizHistory.length === 0) {
+                    alert("There is no quiz history to clear.");
+                    return;
+                }
+
+                const confirmClear = confirm(
+                    "Are you sure you want to delete all your quiz history? This action cannot be undone."
+                );
+
+                if (confirmClear) {
+
+                    localStorage.removeItem("quizHistory");
+
+                    loadHistory();
+
+                    alert("Quiz history cleared successfully.");
+
+                }
+
+            });
+
+
+        // Initial load
+
+        loadHistory();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Scheduler | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 35px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #2878A5;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #1d607f;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #fff, #eaf5f8);
+            border: 1px solid #e1edf1;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(37,59,75,.06);
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat,
+        .panel {
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e6eef1;
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(37,59,75,.055);
+        }
+
+        .stat-label {
+            color: #748493;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 9px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.5fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce6eb;
+            border-radius: 10px;
+            background: #fbfdfe;
+            color: #253B4B;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #54A99A;
+            box-shadow: 0 0 0 3px rgba(84,169,154,.12);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .secondary {
+            background: #edf4f7;
+            color: #2878A5;
+        }
+
+        .secondary:hover {
+            background: #dcecf2;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .toolbar select {
+            width: 170px;
+        }
+
+        .interview-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .interview-card {
+            border: 1px solid #e6eef1;
+            border-radius: 14px;
+            padding: 18px;
+            background: white;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .interview-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(37,59,75,.07);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .company {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .role {
+            color: #748493;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .upcoming {
+            background: #e9f3fb;
+            color: #2878A5;
+        }
+
+        .completed {
+            background: #e7f5ef;
+            color: #368b70;
+        }
+
+        .cancelled {
+            background: #fff0ed;
+            color: #c56a5d;
+        }
+
+        .details {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            color: #657988;
+            font-size: 12px;
+        }
+
+        .notes {
+            background: #f6f9fa;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #748493;
+            line-height: 1.6;
+            margin-bottom: 13px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .small-btn {
+            padding: 8px 12px;
+            border: 1px solid #dce6eb;
+            border-radius: 8px;
+            background: white;
+            color: #2878A5;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        .small-btn:hover {
+            background: #edf6f8;
+        }
+
+        .delete-btn {
+            color: #bd6258;
+        }
+
+        .empty {
+            background: #f7fafb;
+            padding: 30px 15px;
+            border-radius: 12px;
+            text-align: center;
+            color: #82919d;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .message {
+            font-size: 12px;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #82919d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .hero {
+                padding: 23px;
+            }
+
+            .stat {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .toolbar select {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            .topbar,
+            .form-panel,
+            .toolbar,
+            .card-actions {
+                display: none !important;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .panel,
+            .stat {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <a href="dashboard.html" class="button">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">Career Planning</div>
+
+        <h1>Interview Scheduler</h1>
+
+        <p>
+            Organize your placement interviews in one place.
+            Schedule interview rounds, track their status and
+            prepare confidently for every opportunity.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label">Total Interviews</div>
+            <div class="stat-value" id="totalCount">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Upcoming</div>
+            <div class="stat-value" id="upcomingCount">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="completedCount">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Cancelled</div>
+            <div class="stat-value" id="cancelledCount">0</div>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div class="panel form-panel">
+
+            <h2 id="formTitle">Schedule an Interview</h2>
+
+            <form id="interviewForm">
+
+                <div class="form-group">
+                    <label for="company">Company Name *</label>
+                    <input id="company" required
+                           placeholder="Example: Deloitte">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Job Role *</label>
+                    <input id="role" required
+                           placeholder="Example: Software Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label for="round">Interview Round *</label>
+
+                    <select id="round" required>
+                        <option value="">Select round</option>
+                        <option>Aptitude Test</option>
+                        <option>Coding Round</option>
+                        <option>Technical Interview</option>
+                        <option>HR Interview</option>
+                        <option>Group Discussion</option>
+                        <option>Managerial Round</option>
+                        <option>Final Interview</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Interview Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Interview Time</label>
+                    <input type="time" id="time">
+                </div>
+
+                <div class="form-group">
+                    <label for="mode">Interview Mode</label>
+
+                    <select id="mode">
+                        <option>Online</option>
+                        <option>Offline</option>
+                        <option>Phone</option>
+                        <option>Not decided</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+
+                    <select id="status">
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Preparation Notes</label>
+
+                    <textarea id="notes"
+                        placeholder="Topics to revise, documents to carry, meeting details..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button" id="saveButton">
+                        Save Interview
+                    </button>
+
+                    <button type="button"
+                            class="button secondary"
+                            id="cancelEdit"
+                            style="display:none;">
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <div class="message" id="message"></div>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Your Interview Schedule</h2>
+
+            <div class="toolbar">
+                <input type="search"
+                       id="searchInput"
+                       placeholder="Search company or job role...">
+
+                <select id="filterStatus">
+                    <option value="All">All Statuses</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="interview-list" id="interviewList"></div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal.
+        Plan your interviews. Prepare with confidence.
+    </footer>
+
+</div>
+
+<script>
+    const STORAGE_KEY = "placementInterviewSchedule";
+
+    let interviews = loadInterviews();
+    let editingId = null;
+
+    const form = document.getElementById("interviewForm");
+
+    function loadInterviews() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveInterviews() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(interviews)
+        );
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return "Not specified";
+
+        const date = new Date(dateString + "T00:00:00");
+
+        return date.toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function formatTime(time) {
+        if (!time) return "Not specified";
+
+        const [hours, minutes] = time.split(":");
+        const date = new Date();
+
+        date.setHours(Number(hours), Number(minutes));
+
+        return date.toLocaleTimeString("en-IN", {
+            hour: "numeric",
+            minute: "2-digit"
+        });
+    }
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const interview = {
+            id: editingId || (
+                Date.now().toString() +
+                Math.random().toString(16).slice(2)
+            ),
+
+            company: document.getElementById("company").value.trim(),
+            role: document.getElementById("role").value.trim(),
+            round: document.getElementById("round").value,
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            mode: document.getElementById("mode").value,
+            status: document.getElementById("status").value,
+            notes: document.getElementById("notes").value.trim()
+        };
+
+        if (!interview.company || !interview.role ||
+            !interview.round || !interview.date) {
+            showMessage("Please complete all required fields.", true);
+            return;
+        }
+
+        if (editingId) {
+            interviews = interviews.map(item =>
+                item.id === editingId ? interview : item
+            );
+
+            showMessage("Interview updated successfully.");
+        } else {
+            interviews.push(interview);
+            showMessage("Interview scheduled successfully.");
+        }
+
+        saveInterviews();
+        resetForm();
+        render();
+    });
+
+    function showMessage(text, isError = false) {
+        const message = document.getElementById("message");
+
+        message.textContent = text;
+        message.style.color = isError ? "#c56a5d" : "#368b70";
+
+        setTimeout(() => {
+            message.textContent = "";
+        }, 3500);
+    }
+
+    function resetForm() {
+        form.reset();
+        editingId = null;
+
+        document.getElementById("formTitle").textContent =
+            "Schedule an Interview";
+
+        document.getElementById("saveButton").textContent =
+            "Save Interview";
+
+        document.getElementById("cancelEdit").style.display =
+            "none";
+    }
+
+    document.getElementById("cancelEdit").addEventListener(
+        "click",
+        resetForm
+    );
+
+    function editInterview(id) {
+        const item = interviews.find(interview =>
+            interview.id === id
+        );
+
+        if (!item) return;
+
+        editingId = id;
+
+        document.getElementById("company").value = item.company;
+        document.getElementById("role").value = item.role;
+        document.getElementById("round").value = item.round;
+        document.getElementById("date").value = item.date;
+        document.getElementById("time").value = item.time;
+        document.getElementById("mode").value = item.mode;
+        document.getElementById("status").value = item.status;
+        document.getElementById("notes").value = item.notes;
+
+        document.getElementById("formTitle").textContent =
+            "Edit Interview";
+
+        document.getElementById("saveButton").textContent =
+            "Update Interview";
+
+        document.getElementById("cancelEdit").style.display =
+            "inline-block";
+
+        document.querySelector(".form-panel").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    function deleteInterview(id) {
+        if (!confirm("Delete this interview schedule?")) return;
+
+        interviews = interviews.filter(item =>
+            item.id !== id
+        );
+
+        saveInterviews();
+
+        if (editingId === id) {
+            resetForm();
+        }
+
+        render();
+    }
+
+    function render() {
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const filter = document.getElementById("filterStatus").value;
+
+        const total = interviews.length;
+
+        const upcoming = interviews.filter(item =>
+            item.status === "Upcoming"
+        ).length;
+
+        const completed = interviews.filter(item =>
+            item.status === "Completed"
+        ).length;
+
+        const cancelled = interviews.filter(item =>
+            item.status === "Cancelled"
+        ).length;
+
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("upcomingCount").textContent = upcoming;
+        document.getElementById("completedCount").textContent = completed;
+        document.getElementById("cancelledCount").textContent = cancelled;
+
+        const filtered = interviews
+            .filter(item => {
+                const matchesSearch =
+                    item.company.toLowerCase().includes(search) ||
+                    item.role.toLowerCase().includes(search);
+
+                const matchesStatus =
+                    filter === "All" || item.status === filter;
+
+                return matchesSearch && matchesStatus;
+            })
+            .sort((a, b) => {
+                const first = `${a.date} ${a.time || "00:00"}`;
+                const second = `${b.date} ${b.time || "00:00"}`;
+
+                return first.localeCompare(second);
+            });
+
+        const list = document.getElementById("interviewList");
+
+        if (filtered.length === 0) {
+            list.innerHTML = `
+                <div class="empty">
+                    No interviews found.<br>
+                    Add your first interview schedule using the form.
+                </div>
+            `;
+
+            return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+
+            const statusClass = item.status.toLowerCase();
+
+            return `
+                <article class="interview-card">
+
+                    <div class="card-top">
+
+                        <div>
+                            <div class="company">
+                                ${escapeHTML(item.company)}
+                            </div>
+
+                            <div class="role">
+                                ${escapeHTML(item.role)}
+                            </div>
+                        </div>
+
+                        <span class="badge ${statusClass}">
+                            ${escapeHTML(item.status)}
+                        </span>
+
+                    </div>
+
+                    <div class="details">
+                        <span>📌 ${escapeHTML(item.round)}</span>
+                        <span>📅 ${formatDate(item.date)}</span>
+                        <span>🕒 ${formatTime(item.time)}</span>
+                        <span>💻 ${escapeHTML(item.mode)}</span>
+                    </div>
+
+                    ${
+                        item.notes
+                        ? `<div class="notes">${escapeHTML(item.notes)}</div>`
+                        : ""
+                    }
+
+                    <div class="card-actions">
+
+                        <button class="small-btn"
+                            onclick="editInterview('${item.id}')">
+                            Edit
+                        </button>
+
+                        <button class="small-btn delete-btn"
+                            onclick="deleteInterview('${item.id}')">
+                            Delete
+                        </button>
+
+                    </div>
+
+                </article>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener(
+        "input",
+        render
+    );
+
+    document.getElementById("filterStatus").addEventListener(
+        "change",
+        render
+    );
+
+    render();
+</script>
+
+</body>
+</html>
