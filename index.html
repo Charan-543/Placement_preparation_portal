@@ -481,6 +481,64 @@
             margin-right: 10px;
         }
 
+        /* DEVELOPER SECTION */
+
+        .developer-section {
+            background: linear-gradient(135deg, #f2f8fb, #ffffff);
+        }
+
+        .developer-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 55px 35px;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .developer-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-bottom: 18px;
+            border-radius: 30px;
+            background: #e7f2f8;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .developer-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .developer-role {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .developer-description {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .developer-credit {
+            margin-top: 25px;
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
         /* HOW IT WORKS */
 
         .steps-grid {
@@ -747,6 +805,7 @@
             <a href="#quick-access">Quick Access</a>
             <a href="#features">Features</a>
             <a href="#about">About</a>
+            <a href="#developer">Developer</a>
             <a href="#how-it-works">How It Works</a>
             <a href="contact.html">Contact</a>
         </div>
@@ -1324,6 +1383,37 @@
 </section>
 
 
+<!-- DEVELOPER SECTION -->
+
+<section class="section developer-section" id="developer">
+    <div class="container">
+
+        <div class="developer-card">
+
+            <span class="developer-badge">MEET THE DEVELOPER</span>
+
+            <h2>ABBOJU CHARAN CHARY</h2>
+
+            <p class="developer-role">
+                Full Stack Developer | B.Tech Computer Science Engineering
+            </p>
+
+            <p class="developer-description">
+                Creator and developer of the Placement Preparation Portal.
+                This platform is built to help students strengthen their
+                technical skills, practise coding, prepare for interviews
+                and move forward confidently in their placement journey.
+            </p>
+
+            <div class="developer-credit">
+                IDEATED, DESIGNED & DEVELOPED WITH PURPOSE
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 <!-- HOW IT WORKS -->
 
 <section class="section" id="how-it-works">
@@ -1420,7 +1510,7 @@
         </div>
 
         <div class="copyright">
-            © 2026 Placement Preparation Portal. All Rights Reserved.
+            © 2026 Placement Preparation Portal. Created & Developed by ABBOJU CHARAN CHARY. All Rights Reserved.
         </div>
 
     </div>
@@ -1460,7 +1550,7 @@
     });
 
     document.querySelectorAll(
-        ".feature-card, .quick-card, .step-card, .about-content, .about-image"
+        ".feature-card, .quick-card, .step-card, .about-content, .about-image, .developer-card"
     ).forEach(element => {
         element.classList.add("reveal");
         observer.observe(element);
