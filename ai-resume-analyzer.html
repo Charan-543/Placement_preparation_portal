@@ -282,7 +282,7 @@ footer {
         Placement Preparation Portal
     </div>
 
-    <a href="index.html">← Back to Home</a>
+    <a href="index.html">â† Back to Home</a>
 
 </header>
 
@@ -291,7 +291,7 @@ footer {
 
     <span>SMART CAREER TOOL</span>
 
-    <h1>🤖 AI Resume Analyzer</h1>
+    <h1>ðŸ¤– AI Resume Analyzer</h1>
 
     <p>
         Upload your resume and let AI evaluate its content,
@@ -306,7 +306,7 @@ footer {
 
     <section class="card">
 
-        <h2>📄 Upload Your Resume</h2>
+        <h2>ðŸ“„ Upload Your Resume</h2>
 
         <p class="description">
             Upload your resume in PDF format.
@@ -316,7 +316,7 @@ footer {
 
         <label for="resumeFile" class="upload-box" id="uploadBox">
 
-            <div class="upload-icon">📁</div>
+            <div class="upload-icon">ðŸ“</div>
 
             <h3>Choose Your Resume</h3>
 
@@ -352,7 +352,7 @@ footer {
             id="analyzeBtn"
             onclick="analyzeResume()"
         >
-            ✨ Analyze My Resume
+            âœ¨ Analyze My Resume
         </button>
 
         <div class="status" id="status"></div>
@@ -362,7 +362,7 @@ footer {
 
     <section class="card results" id="results">
 
-        <h2>📊 Resume Analysis Report</h2>
+        <h2>ðŸ“Š Resume Analysis Report</h2>
 
         <p class="description">
             Here is the analysis generated from your uploaded resume.
@@ -385,7 +385,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>👤 Resume Summary</h3>
+            <h3>ðŸ‘¤ Resume Summary</h3>
 
             <div class="result-content" id="summary"></div>
 
@@ -394,7 +394,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>💪 Identified Skills</h3>
+            <h3>ðŸ’ª Identified Skills</h3>
 
             <div class="result-content" id="skills"></div>
 
@@ -403,7 +403,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>✅ Strengths</h3>
+            <h3>âœ… Strengths</h3>
 
             <div class="result-content" id="strengths"></div>
 
@@ -412,7 +412,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>⚠️ Areas to Improve</h3>
+            <h3>âš ï¸ Areas to Improve</h3>
 
             <div class="result-content" id="improvements"></div>
 
@@ -421,7 +421,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>🎯 Missing or Relevant Skills</h3>
+            <h3>ðŸŽ¯ Missing or Relevant Skills</h3>
 
             <div class="result-content" id="missingSkills"></div>
 
@@ -430,7 +430,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>🚀 Recommended Actions</h3>
+            <h3>ðŸš€ Recommended Actions</h3>
 
             <div class="result-content" id="recommendations"></div>
 
@@ -439,7 +439,7 @@ footer {
 
         <div class="result-block">
 
-            <h3>🎤 Personalized Interview Questions</h3>
+            <h3>ðŸŽ¤ Personalized Interview Questions</h3>
 
             <div class="result-content" id="questions"></div>
 
@@ -450,7 +450,7 @@ footer {
             class="analyze-btn"
             onclick="window.print()"
         >
-            🖨️ Print Analysis Report
+            ðŸ–¨ï¸ Print Analysis Report
         </button>
 
     </section>
@@ -469,7 +469,7 @@ footer {
 
 <footer>
 
-    © 2026 Placement Preparation Portal.
+    Â© 2026 Placement Preparation Portal.
     All Rights Reserved.
 
 </footer>
@@ -557,7 +557,7 @@ resumeInput.addEventListener("change", function() {
     fileInfo.style.display = "block";
 
     fileInfo.textContent =
-        "✅ Selected: " + file.name +
+        "âœ… Selected: " + file.name +
         " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
 
     statusBox.textContent = "";
@@ -639,7 +639,7 @@ async function analyzeResume() {
 
     analyzeBtn.disabled = true;
 
-    analyzeBtn.textContent = "⏳ Analyzing Resume...";
+    analyzeBtn.textContent = "â³ Analyzing Resume...";
 
     statusBox.textContent =
         "Please wait. AI is examining your resume...";
@@ -656,7 +656,7 @@ async function analyzeResume() {
 
 
         const response = await fetch(
-            "http://localhost:5000/api/analyze-resume",
+            "https://placement-preparation-portal-api-xop0.onrender.com/api/analyze-resume",
             {
 
                 method: "POST",
@@ -730,7 +730,7 @@ async function analyzeResume() {
         document.getElementById("results").style.display = "block";
 
         statusBox.textContent =
-            "✅ Resume analysis completed successfully!";
+            "âœ… Resume analysis completed successfully!";
 
         document.getElementById("results").scrollIntoView({
             behavior: "smooth"
@@ -743,7 +743,7 @@ async function analyzeResume() {
         console.error("Resume Analyzer Error:", error);
 
         statusBox.textContent =
-            "❌ " + error.message;
+            "âŒ " + error.message;
 
     }
 
@@ -751,7 +751,7 @@ async function analyzeResume() {
 
         analyzeBtn.disabled = false;
 
-        analyzeBtn.textContent = "✨ Analyze My Resume";
+        analyzeBtn.textContent = "âœ¨ Analyze My Resume";
 
     }
 

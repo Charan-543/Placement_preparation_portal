@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    const API_BASE = "http://127.0.0.1:5000/api";
+    const API_BASE = "https://placement-preparation-portal-api-xop0.onrender.com/api";
     const STORAGE_PREFIX = "browser:";
     const EXCLUDED_KEYS = new Set([
         "authToken"
@@ -121,11 +121,9 @@
         syncing = true;
 
         try {
-            // Retrieve this student's existing browser records.
             const result = await get("other");
             const remoteRecords = result.records || [];
 
-            // Restore records that do not already exist locally.
             for (const record of remoteRecords) {
                 if (!record.recordId?.startsWith(STORAGE_PREFIX)) {
                     continue;
@@ -147,7 +145,6 @@
                 }
             }
 
-            // Upload existing local records.
             const localRecords = getLocalRecords();
 
             for (const record of localRecords) {
@@ -156,7 +153,6 @@
                     value: record.value
                 });
 
-                // Avoid exceeding the backend's 50 KB limit.
                 if (new Blob([payload]).size > 45000) {
                     console.warn(
                         "Skipped oversized browser record:",
@@ -201,8 +197,6 @@
         syncTimer = setTimeout(synchronize, 1000);
     }
 
-    // Monitor existing localStorage changes without rewriting
-    // every feature page.
     const originalSetItem = Storage.prototype.setItem;
     const originalRemoveItem = Storage.prototype.removeItem;
     const originalClear = Storage.prototype.clear;
@@ -256,7 +250,6 @@
 
     console.log("Placement Preparation Portal API loaded.");
 
-    // Automatically synchronize after authentication.
     if (getToken()) {
         synchronize();
     }

@@ -5,6 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    const API_URL = "https://placement-preparation-portal-api-xop0.onrender.com/api";
+
     const loginForm = document.getElementById("loginForm");
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/login",
+                `${API_URL}/login`,
                 {
                     method: "POST",
                     headers: {
@@ -76,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Save authentication token persistently.
             localStorage.setItem("authToken", data.token);
 
-            // Keep sessionStorage compatible with existing portal pages.
+            // Maintain compatibility with existing portal pages.
             sessionStorage.setItem("authToken", data.token);
             sessionStorage.setItem("studentLoggedIn", "true");
 

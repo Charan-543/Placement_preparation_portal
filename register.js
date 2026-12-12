@@ -1,3 +1,10 @@
+// ==========================================
+// PLACEMENT PREPARATION PORTAL
+// STUDENT REGISTRATION
+// ==========================================
+
+const API_URL = "https://placement-preparation-portal-api-xop0.onrender.com/api";
+
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
@@ -6,14 +13,12 @@ if (registerForm) {
 
         event.preventDefault();
 
-        // Get form values using the correct HTML IDs
         const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
 
         const message = document.getElementById("message");
 
-        // Basic validation
         if (!name || !email || !password) {
             message.innerText = "Please fill in all required fields.";
             return;
@@ -21,9 +26,17 @@ if (registerForm) {
 
         message.innerText = "Connecting to server...";
 
+        const submitButton = registerForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
         try {
 
-            const response = await fetch("http://127.0.0.1:5000/api/register", {
+            const response = await fetch(`${API_URL}/register`, {
 
                 method: "POST",
 
@@ -41,19 +54,29 @@ if (registerForm) {
 
             const data = await response.json();
 
-            message.innerText = data.message || data.error || "Registration completed.";
-
-            if (response.ok) {
-
-                registerForm.reset();
-
+            if (!response.ok || data.success === false) {
+                throw new Error(
+                    data.message || data.error || "Registration failed."
+                );
             }
+
+            message.innerText =
+                data.message || "Registration completed successfully!";
+
+            registerForm.reset();
 
         } catch (error) {
 
-            message.innerText = "Backend connection failed! Please check whether your server is running.";
+            message.innerText =
+                error.message || "Backend connection failed. Please try again.";
 
             console.error("Registration Error:", error);
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
 
         }
 

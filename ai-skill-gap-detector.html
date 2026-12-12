@@ -291,13 +291,13 @@ footer {
 <script src="./api.js"></script>
 
     <div class="logo">Placement Preparation Portal</div>
-    <a href="index.html">← Back to Home</a>
+    <a href="index.html">â† Back to Home</a>
 </header>
 
 <main class="container">
 
     <section class="hero">
-        <div class="badge">✦ AI-POWERED CAREER ANALYSIS</div>
+        <div class="badge">âœ¦ AI-POWERED CAREER ANALYSIS</div>
         <h1>AI Skill Gap Detector</h1>
         <p>
             Discover the skills you already have, identify what you are
@@ -346,8 +346,8 @@ footer {
                         <option>Student</option>
                         <option>Intern</option>
                         <option>Less than 1 year</option>
-                        <option>1–2 years</option>
-                        <option>2–3 years</option>
+                        <option>1â€“2 years</option>
+                        <option>2â€“3 years</option>
                         <option>More than 3 years</option>
                     </select>
                 </div>
@@ -382,7 +382,7 @@ footer {
             </div>
 
             <button type="submit" class="analyze-btn" id="analyzeBtn">
-                ✨ Analyze My Skill Gaps
+                âœ¨ Analyze My Skill Gaps
             </button>
 
         </form>
@@ -393,7 +393,7 @@ footer {
 
     <section class="results" id="results">
 
-        <h2>🎯 Your AI Skill Gap Report</h2>
+        <h2>ðŸŽ¯ Your AI Skill Gap Report</h2>
 
         <div id="resultContent"></div>
 
@@ -402,7 +402,7 @@ footer {
 </main>
 
 <footer>
-    © 2026 Placement Preparation Portal. All Rights Reserved.
+    Â© 2026 Placement Preparation Portal. All Rights Reserved.
 </footer>
 
 <script>
@@ -503,31 +503,31 @@ function displayResults(data) {
     resultContent.appendChild(scoreBox);
 
     resultContent.appendChild(
-        createSection("📌 Overall Analysis", data.summary)
+        createSection("ðŸ“Œ Overall Analysis", data.summary)
     );
 
     resultContent.appendChild(
-        createListSection("✅ Your Existing Skills", data.existingSkills)
+        createListSection("âœ… Your Existing Skills", data.existingSkills)
     );
 
     resultContent.appendChild(
-        createListSection("❌ Missing Skills", data.missingSkills)
+        createListSection("âŒ Missing Skills", data.missingSkills)
     );
 
     resultContent.appendChild(
-        createListSection("🔥 Priority Skills to Learn", data.prioritySkills)
+        createListSection("ðŸ”¥ Priority Skills to Learn", data.prioritySkills)
     );
 
     resultContent.appendChild(
-        createListSection("📅 Your 30-Day Learning Roadmap", data.roadmap)
+        createListSection("ðŸ“… Your 30-Day Learning Roadmap", data.roadmap)
     );
 
     resultContent.appendChild(
-        createListSection("💡 Recommended Projects", data.projects)
+        createListSection("ðŸ’¡ Recommended Projects", data.projects)
     );
 
     resultContent.appendChild(
-        createSection("🎯 Final Recommendation", data.recommendation)
+        createSection("ðŸŽ¯ Final Recommendation", data.recommendation)
     );
 
     results.style.display = "block";
@@ -553,7 +553,7 @@ skillForm.addEventListener("submit", async function(event) {
     }
 
     analyzeBtn.disabled = true;
-    analyzeBtn.textContent = "⏳ Analyzing Your Skills...";
+    analyzeBtn.textContent = "â³ Analyzing Your Skills...";
     results.style.display = "none";
 
     showStatus(
@@ -564,7 +564,7 @@ skillForm.addEventListener("submit", async function(event) {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/skill-gap",
+            "https://placement-preparation-portal-api-xop0.onrender.com/api/skill-gap",
             {
                 method: "POST",
                 headers: {
@@ -602,7 +602,7 @@ skillForm.addEventListener("submit", async function(event) {
     } finally {
 
         analyzeBtn.disabled = false;
-        analyzeBtn.textContent = "✨ Analyze My Skill Gaps";
+        analyzeBtn.textContent = "âœ¨ Analyze My Skill Gaps";
 
     }
 

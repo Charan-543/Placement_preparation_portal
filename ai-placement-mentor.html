@@ -519,7 +519,7 @@
 <script src="./api.js"></script>
 
     <div class="brand">Placement Preparation Portal</div>
-    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    <a href="dashboard.html" class="back-btn">â† Dashboard</a>
 </header>
 
 <main class="container">
@@ -538,7 +538,7 @@
 
         <div class="chat-header">
             <div class="mentor-info">
-                <div class="mentor-icon">🤖</div>
+                <div class="mentor-icon">ðŸ¤–</div>
                 <div>
                     <h3>AI Learning Assistant</h3>
                     <p>Ask questions or upload an image</p>
@@ -551,7 +551,7 @@
         <div class="messages" id="messages">
 
             <div class="welcome" id="welcome">
-                <div class="welcome-icon">👋</div>
+                <div class="welcome-icon">ðŸ‘‹</div>
                 <h2>Hello! How can I help you today?</h2>
 
                 <p>
@@ -579,7 +579,7 @@
                     <p>Ready to send to AI Mentor</p>
                 </div>
 
-                <button class="remove-image" id="removeImage">✕ Remove</button>
+                <button class="remove-image" id="removeImage">âœ• Remove</button>
             </div>
 
             <div class="input-row">
@@ -596,7 +596,7 @@
                     id="addFileButton"
                     title="Add Files"
                     aria-label="Add image"
-                >📎</button>
+                >ðŸ“Ž</button>
 
                 <textarea
                     id="messageInput"
@@ -609,20 +609,20 @@
                     id="voiceButton"
                     title="Voice Input"
                     aria-label="Voice input"
-                >🎤</button>
+                >ðŸŽ¤</button>
 
                 <button
                     class="send-btn"
                     id="sendButton"
                     title="Send Message"
-                >➤</button>
+                >âž¤</button>
 
             </div>
 
             <div class="input-hint">
-                📎 Add an image · 🎤 Speak your question · ➤ Send
+                ðŸ“Ž Add an image Â· ðŸŽ¤ Speak your question Â· âž¤ Send
                 <br>
-                Supported: JPG, PNG, WEBP, GIF · Maximum 8 MB
+                Supported: JPG, PNG, WEBP, GIF Â· Maximum 8 MB
             </div>
 
             <div class="error-message" id="errorMessage"></div>
@@ -634,7 +634,7 @@
 </main>
 
 <script>
-   const API_URL = "https://placement-preparation-portal-production.up.railway.app/api/ai-mentor";
+   const API_URL = "https://placement-preparation-portal-api-xop0.onrender.com/api/ai-mentor";
     const messages = document.getElementById("messages");
     const messageInput = document.getElementById("messageInput");
     const sendButton = document.getElementById("sendButton");
@@ -729,7 +729,7 @@
             actions.className = "message-actions";
 
             const listenButton = document.createElement("button");
-            listenButton.textContent = "🔊 Listen";
+            listenButton.textContent = "ðŸ”Š Listen";
 
             listenButton.addEventListener("click", () => {
                 speakText(content);
@@ -931,7 +931,7 @@
         conversationHistory = [];
         messages.innerHTML = `
             <div class="welcome" id="welcome">
-                <div class="welcome-icon">👋</div>
+                <div class="welcome-icon">ðŸ‘‹</div>
                 <h2>Hello! How can I help you today?</h2>
                 <p>Ask me anything. I can explain concepts, solve programming problems,
                 analyse screenshots, read notes and help you learn.</p>
@@ -969,7 +969,7 @@
         };
 
         recognition.onend = function() {
-            document.getElementById("voiceButton").textContent = "🎤";
+            document.getElementById("voiceButton").textContent = "ðŸŽ¤";
         };
     }
 
@@ -982,7 +982,7 @@
         }
 
         recognition.start();
-        document.getElementById("voiceButton").textContent = "🔴";
+        document.getElementById("voiceButton").textContent = "ðŸ”´";
     });
 
     // Voice output
