@@ -254,4 +254,16 @@
         synchronize();
     }
 
+
+    // PORTAL_SHARED_AUTH_UI_LOADER
+    function loadSharedAuthUI() {
+        const existingScript = document.querySelector('script[src*="auth-ui.js"]');
+        if (existingScript) return;
+        const authScript = document.createElement("script");
+        authScript.src = new URL("./auth-ui.js", window.location.href).href;
+        authScript.defer = true;
+        document.head.appendChild(authScript);
+    }
+
+    loadSharedAuthUI();
 })();
