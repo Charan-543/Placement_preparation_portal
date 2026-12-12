@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analyzer | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 35px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            background: #2878A5;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .button:hover {
+            background: #1d607f;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #fff, #eaf5f8);
+            border: 1px solid #e1edf1;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(37,59,75,.06);
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .card, .panel {
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e6eef1;
+            border-radius: 17px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(37,59,75,.055);
+        }
+
+        .stat-label {
+            color: #748493;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 9px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.3fr .9fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .description {
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .skill-item {
+            border: 1px solid #e7eef1;
+            border-radius: 13px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: white;
+        }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 13px;
+        }
+
+        .skill-name {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .skill-category {
+            font-size: 11px;
+            color: #82919d;
+            margin-top: 4px;
+        }
+
+        .skill-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: #748493;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dce6eb;
+            border-radius: 9px;
+            background: #fbfdfe;
+            color: #253B4B;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #54A99A;
+        }
+
+        .skill-progress {
+            height: 7px;
+            background: #edf2f4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 13px;
+        }
+
+        .skill-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #54A99A, #2878A5);
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        .gap-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #fff4e5;
+            color: #aa793b;
+            white-space: nowrap;
+        }
+
+        .gap-badge.ready {
+            background: #eaf7f0;
+            color: #368b70;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .secondary {
+            background: #edf4f7;
+            color: #2878A5;
+        }
+
+        .secondary:hover {
+            background: #dcecf2;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 15px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: conic-gradient(
+                #54A99A 0deg,
+                #54A99A 0deg,
+                #edf2f4 0deg
+            );
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .score-number, .score-caption {
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-number {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .score-caption {
+            font-size: 11px;
+            color: #82919d;
+        }
+
+        .gap-summary {
+            display: grid;
+            gap: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            background: #f7fafb;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .summary-row strong {
+            color: #2878A5;
+        }
+
+        .recommendation {
+            padding: 15px;
+            border-radius: 12px;
+            background: #eff8f7;
+            color: #506675;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        .recommendation a {
+            color: #2878A5;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .history {
+            margin-top: 25px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border-bottom: 1px solid #edf1f3;
+            font-size: 13px;
+        }
+
+        .history-date {
+            color: #82919d;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .empty {
+            padding: 22px;
+            background: #f7fafb;
+            border-radius: 12px;
+            text-align: center;
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #82919d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .hero {
+                padding: 23px;
+            }
+
+            .panel, .card {
+                padding: 17px;
+            }
+
+            .skill-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+        }
+
+        @media print {
+            .topbar, .action-row {
+                display: none !important;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .panel, .card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <a href="dashboard.html" class="button">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">Know Your Strengths</div>
+
+        <h1>Placement Skill Gap Analyzer</h1>
+
+        <p>
+            Evaluate your current skills, compare them with your
+            placement goals and identify the areas that need more
+            attention. Build a focused learning plan.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <div class="stat-label">Overall Skill Readiness</div>
+            <div class="stat-value" id="readinessStat">0%</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Skills Evaluated</div>
+            <div class="stat-value" id="evaluatedStat">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Skills With Gaps</div>
+            <div class="stat-value" id="gapStat">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Skills Meeting Target</div>
+            <div class="stat-value" id="readyStat">0</div>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div class="panel">
+
+            <h2>Evaluate Your Skills</h2>
+
+            <div class="description">
+                Choose your current level and the level you want
+                to achieve for each skill.
+            </div>
+
+            <div id="skillList"></div>
+
+            <div class="action-row">
+                <button class="button" onclick="analyzeSkills()">
+                    Analyze My Skills
+                </button>
+
+                <button class="button secondary"
+                        onclick="resetSkills()">
+                    Reset Levels
+                </button>
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="panel">
+
+                <h2>Skill Readiness Report</h2>
+
+                <div class="description">
+                    Your current level compared with your selected targets.
+                </div>
+
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-number" id="scoreNumber">0%</div>
+                    <div class="score-caption">Skill Readiness</div>
+                </div>
+
+                <div class="gap-summary">
+                    <div class="summary-row">
+                        <span>Skills Evaluated</span>
+                        <strong id="reportEvaluated">0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Skills With Gaps</span>
+                        <strong id="reportGaps">0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Skills Meeting Target</span>
+                        <strong id="reportReady">0</strong>
+                    </div>
+                </div>
+
+                <div class="recommendation" id="recommendation">
+                    Select your skill levels and click Analyze My Skills
+                    to receive recommendations.
+                </div>
+
+                <div class="action-row">
+                    <button class="button secondary"
+                            onclick="window.print()">
+                        Print / Save PDF
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel history">
+
+        <h2>Assessment History</h2>
+
+        <div class="description">
+            Previous skill gap analysis results.
+        </div>
+
+        <div id="historyList"></div>
+
+        <div class="action-row">
+            <button class="button secondary"
+                    onclick="clearHistory()">
+                Clear History
+            </button>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal.
+        Identify gaps. Improve skills. Achieve goals.
+    </footer>
+
+</div>
+
+<script>
+    const STORAGE_KEY = "placementSkillGapData";
+    const HISTORY_KEY = "placementSkillGapHistory";
+
+    const levels = {
+        "Beginner": 1,
+        "Basic": 2,
+        "Intermediate": 3,
+        "Advanced": 4,
+        "Expert": 5
+    };
+
+    const skills = [
+        { name: "Java", category: "Programming" },
+        { name: "Python", category: "Programming" },
+        { name: "C Programming", category: "Programming" },
+        { name: "Data Structures", category: "Computer Science" },
+        { name: "Algorithms", category: "Computer Science" },
+        { name: "DBMS", category: "Core Subjects" },
+        { name: "SQL", category: "Core Subjects" },
+        { name: "Operating Systems", category: "Core Subjects" },
+        { name: "Computer Networks", category: "Core Subjects" },
+        { name: "HTML and CSS", category: "Web Development" },
+        { name: "JavaScript", category: "Web Development" },
+        { name: "React", category: "Web Development" },
+        { name: "Problem Solving", category: "Aptitude and Reasoning" },
+        { name: "Communication", category: "Soft Skills" },
+        { name: "Interview Skills", category: "Soft Skills" }
+    ];
+
+    let currentData = {};
+    let history = [];
+
+    function loadData() {
+        try {
+            currentData = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "{}"
+            );
+
+            history = JSON.parse(
+                localStorage.getItem(HISTORY_KEY) || "[]"
+            );
+
+            if (!currentData || Array.isArray(currentData) ||
+                typeof currentData !== "object") {
+                currentData = {};
+            }
+
+            if (!Array.isArray(history)) {
+                history = [];
+            }
+        } catch {
+            currentData = {};
+            history = [];
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(currentData)
+        );
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(history)
+        );
+    }
+
+    function renderSkills() {
+        const container = document.getElementById("skillList");
+
+        container.innerHTML = skills.map((skill, index) => {
+
+            const saved = currentData[skill.name] || {
+                current: "Beginner",
+                target: "Intermediate"
+            };
+
+            const current = levels[saved.current] || 1;
+            const target = levels[saved.target] || 3;
+
+            const percentage = Math.round(current / 5 * 100);
+            const gap = Math.max(0, target - current);
+
+            return `
+                <div class="skill-item">
+
+                    <div class="skill-top">
+                        <div>
+                            <div class="skill-name">
+                                ${skill.name}
+                            </div>
+
+                            <div class="skill-category">
+                                ${skill.category}
+                            </div>
+                        </div>
+
+                        <span class="gap-badge ${gap === 0 ? "ready" : ""}">
+                            ${gap === 0 ? "Target Met" : gap + " Level Gap"}
+                        </span>
+                    </div>
+
+                    <div class="skill-controls">
+
+                        <div>
+                            <label for="current-${index}">
+                                Current Level
+                            </label>
+
+                            <select id="current-${index}"
+                                onchange="updateSkill(${index})">
+
+                                ${Object.keys(levels).map(level => `
+                                    <option value="${level}"
+                                        ${saved.current === level ? "selected" : ""}>
+                                        ${level}
+                                    </option>
+                                `).join("")}
+
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="target-${index}">
+                                Target Level
+                            </label>
+
+                            <select id="target-${index}"
+                                onchange="updateSkill(${index})">
+
+                                ${Object.keys(levels).map(level => `
+                                    <option value="${level}"
+                                        ${saved.target === level ? "selected" : ""}>
+                                        ${level}
+                                    </option>
+                                `).join("")}
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="skill-progress">
+                        <div class="skill-progress-fill"
+                             style="width:${percentage}%">
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+    }
+
+    function updateSkill(index) {
+        const skill = skills[index];
+
+        currentData[skill.name] = {
+            current: document.getElementById(
+                `current-${index}`
+            ).value,
+
+            target: document.getElementById(
+                `target-${index}`
+            ).value
+        };
+
+        saveData();
+        analyzeSkills(false);
+        renderSkills();
+    }
+
+    function analyzeSkills(saveSnapshot = true) {
+
+        let totalReadiness = 0;
+        let gaps = 0;
+        let ready = 0;
+
+        const gapSkills = [];
+
+        skills.forEach(skill => {
+
+            const data = currentData[skill.name] || {
+                current: "Beginner",
+                target: "Intermediate"
+            };
+
+            const current = levels[data.current] || 1;
+            const target = levels[data.target] || 3;
+
+            const score = target === 0
+                ? 100
+                : Math.min(100, current / target * 100);
+
+            totalReadiness += score;
+
+            if (current < target) {
+                gaps++;
+                gapSkills.push(skill.name);
+            } else {
+                ready++;
+            }
+        });
+
+        const readiness = skills.length
+            ? Math.round(totalReadiness / skills.length)
+            : 0;
+
+        document.getElementById("readinessStat").textContent =
+            readiness + "%";
+
+        document.getElementById("evaluatedStat").textContent =
+            skills.length;
+
+        document.getElementById("gapStat").textContent =
+            gaps;
+
+        document.getElementById("readyStat").textContent =
+            ready;
+
+        document.getElementById("scoreNumber").textContent =
+            readiness + "%";
+
+        document.getElementById("reportEvaluated").textContent =
+            skills.length;
+
+        document.getElementById("reportGaps").textContent =
+            gaps;
+
+        document.getElementById("reportReady").textContent =
+            ready;
+
+        const degrees = readiness * 3.6;
+
+        document.getElementById("scoreCircle").style.background =
+            `conic-gradient(#54A99A ${degrees}deg, #edf2f4 ${degrees}deg)`;
+
+        const recommendation =
+            document.getElementById("recommendation");
+
+        if (gaps === 0) {
+            recommendation.innerHTML = `
+                <strong>Excellent progress!</strong><br>
+                You have met all your selected skill targets.
+                Continue practising and keep your knowledge updated.
+            `;
+        } else {
+            recommendation.innerHTML = `
+                <strong>Areas to improve:</strong><br>
+                ${gapSkills.slice(0, 6).join(", ")}
+                ${gapSkills.length > 6 ? " and more" : ""}.<br><br>
+
+                Focus on one or two skills at a time.
+                Practise consistently and reassess your progress.
+                <br><br>
+
+                <a href="coding.html">Practise Coding</a> ·
+                <a href="dsa-roadmap.html">DSA Roadmap</a> ·
+                <a href="technical-interview.html">Technical Questions</a>
+            `;
+        }
+
+        if (saveSnapshot) {
+            history.unshift({
+                date: new Date().toLocaleString("en-IN"),
+                readiness,
+                gaps,
+                ready
+            });
+
+            history = history.slice(0, 20);
+
+            saveData();
+            renderHistory();
+        }
+    }
+
+    function resetSkills() {
+        if (!confirm("Reset all your current skill levels?")) {
+            return;
+        }
+
+        currentData = {};
+        saveData();
+        renderSkills();
+        analyzeSkills(false);
+    }
+
+    function renderHistory() {
+        const container =
+            document.getElementById("historyList");
+
+        if (history.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    No assessment history available.
+                    Click Analyze My Skills to save your first report.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = history.map(item => `
+            <div class="history-item">
+
+                <div>
+                    <strong>${item.readiness}% Skill Readiness</strong>
+
+                    <div class="history-date">
+                        ${item.date}
+                    </div>
+                </div>
+
+                <div style="text-align:right;">
+                    <strong>${item.gaps} gaps</strong>
+
+                    <div class="history-date">
+                        ${item.ready} targets met
+                    </div>
+                </div>
+
+            </div>
+        `).join("");
+    }
+
+    function clearHistory() {
+        if (!confirm("Delete all assessment history?")) {
+            return;
+        }
+
+        history = [];
+        saveData();
+        renderHistory();
+    }
+
+    loadData();
+    renderSkills();
+    analyzeSkills(false);
+    renderHistory();
+</script>
+
+
+
+</body>
+</html>

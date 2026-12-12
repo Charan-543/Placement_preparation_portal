@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Analyzer | Placement Preparation Portal</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #172033;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #176b87;
+}
+
+header a {
+    text-decoration: none;
+    color: #176b87;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.hero span {
+    color: #1687a7;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #687386;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.description {
+    color: #778195;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.upload-box {
+    border: 2px dashed #9ac8d7;
+    background: #f5fbfd;
+    padding: 45px 20px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background: #eaf7fb;
+    border-color: #1687a7;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.upload-box h3 {
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #778195;
+    font-size: 13px;
+}
+
+#resumeFile {
+    display: none;
+}
+
+.file-info {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    background: #eaf7fb;
+    border-radius: 10px;
+    color: #176b87;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 15px;
+    border: 1px solid #d9e0e9;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    font-size: 14px;
+}
+
+textarea:focus {
+    border-color: #1687a7;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.analyze-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 22px;
+    background: linear-gradient(135deg, #176b87, #1687a7);
+    color: white;
+    font-size: 16px;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(23,107,135,0.2);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #176b87;
+}
+
+.results {
+    display: none;
+}
+
+.score-section {
+    text-align: center;
+    padding: 25px;
+    background: #f0f9fc;
+    border-radius: 14px;
+    margin: 20px 0;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #1687a7;
+}
+
+.score-section p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.result-block {
+    padding: 20px;
+    margin-top: 15px;
+    border: 1px solid #e4eaf0;
+    border-radius: 12px;
+}
+
+.result-block h3 {
+    margin-bottom: 12px;
+    color: #176b87;
+}
+
+.result-content {
+    color: #475569;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.disclaimer {
+    color: #7b8494;
+    font-size: 12px;
+    text-align: center;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    color: #788396;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<script src="./api.js"></script>
+
+
+    <div class="logo">
+        Placement Preparation Portal
+    </div>
+
+    <a href="index.html">← Back to Home</a>
+
+</header>
+
+
+<section class="hero">
+
+    <span>SMART CAREER TOOL</span>
+
+    <h1>🤖 AI Resume Analyzer</h1>
+
+    <p>
+        Upload your resume and let AI evaluate its content,
+        identify improvement areas and help you prepare
+        for your dream placement.
+    </p>
+
+</section>
+
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>📄 Upload Your Resume</h2>
+
+        <p class="description">
+            Upload your resume in PDF format.
+            Our AI will examine your resume and provide
+            personalized improvement suggestions.
+        </p>
+
+        <label for="resumeFile" class="upload-box" id="uploadBox">
+
+            <div class="upload-icon">📁</div>
+
+            <h3>Choose Your Resume</h3>
+
+            <p>Click here to upload a PDF file</p>
+
+            <p style="margin-top:10px;">
+                Maximum file size: 8 MB
+            </p>
+
+        </label>
+
+        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <div class="file-info" id="fileInfo"></div>
+
+
+        <label for="jobDescription">
+            Job Description (Optional)
+        </label>
+
+        <textarea
+            id="jobDescription"
+            placeholder="Paste a job description here to compare your resume against a specific job..."
+        ></textarea>
+
+
+        <button
+            class="analyze-btn"
+            id="analyzeBtn"
+            onclick="analyzeResume()"
+        >
+            ✨ Analyze My Resume
+        </button>
+
+        <div class="status" id="status"></div>
+
+    </section>
+
+
+    <section class="card results" id="results">
+
+        <h2>📊 Resume Analysis Report</h2>
+
+        <p class="description">
+            Here is the analysis generated from your uploaded resume.
+        </p>
+
+
+        <div class="score-section">
+
+            <div class="score" id="score">--</div>
+
+            <h3>Estimated ATS Compatibility</h3>
+
+            <p>
+                This is an AI-generated estimate, not an actual
+                score from an employer's ATS.
+            </p>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>👤 Resume Summary</h3>
+
+            <div class="result-content" id="summary"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>💪 Identified Skills</h3>
+
+            <div class="result-content" id="skills"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>✅ Strengths</h3>
+
+            <div class="result-content" id="strengths"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>⚠️ Areas to Improve</h3>
+
+            <div class="result-content" id="improvements"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>🎯 Missing or Relevant Skills</h3>
+
+            <div class="result-content" id="missingSkills"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>🚀 Recommended Actions</h3>
+
+            <div class="result-content" id="recommendations"></div>
+
+        </div>
+
+
+        <div class="result-block">
+
+            <h3>🎤 Personalized Interview Questions</h3>
+
+            <div class="result-content" id="questions"></div>
+
+        </div>
+
+
+        <button
+            class="analyze-btn"
+            onclick="window.print()"
+        >
+            🖨️ Print Analysis Report
+        </button>
+
+    </section>
+
+
+    <p class="disclaimer">
+        Privacy: Your resume is sent to the portal backend
+        for AI analysis. Do not upload documents containing
+        information you do not wish to share.
+        AI-generated ATS estimates are informational and
+        do not guarantee selection.
+    </p>
+
+</main>
+
+
+<footer>
+
+    © 2026 Placement Preparation Portal.
+    All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+const resumeInput = document.getElementById("resumeFile");
+
+const fileInfo = document.getElementById("fileInfo");
+
+const uploadBox = document.getElementById("uploadBox");
+
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+const statusBox = document.getElementById("status");
+
+let selectedResume = null;
+
+
+// =====================================
+// FILE SELECTION
+// =====================================
+
+uploadBox.addEventListener("click", () => {
+    resumeInput.click();
+});
+
+
+resumeInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        alert("Please upload a PDF resume.");
+
+        this.value = "";
+
+        selectedResume = null;
+
+        fileInfo.style.display = "none";
+
+        return;
+
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+
+        alert("Maximum allowed file size is 8 MB.");
+
+        this.value = "";
+
+        selectedResume = null;
+
+        fileInfo.style.display = "none";
+
+        return;
+
+    }
+
+    if (file.size === 0) {
+
+        alert("The selected PDF file is empty.");
+
+        this.value = "";
+
+        selectedResume = null;
+
+        fileInfo.style.display = "none";
+
+        return;
+
+    }
+
+    selectedResume = file;
+
+    fileInfo.style.display = "block";
+
+    fileInfo.textContent =
+        "✅ Selected: " + file.name +
+        " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+
+    statusBox.textContent = "";
+
+});
+
+
+// =====================================
+// CONVERT PDF TO BASE64
+// =====================================
+
+function convertToBase64(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+
+            const base64 = reader.result.split(",")[1];
+
+            resolve(base64);
+
+        };
+
+        reader.onerror = function() {
+
+            reject(new Error("Unable to read the selected PDF."));
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+// =====================================
+// DISPLAY RESULTS SAFELY
+// =====================================
+
+function displayValue(id, value) {
+
+    const element = document.getElementById(id);
+
+    if (Array.isArray(value)) {
+
+        element.textContent = value
+            .map((item, index) => (index + 1) + ". " + item)
+            .join("\n");
+
+    } else if (value && typeof value === "object") {
+
+        element.textContent = JSON.stringify(value, null, 2);
+
+    } else {
+
+        element.textContent = value || "Not provided.";
+
+    }
+
+}
+
+
+// =====================================
+// ANALYZE RESUME
+// =====================================
+
+async function analyzeResume() {
+
+    if (!selectedResume) {
+
+        alert("Please upload your PDF resume first.");
+
+        return;
+
+    }
+
+    analyzeBtn.disabled = true;
+
+    analyzeBtn.textContent = "⏳ Analyzing Resume...";
+
+    statusBox.textContent =
+        "Please wait. AI is examining your resume...";
+
+    document.getElementById("results").style.display = "none";
+
+
+    try {
+
+        const base64Data = await convertToBase64(selectedResume);
+
+        const jobDescription =
+            document.getElementById("jobDescription").value.trim();
+
+
+        const response = await fetch(
+            "http://localhost:5000/api/analyze-resume",
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    resume: {
+                        mimeType: "application/pdf",
+                        data: base64Data
+                    },
+
+                    jobDescription: jobDescription
+
+                })
+
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error ||
+                data.message ||
+                "Resume analysis failed."
+            );
+
+        }
+
+
+        const report = data.analysis;
+
+
+        if (!report || typeof report !== "object") {
+
+            throw new Error("The AI returned an invalid report.");
+
+        }
+
+
+        const score = Number(report.atsScore);
+
+        document.getElementById("score").textContent =
+            Number.isFinite(score)
+                ? Math.max(0, Math.min(100, score)) + "/100"
+                : "N/A";
+
+
+        displayValue("summary", report.summary);
+
+        displayValue("skills", report.skills);
+
+        displayValue("strengths", report.strengths);
+
+        displayValue("improvements", report.improvements);
+
+        displayValue("missingSkills", report.missingSkills);
+
+        displayValue("recommendations", report.recommendations);
+
+        displayValue("questions", report.interviewQuestions);
+
+
+        document.getElementById("results").style.display = "block";
+
+        statusBox.textContent =
+            "✅ Resume analysis completed successfully!";
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    catch (error) {
+
+        console.error("Resume Analyzer Error:", error);
+
+        statusBox.textContent =
+            "❌ " + error.message;
+
+    }
+
+    finally {
+
+        analyzeBtn.disabled = false;
+
+        analyzeBtn.textContent = "✨ Analyze My Resume";
+
+    }
+
+}
+
+</script>
+
+
+
+</body>
+</html>

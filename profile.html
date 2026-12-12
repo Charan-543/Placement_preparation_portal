@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+            background: transparent;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            min-height: 75px;
+            padding: 13px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(255,255,255,0.93);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(40,120,165,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #526978;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2878A5;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .page-heading {
+            padding: 45px 0 25px;
+        }
+
+        .page-heading span {
+            color: #54A99A;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 34px;
+            margin: 8px 0;
+        }
+
+        .page-heading p {
+            color: #748493;
+            font-size: 14px;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 25px;
+            margin-bottom: 55px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.94);
+            border: 1px solid rgba(255,255,255,0.95);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 8px 28px rgba(37,59,75,0.06);
+            backdrop-filter: blur(12px);
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            text-align: center;
+            height: fit-content;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2878A5, #54A99A);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 37px;
+            font-weight: 800;
+            box-shadow: 0 8px 22px rgba(40,120,165,0.2);
+        }
+
+        .profile-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-card .student-label {
+            color: #54A99A;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .profile-card .email {
+            color: #748493;
+            font-size: 13px;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .divider {
+            height: 1px;
+            background: #edf1f3;
+            margin: 22px 0;
+        }
+
+        .profile-mini-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .profile-mini-info span:first-child {
+            color: #748493;
+        }
+
+        .profile-mini-info span:last-child {
+            color: #253B4B;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .edit-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #2878A5, #54A99A);
+            color: white;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* INFORMATION */
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .info-item {
+            padding: 17px;
+            border: 1px solid #edf1f3;
+            border-radius: 12px;
+            background: #fbfdfe;
+        }
+
+        .info-item label {
+            display: block;
+            color: #748493;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-item p {
+            color: #253B4B;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-box {
+            padding: 19px 12px;
+            text-align: center;
+            border-radius: 13px;
+            background: #f0f7fa;
+        }
+
+        .stat-box h3 {
+            color: #2878A5;
+            font-size: 26px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .stat-box p {
+            color: #748493;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* QUICK LINKS */
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .quick-link {
+            background: rgba(255,255,255,0.94);
+            border: 1px solid #edf1f3;
+            border-radius: 13px;
+            padding: 18px 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-4px);
+            border-color: #9bc8db;
+            background: #f0f8fb;
+        }
+
+        .quick-link .icon {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .quick-link h4 {
+            font-size: 12px;
+            color: #253B4B;
+        }
+
+        /* EDIT MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(20,40,55,0.55);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .close-btn {
+            border: none;
+            background: #edf3f6;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #526978;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 43px;
+            border: 1px solid #dce6eb;
+            border-radius: 8px;
+            padding: 0 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2878A5;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #2878A5;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.93);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid rgba(40,120,165,0.1);
+        }
+
+        footer h3 {
+            color: #2878A5;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            color: #748493;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                max-width: 500px;
+                width: 100%;
+                margin: auto;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+<script src="./api.js"></script>
+
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="reasoning.html">Reasoning</a>
+            <a href="coding.html">Coding</a>
+            <a href="performance.html">Performance</a>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="page-heading">
+            <span>STUDENT ACCOUNT</span>
+            <h1>My Profile ðŸ‘¤</h1>
+            <p>Manage your personal and academic information.</p>
+        </section>
+
+
+        <section class="profile-layout">
+
+            <!-- LEFT PROFILE CARD -->
+
+            <div class="card profile-card">
+
+                <div class="avatar" id="avatar">S</div>
+
+                <h2 id="profileName">Student Name</h2>
+
+                <p class="student-label">PLACEMENT PREPARATION STUDENT</p>
+
+                <p class="email" id="profileEmail">student@example.com</p>
+
+                <div class="divider"></div>
+
+                <div class="profile-mini-info">
+                    <span>College</span>
+                    <span id="sideCollege">Not added</span>
+                </div>
+
+                <div class="profile-mini-info">
+                    <span>Branch</span>
+                    <span id="sideBranch">Not added</span>
+                </div>
+
+                <div class="profile-mini-info">
+                    <span>Academic Year</span>
+                    <span id="sideYear">Not added</span>
+                </div>
+
+                <button class="edit-btn" id="openEdit">
+                    âœï¸ Edit Profile
+                </button>
+
+            </div>
+
+
+            <!-- RIGHT CONTENT -->
+
+            <div>
+
+                <div class="card">
+
+                    <h2 class="section-title">Personal & Academic Details</h2>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p id="detailName">Not added</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Email Address</label>
+                            <p id="detailEmail">Not added</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>College Name</label>
+                            <p id="detailCollege">Not added</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Branch</label>
+                            <p id="detailBranch">Not added</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Academic Year</label>
+                            <p id="detailYear">Not added</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Account Type</label>
+                            <p>Student Account</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card" style="margin-top:22px;">
+
+                    <h2 class="section-title">My Learning Statistics</h2>
+
+                    <div class="stats">
+
+                        <div class="stat-box">
+                            <h3 id="quizCount">0</h3>
+                            <p>Quiz Attempts</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="averageScore">0%</h3>
+                            <p>Average Score</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="bestScore">0%</h3>
+                            <p>Best Score</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK LINKS -->
+
+        <h2 class="section-title">Continue Your Preparation</h2>
+
+        <section class="quick-links" style="margin-bottom:50px;">
+
+            <a href="aptitude.html" class="quick-link">
+                <div class="icon">ðŸ§ </div>
+                <h4>Aptitude</h4>
+            </a>
+
+            <a href="reasoning.html" class="quick-link">
+                <div class="icon">ðŸ”</div>
+                <h4>Reasoning</h4>
+            </a>
+
+            <a href="coding.html" class="quick-link">
+                <div class="icon">ðŸ’»</div>
+                <h4>Coding</h4>
+            </a>
+
+            <a href="interview.html" class="quick-link">
+                <div class="icon">ðŸŽ¤</div>
+                <h4>Interview Preparation</h4>
+            </a>
+
+            <a href="resume-builder.html" class="quick-link">
+                <div class="icon">ðŸ“„</div>
+                <h4>Resume Builder</h4>
+            </a>
+
+            <a href="performance.html" class="quick-link">
+                <div class="icon">ðŸ“Š</div>
+                <h4>Performance</h4>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <div class="modal" id="editModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Edit My Profile</h2>
+                <button class="close-btn" id="closeEdit">Ã—</button>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editEmail">Email Address</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCollege">College Name</label>
+                    <input type="text" id="editCollege">
+                </div>
+
+                <div class="form-group">
+                    <label for="editBranch">Branch</label>
+                    <select id="editBranch">
+                        <option value="">Select Branch</option>
+                        <option value="CSE">CSE</option>
+                        <option value="CSE-AIML">CSE - AIML</option>
+                        <option value="CSE-DS">CSE - Data Science</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">Mechanical</option>
+                        <option value="CIVIL">Civil</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editYear">Academic Year</label>
+                    <select id="editYear">
+                        <option value="">Select Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Save Profile
+                </button>
+
+                <p class="message" id="saveMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <h3>Placement Preparation Portal</h3>
+        <p>Learn better. Practise smarter. Prepare confidently.</p>
+        <p style="margin-top:10px;">Â© 2026 Placement Preparation Portal. All rights reserved.</p>
+    </footer>
+
+
+    
+
+<script>
+    "use strict";
+
+    // Current student profile loaded from MongoDB
+    let currentStudent = {
+        name: "",
+        email: "",
+        college: "",
+        branch: "",
+        year: ""
+    };
+
+    // LOAD STUDENT INFORMATION
+    function getStudentData() {
+        return currentStudent;
+    }
+
+    // DISPLAY STUDENT INFORMATION
+    function displayProfile() {
+        const student = getStudentData();
+
+        const name = student.name || "Student Name";
+        const email = student.email || "Not added";
+
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileEmail").textContent = email;
+
+        document.getElementById("detailName").textContent = name;
+        document.getElementById("detailEmail").textContent = email;
+
+        document.getElementById("detailCollege").textContent =
+            student.college || "Not added";
+
+        document.getElementById("detailBranch").textContent =
+            student.branch || "Not added";
+
+        document.getElementById("detailYear").textContent =
+            student.year || "Not added";
+
+        document.getElementById("sideCollege").textContent =
+            student.college || "Not added";
+
+        document.getElementById("sideBranch").textContent =
+            student.branch || "Not added";
+
+        document.getElementById("sideYear").textContent =
+            student.year || "Not added";
+
+        const initials = name
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join("");
+
+        document.getElementById("avatar").textContent =
+            initials || "S";
+    }
+
+    // LOAD PROFILE FROM MONGODB
+    async function loadProfile() {
+        try {
+            const result = await PortalAPI.getProfile();
+
+            currentStudent = result.profile;
+
+            // Keep compatibility with existing portal pages.
+            localStorage.setItem("studentName", currentStudent.name || "");
+            localStorage.setItem("studentEmail", currentStudent.email || "");
+
+            displayProfile();
+
+        } catch (error) {
+            console.error("Profile loading failed:", error);
+
+            document.getElementById("profileName").textContent =
+                "Unable to load profile";
+
+            document.getElementById("profileEmail").textContent =
+                error.message;
+
+        }
+    }
+
+    // QUIZ STATISTICS - EXISTING QUIZ HISTORY
+    function displayStatistics() {
+        let history = [];
+
+        try {
+            history = JSON.parse(
+                localStorage.getItem("quizHistory") || "[]"
+            );
+
+            if (!Array.isArray(history)) history = [];
+
+        } catch (error) {
+            history = [];
+        }
+
+        const valid = history.filter(quiz => {
+            const score = Number(quiz.score);
+            const total = Number(quiz.total);
+
+            return Number.isFinite(score) &&
+                   Number.isFinite(total) &&
+                   total > 0;
+        });
+
+        const percentages = valid.map(quiz => {
+            return Math.max(
+                0,
+                Math.min(
+                    100,
+                    (Number(quiz.score) / Number(quiz.total)) * 100
+                )
+            );
+        });
+
+        const average = percentages.length
+            ? Math.round(
+                percentages.reduce((a, b) => a + b, 0) /
+                percentages.length
+            )
+            : 0;
+
+        const best = percentages.length
+            ? Math.round(Math.max(...percentages))
+            : 0;
+
+        document.getElementById("quizCount").textContent =
+            valid.length;
+
+        document.getElementById("averageScore").textContent =
+            average + "%";
+
+        document.getElementById("bestScore").textContent =
+            best + "%";
+    }
+
+    // OPEN EDIT MODAL
+    const modal = document.getElementById("editModal");
+
+    document.getElementById("openEdit").addEventListener("click", function() {
+        const student = getStudentData();
+
+        document.getElementById("editName").value = student.name || "";
+        document.getElementById("editEmail").value = student.email || "";
+        document.getElementById("editCollege").value = student.college || "";
+        document.getElementById("editBranch").value = student.branch || "";
+        document.getElementById("editYear").value = student.year || "";
+
+        document.getElementById("saveMessage").textContent = "";
+
+        modal.classList.add("show");
+    });
+
+    // CLOSE MODAL
+    document.getElementById("closeEdit").addEventListener("click", function() {
+        modal.classList.remove("show");
+    });
+
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+
+    // SAVE PROFILE TO MONGODB
+    document.getElementById("profileForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("editName").value.trim();
+        const email = document.getElementById("editEmail").value.trim();
+        const college = document.getElementById("editCollege").value.trim();
+        const branch = document.getElementById("editBranch").value;
+        const year = document.getElementById("editYear").value;
+
+        const saveMessage = document.getElementById("saveMessage");
+
+        if (!name || !email) {
+            saveMessage.textContent =
+                "Please enter your name and email.";
+            return;
+        }
+
+        const saveButton = document.querySelector(
+            '#profileForm button[type="submit"]'
+        );
+
+        try {
+            if (saveButton) saveButton.disabled = true;
+
+            saveMessage.textContent = "Saving profile to MongoDB...";
+
+            const result = await PortalAPI.updateProfile({
+                name,
+                email,
+                college,
+                branch,
+                year
+            });
+
+            currentStudent = result.profile;
+
+            // Compatibility with existing portal pages.
+            localStorage.setItem("studentName", currentStudent.name || "");
+            localStorage.setItem("studentEmail", currentStudent.email || "");
+
+            displayProfile();
+
+            saveMessage.textContent =
+                "Profile saved successfully to MongoDB!";
+
+            setTimeout(() => {
+                modal.classList.remove("show");
+            }, 1200);
+
+        } catch (error) {
+            console.error("Profile update failed:", error);
+
+            saveMessage.textContent =
+                "Save failed: " + error.message;
+
+        } finally {
+            if (saveButton) saveButton.disabled = false;
+        }
+    });
+
+    // INITIALIZE PROFILE PAGE
+    displayStatistics();
+    loadProfile();
+
+</script>
+
+</body>
+</html>

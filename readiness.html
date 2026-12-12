@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Readiness | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e8eef1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #2878A5;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #536879;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 50px 0 80px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #eaf4f7;
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin: 18px 0 10px;
+        }
+
+        .hero h1 span {
+            color: #2878A5;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.8;
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border: 1px solid #e5edef;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 12px 35px rgba(36,75,96,0.07);
+        }
+
+        .score-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-card h2 {
+            font-size: 20px;
+            margin: 0 0 28px;
+        }
+
+        .score-circle {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #54A99A 0deg,
+                #54A99A var(--score-angle, 0deg),
+                #eaf0f1 var(--score-angle, 0deg),
+                #eaf0f1 360deg
+            );
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .score-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 46px;
+            font-weight: 800;
+            color: #253B4B;
+        }
+
+        .score-percent {
+            color: #748493;
+            font-size: 13px;
+        }
+
+        .score-status {
+            margin-top: 22px;
+            padding: 9px 18px;
+            border-radius: 30px;
+            background: #eaf4f7;
+            color: #2878A5;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .score-note {
+            color: #748493;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 300px;
+            margin-top: 16px;
+        }
+
+        .performance-card h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .performance-card > p {
+            color: #748493;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .progress-item {
+            margin-bottom: 24px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .progress-heading span:last-child {
+            color: #2878A5;
+        }
+
+        .progress-track {
+            height: 10px;
+            background: #edf2f3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #54A99A, #2878A5);
+            transition: width 0.8s ease;
+        }
+
+        .status-text {
+            color: #8998a3;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .section-heading {
+            margin: 55px 0 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            margin: 0 0 8px;
+        }
+
+        .section-heading p {
+            color: #748493;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .insight-card {
+            padding: 23px;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid #e5edef;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(36,75,96,0.05);
+        }
+
+        .insight-card h3 {
+            margin: 0 0 12px;
+            font-size: 17px;
+        }
+
+        .insight-card p {
+            color: #748493;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .insight-icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .recommendation {
+            background: #fff;
+            border: 1px solid #e5edef;
+            padding: 22px;
+            border-radius: 17px;
+        }
+
+        .recommendation h3 {
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .recommendation p {
+            color: #748493;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+        }
+
+        .recommendation a {
+            display: inline-block;
+            margin-top: 8px;
+            color: #2878A5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .notice {
+            margin-top: 30px;
+            padding: 18px;
+            background: #f1f7f7;
+            border-radius: 13px;
+            color: #748493;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: rgba(255,255,255,0.9);
+            border-top: 1px solid #e8eef1;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recommendations {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 13px;
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .container {
+                padding-top: 35px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .insights-grid,
+            .recommendations {
+                grid-template-columns: 1fr;
+            }
+
+            .score-circle {
+                width: 185px;
+                height: 185px;
+            }
+
+            .score-circle::before {
+                width: 153px;
+                height: 153px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Placement Preparation Portal</a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="reasoning.html">Reasoning</a>
+        <a href="coding.html">Coding</a>
+        <a href="study-planner.html">Study Planner</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">Know Your Progress</span>
+
+        <h1>Placement <span>Readiness</span></h1>
+
+        <p>
+            Understand your preparation level, identify improvement areas
+            and take the next step towards your placement goals.
+        </p>
+    </section>
+
+    <section class="main-grid">
+
+        <div class="card score-card">
+
+            <h2>Your Overall Readiness</h2>
+
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-content">
+                    <div class="score-number" id="overallScore">0</div>
+                    <div class="score-percent">Readiness Score</div>
+                </div>
+            </div>
+
+            <div class="score-status" id="scoreStatus">
+                Start Your Preparation
+            </div>
+
+            <p class="score-note" id="scoreNote">
+                Complete practice quizzes and study planner tasks
+                to build your readiness score.
+            </p>
+
+        </div>
+
+        <div class="card performance-card">
+
+            <h2>Skill Performance</h2>
+
+            <p>Your performance based on saved quiz results and study activity.</p>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>🧮 Aptitude</span>
+                    <span id="aptitudeValue">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="aptitudeBar"></div>
+                </div>
+
+                <div class="status-text" id="aptitudeStatus">No quiz data yet</div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>🧠 Reasoning</span>
+                    <span id="reasoningValue">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="reasoningBar"></div>
+                </div>
+
+                <div class="status-text" id="reasoningStatus">No quiz data yet</div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>💻 Coding</span>
+                    <span id="codingValue">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="codingBar"></div>
+                </div>
+
+                <div class="status-text" id="codingStatus">No quiz data yet</div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>📅 Study Planner</span>
+                    <span id="plannerValue">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="plannerBar"></div>
+                </div>
+
+                <div class="status-text" id="plannerStatus">No tasks completed yet</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section-heading">
+        <h2>Your Preparation Insights</h2>
+        <p>Understand your current strengths and areas that need attention.</p>
+    </section>
+
+    <section class="insights-grid">
+
+        <div class="insight-card">
+            <div class="insight-icon">🏆</div>
+            <h3>Strongest Area</h3>
+            <p id="strongestArea">
+                Complete quizzes to identify your strongest skill.
+            </p>
+        </div>
+
+        <div class="insight-card">
+            <div class="insight-icon">🎯</div>
+            <h3>Needs Improvement</h3>
+            <p id="weakestArea">
+                Complete quizzes to identify areas for improvement.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="section-heading">
+        <h2>Recommended Next Steps</h2>
+        <p>Use these learning sections to improve your placement preparation.</p>
+    </section>
+
+    <section class="recommendations">
+
+        <div class="recommendation">
+            <h3>🧮 Aptitude Practice</h3>
+            <p>Improve quantitative aptitude through regular problem-solving.</p>
+            <a href="aptitude.html">Start Practicing →</a>
+        </div>
+
+        <div class="recommendation">
+            <h3>🧠 Reasoning Practice</h3>
+            <p>Develop logical thinking and improve problem-solving speed.</p>
+            <a href="reasoning.html">Start Practicing →</a>
+        </div>
+
+        <div class="recommendation">
+            <h3>💻 Coding Practice</h3>
+            <p>Strengthen programming fundamentals and coding skills.</p>
+            <a href="coding.html">Start Coding →</a>
+        </div>
+
+        <div class="recommendation">
+            <h3>🎤 Interview Preparation</h3>
+            <p>Prepare HR answers and technical interview questions.</p>
+            <a href="interview.html">Prepare Now →</a>
+        </div>
+
+        <div class="recommendation">
+            <h3>📅 Study Planner</h3>
+            <p>Follow your daily preparation schedule and track completed tasks.</p>
+            <a href="study-planner.html">Open Planner →</a>
+        </div>
+
+        <div class="recommendation">
+            <h3>📊 Performance Report</h3>
+            <p>Review your quiz performance and understand your progress.</p>
+            <a href="performance.html">View Report →</a>
+        </div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong> This readiness score is an estimated learning
+        indicator calculated from your saved Aptitude, Reasoning and Coding
+        quiz results and study planner completion. It is not an official
+        placement prediction or a guarantee of selection. Interview readiness
+        is not included in the score.
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Keep Learning. Keep Growing.
+</footer>
+
+<script>
+    function getQuizHistory() {
+        try {
+            const history = JSON.parse(
+                localStorage.getItem("quizHistory") || "[]"
+            );
+
+            return Array.isArray(history) ? history : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function getPlannerProgress() {
+        try {
+            const progress = JSON.parse(
+                localStorage.getItem("studyPlannerProgress") || "[]"
+            );
+
+            return Array.isArray(progress) ? progress : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function calculateAverage(history, subject) {
+        const results = history.filter(item => {
+            const category = String(
+                item.subject || item.category || item.topic || ""
+            ).toLowerCase();
+
+            return category.includes(subject);
+        });
+
+        if (results.length === 0) {
+            return null;
+        }
+
+        let total = 0;
+        let validCount = 0;
+
+        results.forEach(item => {
+            let percentage = Number(item.percentage);
+
+            if (!Number.isFinite(percentage)) {
+                const score = Number(item.score);
+                const totalQuestions = Number(
+                    item.totalQuestions || item.total || item.questions
+                );
+
+                if (
+                    Number.isFinite(score) &&
+                    Number.isFinite(totalQuestions) &&
+                    totalQuestions > 0
+                ) {
+                    percentage = (score / totalQuestions) * 100;
+                }
+            }
+
+            if (Number.isFinite(percentage)) {
+                total += Math.max(0, Math.min(100, percentage));
+                validCount++;
+            }
+        });
+
+        return validCount ? Math.round(total / validCount) : null;
+    }
+
+    function updateProgress(subject, value) {
+        const valueElement = document.getElementById(subject + "Value");
+        const barElement = document.getElementById(subject + "Bar");
+        const statusElement = document.getElementById(subject + "Status");
+
+        if (value === null) {
+            valueElement.textContent = "N/A";
+            barElement.style.width = "0%";
+            statusElement.textContent = "No recorded data yet";
+            return;
+        }
+
+        valueElement.textContent = value + "%";
+        barElement.style.width = value + "%";
+
+        if (value >= 80) {
+            statusElement.textContent = "Excellent progress";
+        } else if (value >= 60) {
+            statusElement.textContent = "Good progress – keep improving";
+        } else {
+            statusElement.textContent = "Needs more practice";
+        }
+    }
+
+    function updateReadiness() {
+        const history = getQuizHistory();
+        const plannerProgress = getPlannerProgress();
+
+        const aptitude = calculateAverage(history, "aptitude");
+        const reasoning = calculateAverage(history, "reasoning");
+        const coding = calculateAverage(history, "coding");
+
+        const planner = Math.round(
+            (plannerProgress.length / 21) * 100
+        );
+
+        updateProgress("aptitude", aptitude);
+        updateProgress("reasoning", reasoning);
+        updateProgress("coding", coding);
+
+        updateProgress("planner", Math.min(100, planner));
+
+        const quizScores = [aptitude, reasoning, coding]
+            .filter(value => value !== null);
+
+        const quizAverage = quizScores.length
+            ? quizScores.reduce((sum, value) => sum + value, 0) /
+              quizScores.length
+            : null;
+
+        // Same overall scoring approach as the existing readiness feature:
+        // 80% quiz performance + 20% study planner completion.
+        // If there are no quiz results, show planner progress only.
+        let readiness = 0;
+
+        if (quizAverage !== null) {
+            readiness = Math.round(
+                (quizAverage * 0.8) + (planner * 0.2)
+            );
+        } else {
+            readiness = Math.round(planner * 0.2);
+        }
+
+        readiness = Math.max(0, Math.min(100, readiness));
+
+        document.getElementById("overallScore").textContent = readiness;
+
+        document.getElementById("scoreCircle").style.setProperty(
+            "--score-angle",
+            (readiness * 3.6) + "deg"
+        );
+
+        const status = document.getElementById("scoreStatus");
+        const note = document.getElementById("scoreNote");
+
+        if (readiness >= 85) {
+            status.textContent = "Excellent Progress";
+            note.textContent = "Your recorded practice results are strong. Continue revising and preparing for interviews.";
+        } else if (readiness >= 70) {
+            status.textContent = "Good Progress";
+            note.textContent = "You are building a good foundation. Keep practicing and improve your weaker areas.";
+        } else if (readiness >= 40) {
+            status.textContent = "Keep Improving";
+            note.textContent = "You have started your preparation. Regular practice will help improve your score.";
+        } else {
+            status.textContent = "Preparation Started";
+            note.textContent = "Start taking quizzes and completing study planner tasks to build your readiness.";
+        }
+
+        // Find strongest and weakest areas using available quiz scores.
+        const subjects = [
+            { name: "Aptitude", value: aptitude },
+            { name: "Reasoning", value: reasoning },
+            { name: "Coding", value: coding }
+        ].filter(item => item.value !== null);
+
+        const strongest = document.getElementById("strongestArea");
+        const weakest = document.getElementById("weakestArea");
+
+        if (subjects.length === 0) {
+            strongest.textContent =
+                "Complete your first quiz to identify your strongest area.";
+
+            weakest.textContent =
+                "Take Aptitude, Reasoning and Coding quizzes to find areas to improve.";
+        } else {
+            const sorted = [...subjects].sort(
+                (a, b) => b.value - a.value
+            );
+
+            strongest.textContent =
+                sorted[0].name + " is currently your strongest recorded area with " +
+                sorted[0].value + "% average performance.";
+
+            weakest.textContent =
+                sorted[sorted.length - 1].name + " currently has your lowest recorded average at " +
+                sorted[sorted.length - 1].value + "%. Give it extra practice.";
+        }
+    }
+
+    updateReadiness();
+
+    // Refresh when the user returns to this page.
+    window.addEventListener("pageshow", updateReadiness);
+</script>
+
+
+
+</body>
+</html>

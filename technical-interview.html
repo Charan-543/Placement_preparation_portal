@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Technical Interview | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'DM Sans',sans-serif;
+    color:#253B4B;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:18px 5%;
+    background:rgba(255,255,255,.94);
+    box-shadow:0 4px 20px rgba(30,60,80,.07);
+}
+
+.brand{
+    font-family:Manrope,sans-serif;
+    font-size:19px;
+    font-weight:800;
+    color:#2878A5;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#526879;
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-links a:hover{color:#2878A5}
+
+.container{
+    width:min(1150px,92%);
+    margin:auto;
+    padding:35px 0 70px;
+}
+
+.hero{
+    padding:42px;
+    border-radius:23px;
+    background:linear-gradient(120deg,rgba(40,120,165,.95),rgba(84,169,154,.92));
+    color:white;
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-family:Manrope,sans-serif;
+    font-size:clamp(28px,4vw,40px);
+    margin:0 0 12px;
+}
+
+.hero p{
+    line-height:1.8;
+    max-width:680px;
+    margin:0;
+    color:#f1f8fa;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:21px;
+    border-radius:16px;
+    box-shadow:0 7px 22px rgba(35,65,85,.07);
+}
+
+.stat-card span{
+    color:#748493;
+    font-size:13px;
+}
+
+.stat-card h2{
+    color:#2878A5;
+    font-size:28px;
+    margin:8px 0 0;
+}
+
+.section-title{
+    font-family:Manrope,sans-serif;
+    font-size:23px;
+    margin:30px 0 17px;
+}
+
+.controls{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.controls input,
+.controls select{
+    padding:13px 15px;
+    border:1px solid #dce5eb;
+    border-radius:11px;
+    font:inherit;
+    background:white;
+    outline:none;
+}
+
+.controls input{
+    flex:1;
+    min-width:220px;
+}
+
+.controls select{min-width:190px}
+
+.controls input:focus,
+.controls select:focus{
+    border-color:#54A99A;
+}
+
+.topic-summary{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.topic-btn{
+    padding:10px 16px;
+    border:1px solid #dce8ed;
+    border-radius:30px;
+    background:white;
+    color:#526879;
+    font-weight:700;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.topic-btn.active,
+.topic-btn:hover{
+    background:#2878A5;
+    color:white;
+    border-color:#2878A5;
+}
+
+.question-list{
+    display:grid;
+    gap:14px;
+}
+
+.question-card{
+    background:white;
+    border:1px solid #e2eaee;
+    border-radius:16px;
+    padding:21px;
+    box-shadow:0 7px 22px rgba(35,65,85,.05);
+}
+
+.question-top{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.question-number{
+    color:#2878A5;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+
+.question-card h3{
+    margin:9px 0;
+    font-size:17px;
+    line-height:1.5;
+}
+
+.bookmark-btn{
+    border:0;
+    background:#edf5f7;
+    color:#2878A5;
+    border-radius:9px;
+    padding:9px 12px;
+    cursor:pointer;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.answer{
+    display:none;
+    margin-top:15px;
+    padding:17px;
+    border-radius:12px;
+    background:#f3f8fa;
+    color:#526879;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.answer.show{display:block}
+
+.answer strong{color:#2878A5}
+
+.question-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:14px;
+}
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:10px 15px;
+    font:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-primary{
+    background:#2878A5;
+    color:white;
+}
+
+.btn-light{
+    background:#edf5f7;
+    color:#2878A5;
+}
+
+.btn:hover{opacity:.85}
+
+.empty{
+    background:white;
+    border-radius:15px;
+    padding:35px;
+    text-align:center;
+    color:#84939e;
+}
+
+.revision-section{
+    margin-top:38px;
+    padding:24px;
+    border-radius:18px;
+    background:#ffffffdc;
+    border:1px solid #e2eaee;
+}
+
+.revision-section p{
+    color:#748493;
+    line-height:1.7;
+}
+
+.footer{
+    text-align:center;
+    padding:28px;
+    color:#748493;
+    font-size:13px;
+}
+
+@media(max-width:700px){
+    .navbar{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .nav-links{gap:12px}
+
+    .hero{padding:28px 22px}
+
+    .stats{grid-template-columns:1fr}
+
+    .question-top{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="interview.html">Interview</a>
+        <a href="mock-interview.html">Mock Interview</a>
+        <a href="study-planner.html">Study Planner</a>
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Technical Interview Question Bank 💼</h1>
+
+        <p>
+            Prepare for technical interviews with important questions
+            from programming, databases, operating systems, computer
+            networks and data structures. Understand concepts with
+            simple explanations.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Questions</span>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Questions Revised</span>
+            <h2 id="revisedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Bookmarked Questions</span>
+            <h2 id="bookmarkCount">0</h2>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Explore Interview Questions</h2>
+
+    <div class="controls">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search questions or concepts..."
+        >
+
+        <select id="viewFilter">
+            <option value="all">All Questions</option>
+            <option value="bookmarked">Bookmarked</option>
+            <option value="revised">Revised</option>
+            <option value="not-revised">Not Revised</option>
+        </select>
+
+    </div>
+
+    <div class="topic-summary" id="topicButtons"></div>
+
+    <div class="question-list" id="questionList"></div>
+
+    <section class="revision-section">
+
+        <h2 class="section-title" style="margin-top:0">
+            🎯 Interview Preparation Tips
+        </h2>
+
+        <p>
+            <strong>1. Understand concepts:</strong>
+            Learn the meaning of a concept instead of memorising answers.
+        </p>
+
+        <p>
+            <strong>2. Practise examples:</strong>
+            Explain every programming concept with a small example.
+        </p>
+
+        <p>
+            <strong>3. Speak clearly:</strong>
+            Practise explaining your answers aloud.
+        </p>
+
+        <p>
+            <strong>4. Revise regularly:</strong>
+            Revisit bookmarked and previously revised questions.
+        </p>
+
+        <p>
+            <strong>5. Connect concepts to projects:</strong>
+            Be ready to explain how you used technology in your own projects.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn. Practice. Grow.
+</footer>
+
+<script>
+
+const questions = [
+
+{
+id:1,topic:"Java",
+question:"What is Java?",
+answer:"Java is a high-level, object-oriented programming language. It is widely used to develop web applications, desktop applications and enterprise software. Java programs compile into bytecode, which runs on the Java Virtual Machine (JVM)."
+},
+
+{
+id:2,topic:"Java",
+question:"What are the main features of Java?",
+answer:"Important Java features include platform independence, object-oriented programming, security, robustness, multithreading and automatic memory management."
+},
+
+{
+id:3,topic:"Java",
+question:"What is the difference between JDK, JRE and JVM?",
+answer:"JDK (Java Development Kit) provides tools to develop Java programs. JRE (Java Runtime Environment) provides the environment to run Java programs. JVM (Java Virtual Machine) executes Java bytecode."
+},
+
+{
+id:4,topic:"Java",
+question:"What is OOP?",
+answer:"OOP stands for Object-Oriented Programming. It organises programs using classes and objects. Its four main principles are Encapsulation, Inheritance, Polymorphism and Abstraction."
+},
+
+{
+id:5,topic:"Java",
+question:"What is the difference between == and equals() in Java?",
+answer:"The == operator compares primitive values or object references. The equals() method compares object contents when the class provides an appropriate implementation."
+},
+
+{
+id:6,topic:"Python",
+question:"What is Python?",
+answer:"Python is a high-level, interpreted, general-purpose programming language. It has simple syntax and is used in web development, automation, data science and artificial intelligence."
+},
+
+{
+id:7,topic:"Python",
+question:"What are Python's main data types?",
+answer:"Common built-in data types include int, float, complex, str, bool, list, tuple, set and dict."
+},
+
+{
+id:8,topic:"Python",
+question:"What is the difference between a list and a tuple?",
+answer:"A list is mutable, which means its elements can be changed after creation. A tuple is immutable, so its elements cannot normally be changed after creation."
+},
+
+{
+id:9,topic:"Python",
+question:"What is a dictionary in Python?",
+answer:"A dictionary stores data in key-value pairs. Example: student = {'name': 'Charan', 'age': 20}. You can access a value using its key."
+},
+
+{
+id:10,topic:"Python",
+question:"What is indentation in Python?",
+answer:"Indentation means spaces at the beginning of a line. Python uses indentation to identify code blocks such as loops, functions and conditional statements."
+},
+
+{
+id:11,topic:"DBMS",
+question:"What is DBMS?",
+answer:"DBMS stands for Database Management System. It is software used to create, store, organise, retrieve and manage data. Examples include MySQL, PostgreSQL and Oracle Database."
+},
+
+{
+id:12,topic:"DBMS",
+question:"What is the difference between DBMS and RDBMS?",
+answer:"DBMS is a general system for managing databases. RDBMS stores data in related tables and supports relationships using keys. MySQL and PostgreSQL are examples of relational database systems."
+},
+
+{
+id:13,topic:"DBMS",
+question:"What is a primary key?",
+answer:"A primary key is a column or combination of columns that uniquely identifies each row in a table. It cannot contain duplicate or NULL values."
+},
+
+{
+id:14,topic:"DBMS",
+question:"What is a foreign key?",
+answer:"A foreign key is a column or group of columns that references a key in another table. It helps maintain relationships and referential integrity between tables."
+},
+
+{
+id:15,topic:"DBMS",
+question:"What is normalization?",
+answer:"Normalization is the process of organising database tables to reduce unnecessary data duplication and improve data consistency. Common normal forms include 1NF, 2NF and 3NF."
+},
+
+{
+id:16,topic:"SQL",
+question:"What is SQL?",
+answer:"SQL stands for Structured Query Language. It is used to create, retrieve, update and delete data in relational databases."
+},
+
+{
+id:17,topic:"SQL",
+question:"What is the difference between DELETE, DROP and TRUNCATE?",
+answer:"DELETE removes selected rows or all rows from a table. TRUNCATE removes all rows while keeping the table structure. DROP removes the table itself, including its structure. Exact transaction and rollback behaviour depends on the database system."
+},
+
+{
+id:18,topic:"SQL",
+question:"What is the difference between WHERE and HAVING?",
+answer:"WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY has been applied."
+},
+
+{
+id:19,topic:"SQL",
+question:"What is a JOIN?",
+answer:"A JOIN combines rows from two or more tables based on a related column. Common types are INNER JOIN, LEFT JOIN, RIGHT JOIN and FULL OUTER JOIN."
+},
+
+{
+id:20,topic:"SQL",
+question:"What is the difference between UNION and UNION ALL?",
+answer:"UNION combines query results and removes duplicate rows. UNION ALL combines query results without removing duplicates."
+},
+
+{
+id:21,topic:"Operating Systems",
+question:"What is an operating system?",
+answer:"An operating system is system software that manages computer hardware and software resources. It provides services for applications and users. Examples include Windows, Linux and macOS."
+},
+
+{
+id:22,topic:"Operating Systems",
+question:"What is a process?",
+answer:"A process is a program that is currently executing. It has its own execution state and allocated resources."
+},
+
+{
+id:23,topic:"Operating Systems",
+question:"What is a thread?",
+answer:"A thread is a unit of execution within a process. Multiple threads in the same process can share resources while performing different tasks."
+},
+
+{
+id:24,topic:"Operating Systems",
+question:"What is deadlock?",
+answer:"Deadlock is a situation where two or more processes wait indefinitely for resources held by each other. The four necessary conditions are mutual exclusion, hold and wait, no preemption and circular wait."
+},
+
+{
+id:25,topic:"Operating Systems",
+question:"What is virtual memory?",
+answer:"Virtual memory is a memory-management technique that gives processes an address space independent of physical RAM. Operating systems can use secondary storage to support memory management when needed."
+},
+
+{
+id:26,topic:"Computer Networks",
+question:"What is a computer network?",
+answer:"A computer network is a group of connected devices that communicate and share data or resources. Examples include LAN, MAN and WAN."
+},
+
+{
+id:27,topic:"Computer Networks",
+question:"What is the OSI model?",
+answer:"The OSI model is a seven-layer reference model for network communication. Its layers are Physical, Data Link, Network, Transport, Session, Presentation and Application."
+},
+
+{
+id:28,topic:"Computer Networks",
+question:"What is an IP address?",
+answer:"An IP address is a logical address used to identify a device on an IP network and help route data to it. IPv4 and IPv6 are the two main versions."
+},
+
+{
+id:29,topic:"Computer Networks",
+question:"What is the difference between TCP and UDP?",
+answer:"TCP is connection-oriented and provides reliable, ordered delivery. UDP is connectionless and does not guarantee delivery or ordering, but it has lower protocol overhead."
+},
+
+{
+id:30,topic:"Computer Networks",
+question:"What is DNS?",
+answer:"DNS stands for Domain Name System. It helps translate human-readable domain names, such as example.com, into IP addresses used by computers."
+},
+
+{
+id:31,topic:"DSA",
+question:"What is a data structure?",
+answer:"A data structure is a way of organising and storing data so that it can be accessed and modified efficiently. Examples include arrays, linked lists, stacks, queues and trees."
+},
+
+{
+id:32,topic:"DSA",
+question:"What is an array?",
+answer:"An array stores a collection of elements, usually of the same type, in indexed positions. Accessing an element by index is typically O(1)."
+},
+
+{
+id:33,topic:"DSA",
+question:"What is a linked list?",
+answer:"A linked list is a linear data structure made of nodes. Each node stores data and a reference to another node. Unlike arrays, its nodes do not need to occupy contiguous memory locations."
+},
+
+{
+id:34,topic:"DSA",
+question:"What is a stack?",
+answer:"A stack is a linear data structure that follows LIFO: Last In, First Out. Common operations are push, pop and peek."
+},
+
+{
+id:35,topic:"DSA",
+question:"What is a queue?",
+answer:"A queue is a linear data structure that follows FIFO: First In, First Out. Common operations are enqueue and dequeue."
+},
+
+{
+id:36,topic:"DSA",
+question:"What is time complexity?",
+answer:"Time complexity describes how an algorithm's running time grows as the input size increases. Big O notation is commonly used to express it, such as O(1), O(n) and O(n²)."
+}
+
+];
+
+const topics = [
+"All",
+"Java",
+"Python",
+"DBMS",
+"SQL",
+"Operating Systems",
+"Computer Networks",
+"DSA"
+];
+
+let selectedTopic = "All";
+
+let revised = JSON.parse(
+    localStorage.getItem("technicalRevisedQuestions") || "[]"
+);
+
+let bookmarked = JSON.parse(
+    localStorage.getItem("technicalBookmarkedQuestions") || "[]"
+);
+
+const questionList = document.getElementById("questionList");
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    }[char]));
+}
+
+function renderTopics(){
+
+    document.getElementById("topicButtons").innerHTML =
+        topics.map(topic => `
+            <button
+                class="topic-btn ${selectedTopic === topic ? "active" : ""}"
+                onclick="selectTopic('${topic}')"
+            >
+                ${topic === "All" ? "All Topics" : escapeHTML(topic)}
+            </button>
+        `).join("");
+}
+
+function selectTopic(topic){
+    selectedTopic = topic;
+    renderTopics();
+    renderQuestions();
+}
+
+function renderQuestions(){
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const filter = document.getElementById("viewFilter").value;
+
+    const filtered = questions.filter(item => {
+
+        const matchesTopic =
+            selectedTopic === "All" || item.topic === selectedTopic;
+
+        const matchesSearch =
+            item.question.toLowerCase().includes(search) ||
+            item.answer.toLowerCase().includes(search) ||
+            item.topic.toLowerCase().includes(search);
+
+        const matchesFilter =
+            filter === "all" ||
+            (filter === "bookmarked" && bookmarked.includes(item.id)) ||
+            (filter === "revised" && revised.includes(item.id)) ||
+            (filter === "not-revised" && !revised.includes(item.id));
+
+        return matchesTopic && matchesSearch && matchesFilter;
+    });
+
+    if(!filtered.length){
+        questionList.innerHTML =
+            `<div class="empty">No questions found. Try another search.</div>`;
+    }else{
+
+        questionList.innerHTML = filtered.map((item,index)=>{
+
+            const isRevised = revised.includes(item.id);
+            const isBookmarked = bookmarked.includes(item.id);
+
+            return `
+                <article class="question-card">
+
+                    <div class="question-top">
+
+                        <div>
+                            <span class="question-number">
+                                ${escapeHTML(item.topic)} · Question ${index+1}
+                            </span>
+
+                            <h3>${escapeHTML(item.question)}</h3>
+                        </div>
+
+                        <button
+                            class="bookmark-btn"
+                            onclick="toggleBookmark(${item.id})"
+                        >
+                            ${isBookmarked ? "★ Saved" : "☆ Save"}
+                        </button>
+
+                    </div>
+
+                    <div class="answer" id="answer-${item.id}">
+                        <strong>Answer:</strong><br>
+                        ${escapeHTML(item.answer)}
+                    </div>
+
+                    <div class="question-actions">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="toggleAnswer(${item.id})"
+                        >
+                            Show Answer
+                        </button>
+
+                        <button
+                            class="btn btn-light"
+                            onclick="toggleRevised(${item.id})"
+                        >
+                            ${isRevised ? "✓ Revised" : "Mark as Revised"}
+                        </button>
+
+                    </div>
+
+                </article>
+            `;
+        }).join("");
+    }
+
+    updateStats();
+}
+
+function toggleAnswer(id){
+
+    const answer = document.getElementById("answer-"+id);
+
+    if(!answer)return;
+
+    answer.classList.toggle("show");
+
+    const button = answer.parentElement
+        .querySelector(".btn-primary");
+
+    button.textContent = answer.classList.contains("show")
+        ? "Hide Answer"
+        : "Show Answer";
+}
+
+function toggleBookmark(id){
+
+    if(bookmarked.includes(id)){
+        bookmarked = bookmarked.filter(item=>item!==id);
+    }else{
+        bookmarked.push(id);
+    }
+
+    localStorage.setItem(
+        "technicalBookmarkedQuestions",
+        JSON.stringify(bookmarked)
+    );
+
+    renderQuestions();
+}
+
+function toggleRevised(id){
+
+    if(revised.includes(id)){
+        revised = revised.filter(item=>item!==id);
+    }else{
+        revised.push(id);
+    }
+
+    localStorage.setItem(
+        "technicalRevisedQuestions",
+        JSON.stringify(revised)
+    );
+
+    renderQuestions();
+}
+
+function updateStats(){
+
+    document.getElementById("totalCount").textContent =
+        questions.length;
+
+    document.getElementById("revisedCount").textContent =
+        revised.length;
+
+    document.getElementById("bookmarkCount").textContent =
+        bookmarked.length;
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input",renderQuestions);
+
+document.getElementById("viewFilter")
+    .addEventListener("change",renderQuestions);
+
+renderTopics();
+renderQuestions();
+
+</script>
+
+
+
+</body>
+</html>

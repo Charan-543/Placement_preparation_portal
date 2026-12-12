@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.93);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e9eff2;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .home-link {
+            color: #2878A5;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: rgba(255,255,255,0.96);
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 18px 60px rgba(37,59,75,0.12);
+        }
+
+        /* LEFT PANEL */
+
+        .welcome-panel {
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(25,83,115,0.88),
+                    rgba(40,120,165,0.78),
+                    rgba(42,130,130,0.78)
+                ),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .welcome-panel h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 34px;
+            line-height: 1.35;
+            margin-bottom: 17px;
+        }
+
+        .welcome-panel p {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .features {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.17);
+            border-radius: 10px;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            padding: 45px 48px;
+        }
+
+        .form-heading {
+            margin-bottom: 27px;
+        }
+
+        .form-heading span {
+            color: #54A99A;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            margin: 8px 0;
+        }
+
+        .form-heading p {
+            color: #748493;
+            font-size: 13px;
+        }
+
+        /* INPUTS */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #526978;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+            border: 1px solid #dce6eb;
+            border-radius: 9px;
+            background: #fbfdfe;
+            color: #253B4B;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2878A5;
+            box-shadow: 0 0 0 3px rgba(40,120,165,0.1);
+            background: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 8px 0 21px;
+            color: #748493;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .terms input {
+            margin-top: 3px;
+            accent-color: #2878A5;
+        }
+
+        /* BUTTON */
+
+        .register-btn {
+            width: 100%;
+            height: 49px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #2878A5, #54A99A);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 17px rgba(40,120,165,0.2);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(40,120,165,0.28);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            min-height: 18px;
+            margin-top: 13px;
+            text-align: center;
+            font-size: 13px;
+            color: #d9534f;
+        }
+
+        .login-text {
+            margin-top: 19px;
+            text-align: center;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        .login-text a {
+            color: #2878A5;
+            font-weight: 800;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 19px;
+            text-align: center;
+            background: rgba(255,255,255,0.92);
+            color: #748493;
+            font-size: 12px;
+            border-top: 1px solid #e9eff2;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .register-wrapper {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 35px 30px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 27px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 38px 30px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .main-container {
+                padding: 25px 13px;
+            }
+
+            .form-panel {
+                padding: 30px 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+<script src="./api.js"></script>
+
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <a href="index.html" class="home-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- REGISTRATION -->
+
+    <main class="main-container">
+
+        <div class="register-wrapper">
+
+            <!-- LEFT SIDE -->
+
+            <section class="welcome-panel">
+
+                <span class="tag">START YOUR JOURNEY</span>
+
+                <h1>
+                    Build Your Skills.
+                    Prepare for Success.
+                </h1>
+
+                <p>
+                    Create your student account and begin your
+                    placement preparation journey with structured
+                    learning and practical activities.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <span class="feature-icon">🧠</span>
+                        Aptitude and reasoning preparation
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">💻</span>
+                        Coding and technical practice
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        Track your learning progress
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE -->
+
+            <section class="form-panel">
+
+                <div class="form-heading">
+
+                    <span>STUDENT ACCOUNT</span>
+
+                    <h2>Create Account</h2>
+
+                    <p>Fill in your details to get started.</p>
+
+                </div>
+
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="collegeName">College Name</label>
+
+                        <input
+                            type="text"
+                            id="collegeName"
+                            name="collegeName"
+                            placeholder="Enter your college name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="branch">Branch</label>
+
+                            <select id="branch" name="branch" required>
+
+                                <option value="">Select Branch</option>
+                                <option value="CSE">CSE</option>
+                                <option value="CSE-AIML">CSE - AIML</option>
+                                <option value="CSE-DS">CSE - Data Science</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                                <option value="MECH">Mechanical</option>
+                                <option value="CIVIL">Civil</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="OTHER">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="year">Current Year</label>
+
+                            <select id="year" name="year" required>
+
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Create Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="terms">
+
+                        <input type="checkbox" id="terms" required>
+
+                        <span>
+                            I confirm that the information provided
+                            is correct and agree to use this platform
+                            for educational purposes.
+                        </span>
+
+                    </label>
+
+
+                    <button type="submit" class="register-btn">
+                        Create My Account →
+                    </button>
+
+                    <div id="message" class="message"></div>
+
+                </form>
+
+
+                <div class="login-text">
+                    Already have an account?
+                    <a href="login.html">Login Here</a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Placement Preparation Portal. All rights reserved.
+    </footer>
+
+
+    <!-- PASSWORD VISIBILITY -->
+
+    <script>
+
+        const passwordInput = document.getElementById("password");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- EXISTING REGISTRATION SCRIPT -->
+
+    <script src="register.js"></script>
+
+
+
+</body>
+</html>

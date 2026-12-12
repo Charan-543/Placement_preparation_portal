@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(40,120,165,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #526978;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2878A5;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 55px 0 35px;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 14px;
+            background: rgba(84,169,154,0.13);
+            color: #327e73;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #2878A5;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #748493;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* MAIN GRID */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 25px;
+            margin: 20px 0 50px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            padding: 32px;
+            border-radius: 18px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(40,120,165,0.95),
+                    rgba(84,169,154,0.93)
+                ),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .contact-info h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info > p {
+            color: rgba(255,255,255,0.88);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.17);
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .info-item h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .contact-note {
+            margin-top: 35px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.13);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FORM */
+
+        .contact-form {
+            padding: 32px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(37,59,75,0.06);
+        }
+
+        .contact-form h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .contact-form > p {
+            color: #748493;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce6eb;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfdfe;
+            font-family: inherit;
+            font-size: 13px;
+            color: #253B4B;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2878A5;
+            box-shadow: 0 0 0 3px rgba(40,120,165,0.09);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 125px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2878A5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1e617f;
+            transform: translateY(-2px);
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .success {
+            display: block;
+            background: #e9f6f1;
+            color: #28745f;
+        }
+
+        .error {
+            display: block;
+            background: #fff0ef;
+            color: #b84a43;
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            margin-bottom: 55px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 26px;
+        }
+
+        .section-heading p {
+            color: #748493;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .faq-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .faq-card {
+            padding: 21px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 13px;
+            box-shadow: 0 5px 18px rgba(37,59,75,0.04);
+        }
+
+        .faq-card h3 {
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .faq-card p {
+            color: #748493;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2878A5;
+            color: white;
+            padding: 12px 21px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.94);
+            padding: 26px;
+            text-align: center;
+            border-top: 1px solid rgba(40,120,165,0.1);
+        }
+
+        footer h3 {
+            color: #2878A5;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            color: #748493;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .form-row,
+            .faq-list {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form,
+            .contact-info {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+<script src="./api.js"></script>
+
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="interview.html">Interview</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <span class="tag">WE ARE HERE TO HELP</span>
+
+            <h1>
+                Let's Start a <span>Conversation.</span>
+            </h1>
+
+            <p>
+                Have a question, suggestion or feedback about the
+                Placement Preparation Portal? Send us a message.
+                We value your ideas and suggestions.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT GRID -->
+
+        <section class="contact-grid">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    Your feedback helps us improve the learning
+                    experience and make placement preparation
+                    more effective for students.
+                </p>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">✉️</div>
+
+                    <div>
+                        <h3>Email Support</h3>
+                        <p>Use the contact form to share your query.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">🎓</div>
+
+                    <div>
+                        <h3>Student Support</h3>
+                        <p>
+                            Questions about aptitude, reasoning,
+                            coding and interview preparation.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">💡</div>
+
+                    <div>
+                        <h3>Suggestions</h3>
+                        <p>
+                            Share new feature ideas and improvements
+                            for the platform.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-note">
+                    <strong>Our Purpose</strong><br>
+                    To help students develop the knowledge,
+                    confidence and skills required for
+                    successful placement preparation.
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Fill in the details below to submit your message.
+                </p>
+
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="subject">Subject</label>
+
+                        <select id="subject" required>
+
+                            <option value="">Select a subject</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="Aptitude Preparation">Aptitude Preparation</option>
+                            <option value="Coding Practice">Coding Practice</option>
+                            <option value="Interview Preparation">Interview Preparation</option>
+                            <option value="Feature Suggestion">Feature Suggestion</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">Your Message</label>
+
+                        <textarea
+                            id="message"
+                            placeholder="Write your message here..."
+                            minlength="10"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Send Message →
+                    </button>
+
+                    <div id="formMessage" class="form-message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="faq-section">
+
+            <div class="section-heading">
+
+                <h2>Frequently Asked Questions</h2>
+
+                <p>
+                    Quick answers to common questions about our platform.
+                </p>
+
+            </div>
+
+
+            <div class="faq-list">
+
+                <div class="faq-card">
+                    <h3>01. Is the portal suitable for freshers?</h3>
+                    <p>
+                        Yes. The platform is designed to help students
+                        practise aptitude, reasoning, coding and
+                        interview preparation from the basics.
+                    </p>
+                </div>
+
+
+                <div class="faq-card">
+                    <h3>02. Can I track my performance?</h3>
+                    <p>
+                        Yes. The Performance Analysis section displays
+                        your quiz scores, averages and subject-wise
+                        progress using your saved quiz history.
+                    </p>
+                </div>
+
+
+                <div class="faq-card">
+                    <h3>03. Can I practise coding questions?</h3>
+                    <p>
+                        Yes. Visit the Coding section to explore
+                        programming topics and practise available
+                        coding questions.
+                    </p>
+                </div>
+
+
+                <div class="faq-card">
+                    <h3>04. Can I suggest new features?</h3>
+                    <p>
+                        Absolutely. Use the contact form and select
+                        Feature Suggestion to share your ideas.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <a href="dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>Placement Preparation Portal</h3>
+
+        <p>Learn better. Practise smarter. Prepare confidently.</p>
+
+        <p style="margin-top:10px;">
+            © 2026 Placement Preparation Portal. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- CONTACT FORM SCRIPT -->
+
+    <script>
+
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+
+        // Autofill logged-in student details
+
+        document.getElementById("name").value =
+            localStorage.getItem("studentName") || "";
+
+        document.getElementById("email").value =
+            localStorage.getItem("studentEmail") || "";
+
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const subject =
+                document.getElementById("subject").value;
+
+            const message =
+                document.getElementById("message").value.trim();
+
+
+            if (!name || !email || !subject || !message) {
+
+                showMessage(
+                    "Please fill in all the required fields.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if (message.length < 10) {
+
+                showMessage(
+                    "Please enter a message containing at least 10 characters.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const feedback = {
+
+                id: Date.now(),
+
+                name: name,
+
+                email: email,
+
+                subject: subject,
+
+                message: message,
+
+                date: new Date().toISOString()
+
+            };
+
+
+            const savedMessages =
+                JSON.parse(localStorage.getItem("contactMessages")) || [];
+
+            savedMessages.push(feedback);
+
+            localStorage.setItem(
+                "contactMessages",
+                JSON.stringify(savedMessages)
+            );
+
+
+            showMessage(
+                "Thank you, " + name +
+                "! Your message has been saved in this browser.",
+                "success"
+            );
+
+            contactForm.reset();
+
+            document.getElementById("name").value =
+                localStorage.getItem("studentName") || "";
+
+            document.getElementById("email").value =
+                localStorage.getItem("studentEmail") || "";
+
+        });
+
+
+        function showMessage(message, type) {
+
+            formMessage.textContent = message;
+
+            formMessage.className = "form-message " + type;
+
+        }
+
+    </script>
+
+
+
+</body>
+</html>

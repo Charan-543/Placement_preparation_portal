@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coding Playground | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'DM Sans',sans-serif;
+    color:#253B4B;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:18px 5%;
+    background:rgba(255,255,255,.95);
+    box-shadow:0 4px 20px rgba(30,60,80,.07);
+}
+
+.brand{
+    font-family:Manrope,sans-serif;
+    font-size:19px;
+    font-weight:800;
+    color:#2878A5;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    color:#526879;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-links a:hover{color:#2878A5}
+
+.container{
+    width:min(1250px,94%);
+    margin:auto;
+    padding:35px 0 65px;
+}
+
+.hero{
+    padding:38px;
+    border-radius:22px;
+    background:linear-gradient(120deg,rgba(40,120,165,.95),rgba(84,169,154,.92));
+    color:white;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:Manrope,sans-serif;
+    font-size:clamp(28px,4vw,39px);
+    margin:0 0 10px;
+}
+
+.hero p{
+    line-height:1.8;
+    max-width:700px;
+    margin:0;
+    color:#f1f8fa;
+}
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    background:white;
+    padding:16px;
+    border-radius:15px;
+    box-shadow:0 6px 20px rgba(35,65,85,.06);
+    margin-bottom:18px;
+}
+
+.toolbar select{
+    padding:11px 14px;
+    border:1px solid #dce5eb;
+    border-radius:9px;
+    font:inherit;
+    outline:none;
+    min-width:190px;
+}
+
+.toolbar-actions{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:11px 16px;
+    font:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-primary{
+    background:#2878A5;
+    color:white;
+}
+
+.btn-light{
+    background:#edf5f7;
+    color:#2878A5;
+}
+
+.btn:hover{opacity:.86}
+
+.editor-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.panel{
+    background:white;
+    border:1px solid #e1e9ed;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 7px 22px rgba(35,65,85,.06);
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:15px 18px;
+    background:#f5f8fa;
+    border-bottom:1px solid #e5ecef;
+}
+
+.panel-header h3{
+    margin:0;
+    font-size:15px;
+}
+
+.panel-header span{
+    color:#748493;
+    font-size:12px;
+}
+
+.editor-tabs{
+    display:flex;
+    gap:5px;
+}
+
+.editor-tabs button{
+    padding:8px 12px;
+    border:0;
+    border-radius:7px;
+    background:#eaf0f3;
+    color:#526879;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.editor-tabs button.active{
+    background:#2878A5;
+    color:white;
+}
+
+.editor{
+    width:100%;
+    min-height:350px;
+    display:block;
+    resize:vertical;
+    border:0;
+    outline:none;
+    padding:20px;
+    background:#172936;
+    color:#e8f1f5;
+    font-family:Consolas,monospace;
+    font-size:14px;
+    line-height:1.7;
+    tab-size:4;
+}
+
+.preview-frame{
+    width:100%;
+    height:350px;
+    border:0;
+    background:white;
+}
+
+.output-panel{
+    margin-top:18px;
+}
+
+.output{
+    min-height:110px;
+    max-height:230px;
+    overflow:auto;
+    background:#172936;
+    color:#dcecf3;
+    padding:18px;
+    font-family:Consolas,monospace;
+    font-size:13px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.output .error{color:#ff9c9c}
+.output .success{color:#9be0b0}
+
+.info{
+    margin-top:22px;
+    padding:20px;
+    background:#ffffffdc;
+    border:1px solid #e1e9ed;
+    border-radius:15px;
+    color:#748493;
+    line-height:1.8;
+    font-size:13px;
+}
+
+.footer{
+    text-align:center;
+    padding:28px;
+    color:#748493;
+    font-size:13px;
+}
+
+@media(max-width:800px){
+    .editor-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+    .navbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .nav-links{gap:12px}
+    .hero{padding:27px 22px}
+    .editor{min-height:280px}
+    .preview-frame{height:300px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="coding.html">Coding</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="interview.html">Interview</a>
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Online Coding Playground 💻</h1>
+
+        <p>
+            Write your code, experiment with programming concepts,
+            run JavaScript programs and see your HTML and CSS
+            designs instantly. Practise coding in one place.
+        </p>
+    </section>
+
+    <section class="toolbar">
+
+        <div>
+            <strong>Choose Example</strong><br>
+            <select id="exampleSelect">
+                <option value="starter">Starter Program</option>
+                <option value="hello">Hello World</option>
+                <option value="calculator">Simple Calculator</option>
+                <option value="loop">Loop Example</option>
+                <option value="function">Function Example</option>
+                <option value="array">Array Example</option>
+                <option value="web">HTML and CSS Design</option>
+            </select>
+        </div>
+
+        <div class="toolbar-actions">
+            <button class="btn btn-primary" id="runButton">
+                ▶ Run Code
+            </button>
+
+            <button class="btn btn-light" id="clearButton">
+                Clear Output
+            </button>
+
+            <button class="btn btn-light" id="resetButton">
+                Reset Editor
+            </button>
+        </div>
+
+    </section>
+
+    <section class="editor-layout">
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Code Editor</h3>
+
+                <div class="editor-tabs">
+                    <button class="active" data-tab="html">HTML</button>
+                    <button data-tab="css">CSS</button>
+                    <button data-tab="js">JS</button>
+                </div>
+            </div>
+
+            <textarea
+                class="editor"
+                id="htmlEditor"
+                spellcheck="false"
+                aria-label="HTML code editor"
+            ></textarea>
+
+            <textarea
+                class="editor"
+                id="cssEditor"
+                spellcheck="false"
+                aria-label="CSS code editor"
+                hidden
+            ></textarea>
+
+            <textarea
+                class="editor"
+                id="jsEditor"
+                spellcheck="false"
+                aria-label="JavaScript code editor"
+                hidden
+            ></textarea>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Live Preview</h3>
+                <span>Website Output</span>
+            </div>
+
+            <iframe
+                id="previewFrame"
+                class="preview-frame"
+                title="Live website preview"
+                sandbox="allow-scripts"
+            ></iframe>
+
+        </div>
+
+    </section>
+
+    <section class="panel output-panel">
+
+        <div class="panel-header">
+            <h3>JavaScript Console Output</h3>
+            <span>Program results and errors</span>
+        </div>
+
+        <div class="output" id="output">
+            Your program output will appear here...
+        </div>
+
+    </section>
+
+    <section class="info">
+
+        <strong>How to use this playground</strong><br>
+
+        1. Choose HTML, CSS or JS from the editor tabs.<br>
+        2. Write your code in the editor.<br>
+        3. Click Run Code.<br>
+        4. View your website in Live Preview.<br>
+        5. Check JavaScript results in Console Output.<br><br>
+
+        <strong>Important:</strong>
+        This playground executes JavaScript inside a sandboxed browser
+        preview. It does not compile Java, Python, C or C++ programs.
+        Do not enter passwords, API keys or other private information.
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn. Practice. Grow.
+</footer>
+
+<script>
+
+const htmlEditor = document.getElementById("htmlEditor");
+const cssEditor = document.getElementById("cssEditor");
+const jsEditor = document.getElementById("jsEditor");
+
+const output = document.getElementById("output");
+const preview = document.getElementById("previewFrame");
+
+const defaultCode = {
+    html: `<h1>Welcome to Coding Playground!</h1>
+<p>Start writing your HTML code here.</p>
+<button onclick="showMessage()">Click Me</button>`,
+
+    css: `body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: #f0f7fa;
+}
+
+h1 {
+    color: #2878A5;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2878A5;
+    color: white;
+    cursor: pointer;
+}`,
+
+    js: `function showMessage() {
+    alert("Welcome to Placement Preparation Portal!");
+}
+
+console.log("Your JavaScript program is running!");`
+};
+
+const examples = {
+
+starter: defaultCode,
+
+hello: {
+    html: `<h1>Hello World!</h1>
+<p>My first program in the Coding Playground.</p>`,
+    css: `body {
+    font-family: Arial;
+    padding: 30px;
+    text-align: center;
+    background: #f0f7fa;
+}
+
+h1 {
+    color: #2878A5;
+}`,
+    js: `console.log("Hello World!");`
+},
+
+calculator: {
+    html: `<h1>Simple Calculator</h1>
+
+<input id="first" type="number" placeholder="First number">
+<input id="second" type="number" placeholder="Second number">
+
+<br><br>
+
+<button onclick="calculate()">Add Numbers</button>
+
+<h2 id="result">Result: </h2>`,
+    css: `body {
+    font-family: Arial;
+    padding: 30px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    padding: 12px 18px;
+    background: #2878A5;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+}`,
+    js: `function calculate() {
+    const a = Number(document.getElementById("first").value);
+    const b = Number(document.getElementById("second").value);
+
+    document.getElementById("result").textContent =
+        "Result: " + (a + b);
+
+    console.log("Addition:", a + b);
+}`
+},
+
+loop: {
+    html: `<h1>Loop Example</h1>
+<p>Open the console output to see the numbers.</p>`,
+    css: `body {
+    font-family: Arial;
+    padding: 30px;
+    background: #f4f8fa;
+}`,
+    js: `for (let i = 1; i <= 10; i++) {
+    console.log("Number:", i);
+}`
+},
+
+function: {
+    html: `<h1>Function Example</h1>
+<p>Check the console output.</p>`,
+    css: `body {
+    font-family: Arial;
+    padding: 30px;
+}`,
+    js: `function addNumbers(a, b) {
+    return a + b;
+}
+
+const result = addNumbers(20, 30);
+
+console.log("Sum:", result);`
+},
+
+array: {
+    html: `<h1>Array Example</h1>
+<p>Check the console output for array values.</p>`,
+    css: `body {
+    font-family: Arial;
+    padding: 30px;
+}`,
+    js: `const subjects = [
+    "Java",
+    "Python",
+    "SQL",
+    "JavaScript"
+];
+
+subjects.forEach(subject => {
+    console.log(subject);
+});`
+},
+
+web: {
+    html: `<div class="card">
+    <h1>My First Web Design</h1>
+    <p>This is a simple webpage created using HTML and CSS.</p>
+    <button>Explore More</button>
+</div>`,
+    css: `body {
+    font-family: Arial;
+    background: #eef5f7;
+    display: grid;
+    place-items: center;
+    min-height: 80vh;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 10px 30px #0001;
+}
+
+h1 {
+    color: #2878A5;
+}
+
+button {
+    background: #2878A5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+}`,
+    js: `console.log("Web design example loaded!");`
+}
+
+};
+
+function escapeScriptEnd(code) {
+    return code.replace(/<\/script/gi, "<\\/script");
+}
+
+function showOutput(message, type="normal") {
+    const line = document.createElement("div");
+    line.className = type;
+    line.textContent = message;
+    output.appendChild(line);
+}
+
+function runCode() {
+
+    output.innerHTML = "";
+
+    const html = htmlEditor.value;
+    const css = cssEditor.value;
+    const js = escapeScriptEnd(jsEditor.value);
+
+    const bridge = `
+        <script>
+        (() => {
+            const send = (type, args) => {
+                parent.postMessage({
+                    source: "placement-playground",
+                    type,
+                    message: args.map(value => {
+                        if (typeof value === "object") {
+                            try { return JSON.stringify(value); }
+                            catch { return String(value); }
+                        }
+                        return String(value);
+                    }).join(" ")
+                }, "*");
+            };
+
+            console.log = (...args) => send("log", args);
+            console.error = (...args) => send("error", args);
+            console.warn = (...args) => send("warn", args);
+
+            window.onerror = (message) => {
+                send("error", [message]);
+            };
+        })();
+        <\/script>
+    `;
+
+    const documentCode = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+<script src="./api.js"></script>
+
+            <meta charset="UTF-8">
+            <style>${css}</style>
+        </head>
+        <body>
+            ${html}
+            ${bridge}
+            <script>
+                ${js}
+            <\/script>
+        
+
+</body>
+        </html>
+    `;
+
+    preview.srcdoc = documentCode;
+
+    showOutput("Program executed. Check the preview and console.", "success");
+}
+
+window.addEventListener("message", event => {
+
+    if (event.source !== preview.contentWindow) return;
+
+    const data = event.data;
+
+    if (!data || data.source !== "placement-playground") return;
+
+    const type = data.type === "error"
+        ? "error"
+        : data.type === "warn"
+        ? "normal"
+        : "success";
+
+    showOutput(data.message, type);
+});
+
+document.querySelectorAll(".editor-tabs button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".editor-tabs button")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        const selected = button.dataset.tab;
+
+        htmlEditor.hidden = selected !== "html";
+        cssEditor.hidden = selected !== "css";
+        jsEditor.hidden = selected !== "js";
+    });
+
+});
+
+document.getElementById("runButton").addEventListener("click", runCode);
+
+document.getElementById("clearButton").addEventListener("click", () => {
+    output.innerHTML = "Output cleared.";
+});
+
+document.getElementById("resetButton").addEventListener("click", () => {
+
+    if (!confirm("Reset all editor code to the default example?")) return;
+
+    htmlEditor.value = defaultCode.html;
+    cssEditor.value = defaultCode.css;
+    jsEditor.value = defaultCode.js;
+
+    output.textContent = "Editor reset successfully.";
+    runCode();
+});
+
+document.getElementById("exampleSelect")
+    .addEventListener("change", function() {
+
+        const example = examples[this.value];
+
+        if (!example) return;
+
+        htmlEditor.value = example.html;
+        cssEditor.value = example.css;
+        jsEditor.value = example.js;
+
+        runCode();
+    });
+
+htmlEditor.value = defaultCode.html;
+cssEditor.value = defaultCode.css;
+jsEditor.value = defaultCode.js;
+
+runCode();
+
+</script>
+
+
+
+</body>
+</html>

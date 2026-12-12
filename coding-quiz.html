@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Quiz</title>
+
+    <script src="./api.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .question h3 {
+            color: #2563eb;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result {
+            display: none;
+            background: #dcfce7;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #result a {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💻 Coding Practice Quiz</h1>
+    <p>Test your programming knowledge</p>
+</header>
+
+<div class="container">
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. Which language is used for web development?</h3>
+            <label><input type="radio" name="c1" value="a"> C</label>
+            <label><input type="radio" name="c1" value="b"> JavaScript</label>
+            <label><input type="radio" name="c1" value="c"> Assembly</label>
+            <label><input type="radio" name="c1" value="d"> COBOL</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Which symbol is used to end a statement in Java?</h3>
+            <label><input type="radio" name="c2" value="a"> :</label>
+            <label><input type="radio" name="c2" value="b"> ,</label>
+            <label><input type="radio" name="c2" value="c"> ;</label>
+            <label><input type="radio" name="c2" value="d"> .</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which keyword is used to create a class in Java?</h3>
+            <label><input type="radio" name="c3" value="a"> function</label>
+            <label><input type="radio" name="c3" value="b"> class</label>
+            <label><input type="radio" name="c3" value="c"> define</label>
+            <label><input type="radio" name="c3" value="d"> object</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Which data type stores whole numbers in Java?</h3>
+            <label><input type="radio" name="c4" value="a"> String</label>
+            <label><input type="radio" name="c4" value="b"> Boolean</label>
+            <label><input type="radio" name="c4" value="c"> int</label>
+            <label><input type="radio" name="c4" value="d"> char</label>
+        </div>
+
+        <div class="question">
+            <h3>5. What is the output of 10 + 20 in Java?</h3>
+            <label><input type="radio" name="c5" value="a"> 1020</label>
+            <label><input type="radio" name="c5" value="b"> 10</label>
+            <label><input type="radio" name="c5" value="c"> 200</label>
+            <label><input type="radio" name="c5" value="d"> 30</label>
+        </div>
+
+        <button type="submit" id="submitButton">
+            Submit Quiz
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+"use strict";
+
+const quizForm = document.getElementById("quizForm");
+const result = document.getElementById("result");
+const submitButton = document.getElementById("submitButton");
+
+// Original coding quiz answer key preserved.
+const answers = {
+    c1: "b",
+    c2: "c",
+    c3: "b",
+    c4: "c",
+    c5: "d"
+};
+
+quizForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (submitButton.disabled) {
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving Result...";
+
+    let score = 0;
+    const selectedAnswers = {};
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        selectedAnswers[question] = selected
+            ? selected.value
+            : null;
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const total = 5;
+    const percentage = Math.round((score / total) * 100);
+    const attemptDate = new Date();
+
+    const attempt = {
+        module: "Coding",
+        category: "coding",
+        score: score,
+        total: total,
+        percentage: percentage,
+        answers: selectedAnswers,
+        date: attemptDate.toLocaleString(),
+        timestamp: attemptDate.toISOString()
+    };
+
+    // Preserve existing localStorage score.
+    localStorage.setItem("codingScore", percentage);
+
+    // Preserve existing quiz history.
+    let history = [];
+
+    try {
+
+        history = JSON.parse(
+            localStorage.getItem("quizHistory") || "[]"
+        );
+
+        if (!Array.isArray(history)) {
+            history = [];
+        }
+
+    } catch (error) {
+        history = [];
+    }
+
+    history.unshift(attempt);
+
+    localStorage.setItem(
+        "quizHistory",
+        JSON.stringify(history)
+    );
+
+    // Display quiz result.
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>🎉 Quiz Completed!</h2>
+        <h1>${score} / ${total}</h1>
+        <h2>Your Score: ${percentage}%</h2>
+
+        <p>Your result has been saved in this browser.</p>
+
+        <p id="saveStatus">Saving your result to MongoDB...</p>
+
+        <br>
+
+        <a href="quiz-history.html">📚 View Quiz History</a>
+
+        <br><br>
+
+        <a href="performance.html">📊 View Performance</a>
+    `;
+
+    const statusElement = document.getElementById("saveStatus");
+
+    // Save result to authenticated student's MongoDB account.
+    try {
+
+        if (!window.PortalAPI) {
+            throw new Error("Portal API is not loaded.");
+        }
+
+        const recordId =
+            "coding-" +
+            Date.now() +
+            "-" +
+            Math.random().toString(36).slice(2, 8);
+
+        await window.PortalAPI.save(
+            "coding",
+            recordId,
+            attempt
+        );
+
+        statusElement.textContent =
+            "✓ Coding result saved successfully to MongoDB.";
+
+        statusElement.style.color = "#166534";
+
+    } catch (error) {
+
+        console.error("Coding MongoDB save error:", error);
+
+        statusElement.textContent =
+            "⚠ Browser save successful, but MongoDB save failed: " +
+            error.message;
+
+        statusElement.style.color = "#b91c1c";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Quiz";
+
+    }
+
+});
+</script>
+
+</body>
+</html>

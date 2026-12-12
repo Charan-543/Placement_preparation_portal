@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Eligibility Checker | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 35px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #2878A5;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #1d607f;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #fff, #eaf5f8);
+            border: 1px solid #e1edf1;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(37,59,75,.06);
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #748493;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e6eef1;
+            border-radius: 17px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(37,59,75,.055);
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .description {
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce6eb;
+            border-radius: 10px;
+            background: #fbfdfe;
+            color: #253B4B;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #54A99A;
+            box-shadow: 0 0 0 3px rgba(84,169,154,.12);
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            margin: 15px 0;
+        }
+
+        .checkbox-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: #54A99A;
+        }
+
+        .result {
+            display: none;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .eligible {
+            display: block;
+            background: #eaf7f0;
+            border: 1px solid #cce9d9;
+        }
+
+        .not-eligible {
+            display: block;
+            background: #fff0ed;
+            border: 1px solid #f0d1ca;
+        }
+
+        .result h3 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .result p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 6px 0;
+        }
+
+        .history-item {
+            border: 1px solid #e6eef1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .history-company {
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .history-detail {
+            color: #82919d;
+            font-size: 12px;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .history-status {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .history-status.pass {
+            background: #eaf7f0;
+            color: #368b70;
+        }
+
+        .history-status.fail {
+            background: #fff0ed;
+            color: #bd6258;
+        }
+
+        .empty {
+            padding: 25px 15px;
+            background: #f7fafb;
+            border-radius: 12px;
+            text-align: center;
+            color: #82919d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .history-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .secondary {
+            background: #edf4f7;
+            color: #2878A5;
+        }
+
+        .secondary:hover {
+            background: #dcecf2;
+        }
+
+        .note {
+            margin-top: 22px;
+            background: #f3f8fa;
+            padding: 16px;
+            border-radius: 12px;
+            color: #657988;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #82919d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .hero {
+                padding: 23px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <a href="dashboard.html" class="button">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">Career Eligibility</div>
+
+        <h1>Placement Eligibility Checker</h1>
+
+        <p>
+            Compare your academic details with company placement
+            requirements. Understand whether you meet the criteria
+            before applying for an opportunity.
+        </p>
+    </section>
+
+    <section class="layout">
+
+        <div class="panel">
+
+            <h2>Eligibility Details</h2>
+
+            <div class="description">
+                Enter your academic information and the company's
+                stated placement requirements.
+            </div>
+
+            <form id="eligibilityForm">
+
+                <div class="form-group">
+                    <label for="company">Company Name *</label>
+                    <input type="text" id="company"
+                           placeholder="Example: Deloitte" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Job Role</label>
+                    <input type="text" id="role"
+                           placeholder="Example: Graduate Engineer Trainee">
+                </div>
+
+                <h3 style="font-size:15px; margin:22px 0 15px;">
+                    Student Details
+                </h3>
+
+                <div class="two-columns">
+
+                    <div class="form-group">
+                        <label for="cgpa">Your CGPA *</label>
+                        <input type="number" id="cgpa"
+                               min="0" max="10" step="0.01"
+                               placeholder="Example: 9.41" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Your Branch *</label>
+                        <select id="branch" required>
+                            <option value="">Select branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="CIVIL">Civil</option>
+                            <option value="MECH">Mechanical</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="two-columns">
+
+                    <div class="form-group">
+                        <label for="graduation">Graduation Year *</label>
+                        <input type="number" id="graduation"
+                               min="2020" max="2040"
+                               placeholder="Example: 2028" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="backlogs">Active Backlogs *</label>
+                        <input type="number" id="backlogs"
+                               min="0" step="1" value="0" required>
+                    </div>
+
+                </div>
+
+                <h3 style="font-size:15px; margin:22px 0 15px;">
+                    Company Requirements
+                </h3>
+
+                <div class="two-columns">
+
+                    <div class="form-group">
+                        <label for="minimumCgpa">Minimum CGPA *</label>
+                        <input type="number" id="minimumCgpa"
+                               min="0" max="10" step="0.01"
+                               value="6.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requiredYear">Required Graduation Year</label>
+                        <input type="number" id="requiredYear"
+                               min="2020" max="2040"
+                               placeholder="Example: 2028">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="allowedBranches">
+                        Allowed Branches
+                    </label>
+
+                    <select id="allowedBranches">
+                        <option value="ALL">All Branches</option>
+                        <option value="CSE,IT">CSE and IT</option>
+                        <option value="CSE,IT,ECE,EEE">
+                            CSE, IT, ECE and EEE
+                        </option>
+                        <option value="CSE">CSE Only</option>
+                        <option value="CUSTOM">Use custom branch list</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="customBranchGroup"
+                     style="display:none;">
+
+                    <label for="customBranches">
+                        Allowed Branches (comma-separated)
+                    </label>
+
+                    <input type="text" id="customBranches"
+                           placeholder="Example: CSE, IT, ECE">
+                </div>
+
+                <div class="form-group">
+                    <label for="maximumBacklogs">
+                        Maximum Active Backlogs Allowed
+                    </label>
+
+                    <input type="number" id="maximumBacklogs"
+                           min="0" step="1" value="0" required>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="noHistoryBacklogs">
+                    <label for="noHistoryBacklogs"
+                           style="margin:0;">
+                        No previous backlogs allowed
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="previousBacklogs">
+                        Have you had any previous backlogs?
+                    </label>
+
+                    <select id="previousBacklogs">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="button"
+                        style="width:100%;">
+                    Check Eligibility
+                </button>
+
+            </form>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Eligibility Check History</h2>
+
+            <div class="description">
+                Your previous eligibility checks are saved here.
+            </div>
+
+            <div id="historyList"></div>
+
+            <div class="history-actions">
+                <button class="button secondary"
+                        onclick="clearHistory()">
+                    Clear History
+                </button>
+            </div>
+
+            <div class="note">
+                <strong>Important:</strong> This tool checks only the
+                criteria entered by you. Actual company eligibility
+                may also depend on SSC, Intermediate, aggregate
+                percentages, education gaps, backlogs history,
+                branch restrictions and other recruitment conditions.
+                Always verify the official job notification.
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Placement Preparation Portal.
+        Prepare smart. Apply confidently.
+    </footer>
+
+</div>
+
+<script>
+    const STORAGE_KEY = "placementEligibilityHistory";
+
+    let history = loadHistory();
+
+    function loadHistory() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveHistory() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(history)
+        );
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    document.getElementById("allowedBranches")
+        .addEventListener("change", function() {
+            document.getElementById("customBranchGroup").style.display =
+                this.value === "CUSTOM" ? "block" : "none";
+        });
+
+    document.getElementById("eligibilityForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const company = document.getElementById("company")
+                .value.trim();
+
+            const role = document.getElementById("role")
+                .value.trim();
+
+            const cgpa = Number(
+                document.getElementById("cgpa").value
+            );
+
+            const branch = document.getElementById("branch").value;
+
+            const graduation = Number(
+                document.getElementById("graduation").value
+            );
+
+            const backlogs = Number(
+                document.getElementById("backlogs").value
+            );
+
+            const minimumCgpa = Number(
+                document.getElementById("minimumCgpa").value
+            );
+
+            const requiredYearInput =
+                document.getElementById("requiredYear").value;
+
+            const requiredYear = requiredYearInput
+                ? Number(requiredYearInput)
+                : null;
+
+            const maximumBacklogs = Number(
+                document.getElementById("maximumBacklogs").value
+            );
+
+            const previousBacklogs =
+                document.getElementById("previousBacklogs").value;
+
+            const noHistoryBacklogs =
+                document.getElementById("noHistoryBacklogs").checked;
+
+            if (
+                !company ||
+                !branch ||
+                !Number.isFinite(cgpa) ||
+                cgpa < 0 || cgpa > 10 ||
+                !Number.isInteger(graduation) ||
+                !Number.isInteger(backlogs) ||
+                backlogs < 0 ||
+                !Number.isFinite(minimumCgpa) ||
+                minimumCgpa < 0 || minimumCgpa > 10 ||
+                !Number.isInteger(maximumBacklogs) ||
+                maximumBacklogs < 0 ||
+                (requiredYear !== null &&
+                 !Number.isInteger(requiredYear))
+            ) {
+                showResult(
+                    false,
+                    "Please enter valid academic and company details.",
+                    []
+                );
+                return;
+            }
+
+            const branchSetting =
+                document.getElementById("allowedBranches").value;
+
+            let allowedBranches = [];
+
+            if (branchSetting === "ALL") {
+                allowedBranches = ["ALL"];
+            } else if (branchSetting === "CUSTOM") {
+                allowedBranches = document.getElementById(
+                    "customBranches"
+                ).value.split(",")
+                 .map(item => item.trim().toUpperCase())
+                 .filter(Boolean);
+
+                if (allowedBranches.length === 0) {
+                    showResult(
+                        false,
+                        "Please enter the allowed branches.",
+                        []
+                    );
+                    return;
+                }
+            } else {
+                allowedBranches = branchSetting.split(",");
+            }
+
+            const failures = [];
+
+            if (cgpa < minimumCgpa) {
+                failures.push(
+                    `Your CGPA (${cgpa}) is below the required CGPA (${minimumCgpa}).`
+                );
+            }
+
+            if (
+                !allowedBranches.includes("ALL") &&
+                !allowedBranches.includes(branch)
+            ) {
+                failures.push(
+                    `Your branch (${branch}) is not in the allowed branch list.`
+                );
+            }
+
+            if (
+                requiredYear !== null &&
+                graduation !== requiredYear
+            ) {
+                failures.push(
+                    `The required graduation year is ${requiredYear}.`
+                );
+            }
+
+            if (backlogs > maximumBacklogs) {
+                failures.push(
+                    `You have ${backlogs} active backlogs, but the maximum allowed is ${maximumBacklogs}.`
+                );
+            }
+
+            if (noHistoryBacklogs && previousBacklogs === "yes") {
+                failures.push(
+                    "The company requirement does not allow previous backlogs."
+                );
+            }
+
+            const isEligible = failures.length === 0;
+
+            const record = {
+                id: Date.now().toString(),
+                company,
+                role,
+                cgpa,
+                branch,
+                graduation,
+                backlogs,
+                minimumCgpa,
+                requiredYear,
+                status: isEligible ? "Eligible" : "Not Eligible",
+                failures,
+                date: new Date().toLocaleDateString("en-IN")
+            };
+
+            history.unshift(record);
+            history = history.slice(0, 50);
+
+            saveHistory();
+
+            showResult(
+                isEligible,
+                isEligible
+                    ? "You meet all the criteria entered in this checker."
+                    : "Some of the entered criteria are not satisfied.",
+                failures
+            );
+
+            renderHistory();
+        });
+
+    function showResult(isEligible, message, failures) {
+
+        const result = document.getElementById("result");
+
+        result.className = "result " +
+            (isEligible ? "eligible" : "not-eligible");
+
+        const title = isEligible
+            ? "✓ Eligible Based on Entered Criteria"
+            : "✕ Eligibility Criteria Not Met";
+
+        const failureHTML = failures.length
+            ? `<p><strong>Requirements to review:</strong></p>
+               <ul>${failures.map(item =>
+                    `<li>${escapeHTML(item)}</li>`
+                ).join("")}</ul>`
+            : "";
+
+        result.innerHTML = `
+            <h3>${title}</h3>
+            <p>${escapeHTML(message)}</p>
+            ${failureHTML}
+            <p>
+                <strong>Note:</strong>
+                This is a preliminary check, not an official
+                company eligibility confirmation.
+            </p>
+        `;
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    function renderHistory() {
+
+        const container =
+            document.getElementById("historyList");
+
+        if (history.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    No eligibility checks yet.<br>
+                    Complete the form to see your history here.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = history.map(item => {
+
+            const pass = item.status === "Eligible";
+
+            return `
+                <div class="history-item">
+
+                    <div class="history-company">
+                        ${escapeHTML(item.company)}
+                    </div>
+
+                    <div class="history-detail">
+                        ${escapeHTML(item.role || "Role not specified")}<br>
+                        CGPA: ${escapeHTML(item.cgpa)}
+                        | Branch: ${escapeHTML(item.branch)}<br>
+                        Graduation: ${escapeHTML(item.graduation)}<br>
+                        Checked: ${escapeHTML(item.date)}
+                    </div>
+
+                    <span class="history-status ${pass ? "pass" : "fail"}">
+                        ${escapeHTML(item.status)}
+                    </span>
+
+                </div>
+            `;
+        }).join("");
+    }
+
+    function clearHistory() {
+        if (!confirm("Clear all eligibility check history?")) {
+            return;
+        }
+
+        history = [];
+        saveHistory();
+        renderHistory();
+    }
+
+    renderHistory();
+</script>
+
+
+
+</body>
+</html>

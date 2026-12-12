@@ -1,0 +1,43 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build and deployment folders
+dist/
+build/
+.vercel/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Local backups - do not publish
+api-load-order-backup*/
+database-integration-backup*/
+*-backup*
+*.zip
+
+
+# Local backups - do not publish
+api-load-order-backup*/
+database-integration-backup*/
+*-backup*
+*.zip
+
+backend/server-before-database-integration.js

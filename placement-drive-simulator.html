@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Placement Drive Reality Simulator | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue:#2878A5;
+    --teal:#54A99A;
+    --gold:#D6AD72;
+    --dark:#253B4B;
+    --muted:#748493;
+    --border:#E4EBF0;
+    --success:#23865B;
+    --danger:#D9534F;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    color:var(--dark);
+    min-height:100vh;
+}
+
+button,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+.container {
+    width:min(1100px,92%);
+    margin:auto;
+    padding:25px 0 60px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+    gap:15px;
+}
+
+.brand {
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    color:var(--dark);
+    text-decoration:none;
+    font-size:18px;
+}
+
+.brand span {
+    color:var(--blue);
+}
+
+.back-link {
+    color:var(--blue);
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+}
+
+.hero {
+    text-align:center;
+    padding:30px 10px 40px;
+}
+
+.eyebrow {
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:#E8F3F8;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+.hero h1 {
+    font-family:'Manrope',sans-serif;
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.2;
+    margin-bottom:13px;
+}
+
+.hero h1 span {
+    color:var(--blue);
+}
+
+.hero p {
+    max-width:700px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+.card {
+    background:rgba(255,255,255,.96);
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 14px 40px rgba(37,59,75,.08);
+    margin-bottom:22px;
+}
+
+.section-title {
+    font-family:'Manrope',sans-serif;
+    font-size:23px;
+    margin-bottom:8px;
+}
+
+.description {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin-bottom:24px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group label {
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:9px;
+}
+
+.form-group select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+    color:var(--dark);
+    outline:none;
+}
+
+.form-group select:focus {
+    border-color:var(--blue);
+}
+
+.info-box {
+    margin-top:22px;
+    padding:16px;
+    background:#F0F7FA;
+    border-left:4px solid var(--blue);
+    border-radius:9px;
+    color:#526D7C;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.primary-btn {
+    background:var(--blue);
+    color:white;
+    border:none;
+    padding:14px 23px;
+    border-radius:9px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.primary-btn:hover {
+    background:#1F638B;
+    transform:translateY(-2px);
+}
+
+.secondary-btn {
+    background:#EDF3F6;
+    color:var(--dark);
+    border:none;
+    padding:13px 21px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.start-btn {
+    width:100%;
+    margin-top:23px;
+}
+
+.round-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.round-item {
+    text-align:center;
+    background:#F6F9FB;
+    border:1px solid var(--border);
+    padding:15px 8px;
+    border-radius:11px;
+}
+
+.round-item span {
+    display:grid;
+    place-items:center;
+    width:30px;
+    height:30px;
+    background:#E5F1F7;
+    color:var(--blue);
+    border-radius:50%;
+    margin:0 auto 9px;
+    font-weight:800;
+    font-size:12px;
+}
+
+.round-item strong {
+    display:block;
+    font-size:11px;
+}
+
+.round-item small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.hidden {
+    display:none!important;
+}
+
+/* SIMULATION */
+
+.sim-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.round-label {
+    font-size:11px;
+    color:var(--blue);
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+
+.timer {
+    background:#FFF3E5;
+    color:#A66A20;
+    padding:12px 18px;
+    border-radius:9px;
+    font-weight:800;
+    font-size:19px;
+}
+
+.timer.warning {
+    background:#FDECEC;
+    color:var(--danger);
+}
+
+.progress-track {
+    height:8px;
+    background:#E8EEF2;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--teal));
+    transition:.3s;
+}
+
+.question-number {
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.question-text {
+    font-family:'Manrope',sans-serif;
+    font-size:20px;
+    line-height:1.5;
+    margin-bottom:22px;
+}
+
+.options-list {
+    display:grid;
+    gap:11px;
+}
+
+.option {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover,
+.option.selected {
+    border-color:var(--blue);
+    background:#EFF7FB;
+}
+
+.option input {
+    accent-color:var(--blue);
+}
+
+.option span {
+    font-size:13px;
+    line-height:1.5;
+}
+
+.question-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:25px;
+}
+
+.question-actions button {
+    min-width:120px;
+}
+
+.question-actions button:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.note {
+    margin-top:18px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+/* REPORT */
+
+.result-header {
+    text-align:center;
+    padding:15px 0 25px;
+}
+
+.result-icon {
+    width:70px;
+    height:70px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 15px;
+    background:#E7F5ED;
+    color:var(--success);
+    border-radius:50%;
+    font-size:32px;
+}
+
+.result-header h2 {
+    font-family:'Manrope',sans-serif;
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.result-header p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.score-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-bottom:25px;
+}
+
+.score-card {
+    background:#F4F8FA;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 10px;
+    text-align:center;
+}
+
+.score-card strong {
+    display:block;
+    color:var(--blue);
+    font-size:26px;
+    margin-bottom:5px;
+}
+
+.score-card span {
+    font-size:11px;
+    color:var(--muted);
+}
+
+.result-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.result-row strong {
+    font-size:13px;
+}
+
+.result-row small {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.status {
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.status.pass {
+    background:#E7F5ED;
+    color:var(--success);
+}
+
+.status.fail {
+    background:#FDECEC;
+    color:var(--danger);
+}
+
+.feedback-box {
+    background:#F3F8FA;
+    border-radius:11px;
+    padding:19px;
+    margin-top:22px;
+}
+
+.feedback-box h3 {
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.feedback-box ul {
+    padding-left:20px;
+}
+
+.feedback-box li {
+    color:#526D7C;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:5px;
+}
+
+.report-details {
+    background:#F7FAFC;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    margin-bottom:22px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.report-details div {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.report-details strong {
+    display:block;
+    color:var(--dark);
+    margin-top:4px;
+}
+
+.result-actions {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.disclaimer {
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.7;
+    margin-top:22px;
+}
+
+/* ANALYSIS */
+
+.analysis-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-top:14px;
+}
+
+.analysis-item {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+}
+
+.analysis-item strong {
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.analysis-item small {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.analysis-meter {
+    height:7px;
+    background:#e9eff3;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.analysis-meter span {
+    display:block;
+    height:100%;
+    background:var(--teal);
+    border-radius:20px;
+}
+
+.analysis-item.weak .analysis-meter span {
+    background:var(--danger);
+}
+
+.history-box {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    margin-top:15px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+@media(max-width:700px) {
+    .card {
+        padding:21px;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .round-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .score-grid {
+        grid-template-columns:1fr;
+    }
+
+    .question-text {
+        font-size:18px;
+    }
+
+    .report-details,
+    .analysis-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media print {
+    body {
+        background:white;
+    }
+
+    .topbar,
+    .hero,
+    .result-actions {
+        display:none!important;
+    }
+
+    .container {
+        width:100%;
+        padding:0;
+    }
+
+    .card {
+        box-shadow:none;
+        border:1px solid #ddd;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="topbar">
+<script src="./api.js"></script>
+
+    <a href="index.html" class="brand">
+        Placement <span>Preparation Portal</span>
+    </a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<section class="hero">
+    <span class="eyebrow">REAL-WORLD PLACEMENT PRACTICE</span>
+
+    <h1>Placement Drive <span>Reality Simulator</span></h1>
+
+    <p>
+        Experience a structured mock placement drive, practise multiple
+        recruitment rounds, and understand where you need to improve
+        before attending real placement opportunities.
+    </p>
+</section>
+
+<!-- SETUP SCREEN -->
+
+<section id="setupScreen" class="card">
+
+    <h2 class="section-title">Configure Your Practice Drive</h2>
+
+    <p class="description">
+        Choose a drive category, job role and difficulty level.
+        The simulator will create a practice experience based on your selections.
+    </p>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="driveType">Placement Drive Category</label>
+
+            <select id="driveType">
+                <option value="Service-Based">Service-Based Company</option>
+                <option value="Product-Based">Product-Based Company</option>
+                <option value="Startup">Startup</option>
+                <option value="Custom">Custom Practice Drive</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="roleType">Target Job Role</label>
+
+            <select id="roleType">
+                <option value="Java Developer">Java Developer</option>
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Web Developer">Web Developer</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="difficulty">Difficulty Level</label>
+
+            <select id="difficulty">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="timePerRound">Time Per Round</label>
+
+            <select id="timePerRound">
+                <option value="5">5 Minutes (Quick Practice)</option>
+                <option value="10" selected>10 Minutes (Standard)</option>
+                <option value="15">15 Minutes (Extended)</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <strong>How this simulation works:</strong><br>
+        You will attempt five rounds: Online Assessment, Technical Assessment,
+        Technical Interview, Project Discussion and HR Interview.
+        Each round has a time limit and a qualifying score.
+        You must clear a round to proceed to the next one.
+    </div>
+
+    <div class="round-grid">
+
+        <div class="round-item">
+            <span>1</span>
+            <strong>Online Assessment</strong>
+            <small>Aptitude & Reasoning</small>
+        </div>
+
+        <div class="round-item">
+            <span>2</span>
+            <strong>Technical Assessment</strong>
+            <small>Technical MCQs</small>
+        </div>
+
+        <div class="round-item">
+            <span>3</span>
+            <strong>Technical Interview</strong>
+            <small>Core Concepts</small>
+        </div>
+
+        <div class="round-item">
+            <span>4</span>
+            <strong>Project Discussion</strong>
+            <small>Project Knowledge</small>
+        </div>
+
+        <div class="round-item">
+            <span>5</span>
+            <strong>HR Interview</strong>
+            <small>Communication</small>
+        </div>
+
+    </div>
+
+    <button class="primary-btn start-btn" onclick="startSimulation()">
+        Start Placement Simulation →
+    </button>
+
+    <p class="note">
+        This is an educational practice simulation, not an official company
+        recruitment test. Actual company recruitment patterns and qualifying
+        criteria may differ.
+    </p>
+
+</section>
+
+<!-- SIMULATION SCREEN -->
+
+<section id="simulationScreen" class="card hidden">
+
+    <div class="sim-header">
+
+        <div>
+            <div class="round-label" id="roundLabel">ROUND 1 OF 5</div>
+            <h2 class="section-title" id="roundTitle">Online Assessment</h2>
+        </div>
+
+        <div class="timer" id="timer">10:00</div>
+
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="question-number" id="questionNumber">
+        QUESTION 1 OF 5
+    </div>
+
+    <h3 class="question-text" id="questionText"></h3>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div class="question-actions">
+
+        <button class="secondary-btn" id="previousButton" onclick="previousQuestion()">
+            ← Previous
+        </button>
+
+        <button class="primary-btn" id="nextButton" onclick="nextQuestion()">
+            Next →
+        </button>
+
+    </div>
+
+    <p class="note">
+        Your answers are saved as you select them.
+        The round will be submitted automatically when the timer reaches zero.
+    </p>
+
+</section>
+
+<!-- RESULT SCREEN -->
+
+<section id="resultScreen" class="hidden">
+
+    <div class="card">
+
+        <div class="result-header">
+
+            <div class="result-icon" id="resultIcon">✓</div>
+
+            <h2 id="resultTitle">Simulation Completed</h2>
+
+            <p id="resultSubtitle">
+                Your placement drive practice report is ready.
+            </p>
+
+        </div>
+
+        <div class="report-details">
+
+            <div>
+                Drive Category
+                <strong id="reportDrive"></strong>
+            </div>
+
+            <div>
+                Target Role
+                <strong id="reportRole"></strong>
+            </div>
+
+            <div>
+                Difficulty
+                <strong id="reportDifficulty"></strong>
+            </div>
+
+            <div>
+                Qualifying Score
+                <strong id="reportPassMark"></strong>
+            </div>
+
+        </div>
+
+        <div class="score-grid">
+
+            <div class="score-card">
+                <strong id="overallScore">0%</strong>
+                <span>Overall Score</span>
+            </div>
+
+            <div class="score-card">
+                <strong id="roundsCleared">0/5</strong>
+                <span>Rounds Cleared</span>
+            </div>
+
+            <div class="score-card">
+                <strong id="totalCorrect">0/25</strong>
+                <span>Correct Answers</span>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Round-wise Performance</h3>
+
+        <div id="roundResults"></div>
+
+        <div class="feedback-box">
+            <h3>Performance Feedback</h3>
+            <ul id="feedbackList"></ul>
+        </div>
+
+        <div class="feedback-box">
+            <h3>Recommended Improvement Plan</h3>
+            <ul id="recommendationList"></ul>
+        </div>
+
+        <div class="feedback-box">
+
+            <h3>Weak Topic Detection</h3>
+
+            <p class="note">
+                Topic analysis estimates categories from question text.
+                It is a practice indicator, not an authoritative assessment
+                of your complete skills.
+            </p>
+
+            <div id="topicAnalysis" class="analysis-grid"></div>
+
+        </div>
+
+        <div class="feedback-box">
+
+            <h3>Performance Comparison</h3>
+
+            <div id="attemptComparison" class="history-box"></div>
+
+        </div>
+
+        <div class="result-actions">
+
+            <button class="primary-btn" onclick="window.print()">
+                Print Report
+            </button>
+
+            <button class="secondary-btn" onclick="restartSimulation()">
+                Try Another Drive
+            </button>
+
+        </div>
+
+        <p class="disclaimer">
+            Your attempt history is saved locally in this browser.
+            Clearing browser storage may remove it.
+            This simulator is for practice and does not represent an official
+            company selection result.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+/* =========================================
+   QUESTION BANK
+========================================= */
+
+const roundNames = [
+    "Online Assessment",
+    "Technical Assessment",
+    "Technical Interview",
+    "Project Discussion",
+    "HR Interview"
+];
+
+const questions = {
+
+"Online Assessment": [
+
+{
+q:"A number is increased by 20% and then decreased by 20%. What is the net result?",
+options:["No change","4% decrease","4% increase","2% decrease"],
+answer:1,
+topic:"Percentages"
+},
+
+{
+q:"Find the next number: 2, 6, 12, 20, 30, ?",
+options:["36","40","42","44"],
+answer:2,
+topic:"Number Series"
+},
+
+{
+q:"A train travels 120 km in 2 hours. What is its average speed?",
+options:["40 km/h","50 km/h","60 km/h","80 km/h"],
+answer:2,
+topic:"Speed and Distance"
+},
+
+{
+q:"If 5 workers complete a job in 10 days, how many days will 10 workers take at the same rate?",
+options:["2 days","5 days","10 days","20 days"],
+answer:1,
+topic:"Time and Work"
+},
+
+{
+q:"A shopkeeper buys an item for ₹800 and sells it for ₹1,000. Find the profit percentage.",
+options:["20%","25%","30%","15%"],
+answer:1,
+topic:"Profit and Loss"
+},
+
+{
+q:"The average of 10, 20, 30 and 40 is:",
+options:["20","25","30","35"],
+answer:1,
+topic:"Averages"
+},
+
+{
+q:"If the ratio of boys to girls is 3:2 and there are 30 students, how many are boys?",
+options:["10","12","18","20"],
+answer:2,
+topic:"Ratio and Proportion"
+},
+
+{
+q:"A person walks 5 km north and then 5 km east. In which direction is the person from the starting point?",
+options:["North","South-East","North-East","West"],
+answer:2,
+topic:"Logical Reasoning"
+},
+
+{
+q:"Choose the odd one out.",
+options:["Apple","Mango","Carrot","Banana"],
+answer:2,
+topic:"Logical Reasoning"
+},
+
+{
+q:"If today is Monday, what day will it be after 45 days?",
+options:["Tuesday","Wednesday","Thursday","Friday"],
+answer:2,
+topic:"Calendar Reasoning"
+}
+
+],
+
+"Technical Assessment": [
+
+{
+q:"Which of the following is not a Java primitive data type?",
+options:["int","boolean","String","char"],
+answer:2,
+topic:"Java and OOP"
+},
+
+{
+q:"Which data structure follows LIFO?",
+options:["Queue","Stack","Tree","Graph"],
+answer:1,
+topic:"Data Structures"
+},
+
+{
+q:"Which SQL command is used to retrieve records?",
+options:["INSERT","UPDATE","SELECT","DELETE"],
+answer:2,
+topic:"SQL and Databases"
+},
+
+{
+q:"What is the time complexity of binary search on a sorted array?",
+options:["O(n)","O(log n)","O(n²)","O(1)"],
+answer:1,
+topic:"Algorithms and DSA"
+},
+
+{
+q:"Which HTML element is used to create a hyperlink?",
+options:["<link>","<a>","<href>","<url>"],
+answer:1,
+topic:"Web Development"
+},
+
+{
+q:"Which Java keyword is used to inherit a class?",
+options:["implements","extends","inherits","super"],
+answer:1,
+topic:"Java and OOP"
+},
+
+{
+q:"Which SQL clause filters grouped records?",
+options:["WHERE","ORDER BY","HAVING","LIMIT"],
+answer:2,
+topic:"SQL and Databases"
+},
+
+{
+q:"Which protocol is commonly used for secure web communication?",
+options:["HTTP","FTP","HTTPS","SMTP"],
+answer:2,
+topic:"Computer Networks"
+},
+
+{
+q:"Which of these is a valid Java entry-point method?",
+options:[
+"public void main()",
+"static main(String args)",
+"public static void main(String[] args)",
+"private static main()"
+],
+answer:2,
+topic:"Java and OOP"
+},
+
+{
+q:"Which Git command downloads a remote repository for the first time?",
+options:["git push","git clone","git commit","git status"],
+answer:1,
+topic:"Software Engineering"
+}
+
+],
+
+"Technical Interview": [
+
+{
+q:"What is encapsulation in object-oriented programming?",
+options:[
+"Combining data and methods into a single unit",
+"Deleting an object",
+"Executing a program repeatedly",
+"Converting code into machine language"
+],
+answer:0,
+topic:"Java and OOP"
+},
+
+{
+q:"Which Java collection does not allow duplicate elements?",
+options:["ArrayList","LinkedList","HashSet","Vector"],
+answer:2,
+topic:"Java and OOP"
+},
+
+{
+q:"What is the purpose of a constructor in Java?",
+options:[
+"To destroy an object",
+"To initialize an object",
+"To stop a program",
+"To create an interface"
+],
+answer:1,
+topic:"Java and OOP"
+},
+
+{
+q:"Which data structure is commonly used in BFS traversal?",
+options:["Stack","Queue","Heap","Array only"],
+answer:1,
+topic:"Data Structures"
+},
+
+{
+q:"What is the main purpose of database normalization?",
+options:[
+"Increase duplicate data",
+"Reduce redundancy and improve organization",
+"Delete all records",
+"Increase image quality"
+],
+answer:1,
+topic:"SQL and Databases"
+},
+
+{
+q:"Which keyword prevents a Java method from being overridden?",
+options:["static","final","public","this"],
+answer:1,
+topic:"Java and OOP"
+},
+
+{
+q:"Which sorting algorithm has average time complexity O(n log n)?",
+options:["Bubble Sort","Selection Sort","Merge Sort","Linear Search"],
+answer:2,
+topic:"Algorithms and DSA"
+},
+
+{
+q:"What is an API?",
+options:[
+"A hardware component",
+"A way for software systems to communicate",
+"A database table",
+"An operating system"
+],
+answer:1,
+topic:"Software Engineering"
+},
+
+{
+q:"Which SQL JOIN returns matching rows from both tables?",
+options:["INNER JOIN","FULL JOIN","CROSS JOIN","RIGHT JOIN"],
+answer:0,
+topic:"SQL and Databases"
+},
+
+{
+q:"What is multithreading?",
+options:[
+"Running multiple threads within a process",
+"Deleting multiple files",
+"Creating multiple databases",
+"Writing multiple programming languages"
+],
+answer:0,
+topic:"Software Engineering"
+}
+
+],
+
+"Project Discussion": [
+
+{
+q:"When explaining your project, what should you describe first?",
+options:[
+"Only the project title",
+"The problem your project solves",
+"Only the colour scheme",
+"Your computer specifications"
+],
+answer:1,
+topic:"Project Explanation"
+},
+
+{
+q:"Why is database design important in a web application?",
+options:[
+"To make the screen colourful",
+"To organize and manage application data",
+"To increase keyboard speed",
+"To replace HTML"
+],
+answer:1,
+topic:"Database and Design"
+},
+
+{
+q:"What should you do if an interviewer asks about a feature you did not implement?",
+options:[
+"Claim that you implemented it",
+"Explain honestly and discuss how you would implement it",
+"Ignore the question",
+"Change the topic immediately"
+],
+answer:1,
+topic:"Project Contribution"
+},
+
+{
+q:"What is the purpose of frontend validation?",
+options:[
+"To improve user input quality",
+"To delete the backend",
+"To stop all database operations",
+"To replace authentication"
+],
+answer:0,
+topic:"Web Development"
+},
+
+{
+q:"Why should a project use version control?",
+options:[
+"To increase monitor brightness",
+"To track changes and collaborate",
+"To remove programming languages",
+"To replace testing"
+],
+answer:1,
+topic:"Software Engineering"
+},
+
+{
+q:"What is the purpose of an authentication system?",
+options:[
+"To verify user identity",
+"To change website colours",
+"To compress images",
+"To increase screen resolution"
+],
+answer:0,
+topic:"Security"
+},
+
+{
+q:"What should you explain when asked about your contribution to a team project?",
+options:[
+"Only your friend's work",
+"Your specific responsibilities and work",
+"Only the project name",
+"Nothing about your work"
+],
+answer:1,
+topic:"Project Contribution"
+},
+
+{
+q:"Why is API integration useful?",
+options:[
+"It connects different software services",
+"It removes all databases",
+"It replaces every programming language",
+"It prevents application testing"
+],
+answer:0,
+topic:"Technology and Integration"
+},
+
+{
+q:"What should you do before deploying a project?",
+options:[
+"Skip all testing",
+"Test important features and check configuration",
+"Delete source code",
+"Disable all security"
+],
+answer:1,
+topic:"Software Engineering"
+},
+
+{
+q:"If your application has a bug, what is the best first step?",
+options:[
+"Delete the entire project",
+"Reproduce the issue and investigate its cause",
+"Ignore the issue",
+"Change unrelated files"
+],
+answer:1,
+topic:"Problem Solving"
+}
+
+],
+
+"HR Interview": [
+
+{
+q:"What is the best way to answer 'Tell me about yourself'?",
+options:[
+"Give a structured introduction about education, skills and goals",
+"Discuss unrelated personal details",
+"Give only your name",
+"Say that you do not know"
+],
+answer:0,
+topic:"Self Introduction"
+},
+
+{
+q:"If you do not know the answer to an interview question, what should you do?",
+options:[
+"Invent an answer",
+"Stay honest and explain what you know",
+"Argue with the interviewer",
+"Remain silent"
+],
+answer:1,
+topic:"Handling Unknown Questions"
+},
+
+{
+q:"What is a professional way to receive negative feedback?",
+options:[
+"Become angry",
+"Ignore the feedback",
+"Listen carefully and identify improvements",
+"Blame another person"
+],
+answer:2,
+topic:"Receiving Feedback"
+},
+
+{
+q:"Why should you research a company before an interview?",
+options:[
+"To understand its work, products and expectations",
+"To memorize random facts only",
+"To avoid answering questions",
+"To compare employee salaries only"
+],
+answer:0,
+topic:"Company Awareness"
+},
+
+{
+q:"What should you do when asked about your weakness?",
+options:[
+"Say that you have no weaknesses",
+"Share a genuine improvement area and how you are working on it",
+"Criticize other people",
+"Refuse to answer"
+],
+answer:1,
+topic:"Self Awareness"
+},
+
+{
+q:"If you disagree with a teammate, what is the best response?",
+options:[
+"Stop communicating",
+"Discuss the issue respectfully using facts",
+"Insult the teammate",
+"Ignore the project"
+],
+answer:1,
+topic:"Teamwork"
+},
+
+{
+q:"What is the most appropriate interview behaviour?",
+options:[
+"Interrupt frequently",
+"Listen carefully and answer clearly",
+"Use your phone",
+"Arrive unprepared"
+],
+answer:1,
+topic:"Professional Communication"
+},
+
+{
+q:"How should you answer a question about your career goals?",
+options:[
+"Give a realistic answer connected to your skills and growth",
+"Say that you have no goals",
+"Only discuss salary",
+"Give an unrelated answer"
+],
+answer:0,
+topic:"Career Goals"
+},
+
+{
+q:"What should you do if you make a mistake during an interview?",
+options:[
+"Blame the interviewer",
+"Correct yourself calmly and continue",
+"Leave immediately",
+"Pretend nothing happened"
+],
+answer:1,
+topic:"Professional Communication"
+},
+
+{
+q:"Why is teamwork important in an organization?",
+options:[
+"It helps people collaborate toward shared goals",
+"It removes individual responsibility",
+"It prevents communication",
+"It eliminates planning"
+],
+answer:0,
+topic:"Teamwork"
+}
+
+]
+
+};
+
+
+/* =========================================
+   SETTINGS AND STATE
+========================================= */
+
+let settings = {};
+
+let currentRound = 0;
+let currentQuestion = 0;
+
+let answers = [];
+let results = [];
+
+let timerInterval = null;
+let timeRemaining = 0;
+let isSubmitting = false;
+
+const ROUND_COUNT = 5;
+const QUESTIONS_PER_ROUND = 5;
+
+const passMarks = {
+    "Service-Based":60,
+    "Product-Based":70,
+    "Startup":65,
+    "Custom":60
+};
+
+
+/* =========================================
+   SCREEN MANAGEMENT
+========================================= */
+
+function showScreen(screenId) {
+
+    document.getElementById("setupScreen").classList.add("hidden");
+
+    document.getElementById("simulationScreen").classList.add("hidden");
+
+    document.getElementById("resultScreen").classList.add("hidden");
+
+    document.getElementById(screenId).classList.remove("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================
+   START SIMULATION
+========================================= */
+
+function startSimulation() {
+
+    settings = {
+        drive:document.getElementById("driveType").value,
+        role:document.getElementById("roleType").value,
+        difficulty:document.getElementById("difficulty").value,
+        minutes:parseInt(document.getElementById("timePerRound").value),
+        passMark:passMarks[document.getElementById("driveType").value]
+    };
+
+    currentRound = 0;
+    currentQuestion = 0;
+
+    answers = [];
+    results = [];
+
+    for(let i=0;i<ROUND_COUNT;i++) {
+        answers.push(
+            new Array(QUESTIONS_PER_ROUND).fill(null)
+        );
+    }
+
+    showScreen("simulationScreen");
+
+    loadRound();
+
+}
+
+
+/* =========================================
+   GET QUESTIONS FOR CURRENT ROUND
+========================================= */
+
+function getCurrentQuestions() {
+
+    const roundName = roundNames[currentRound];
+
+    const bank = questions[roundName];
+
+    let selected = [...bank];
+
+    /*
+       Difficulty changes the qualifying requirement.
+       Product-based and advanced scenarios use a higher
+       qualifying score.
+    */
+
+    if(settings.difficulty==="Beginner") {
+        selected = selected.slice(0,5);
+    }
+
+    if(settings.difficulty==="Intermediate") {
+        selected = selected.slice(0,5);
+    }
+
+    if(settings.difficulty==="Advanced") {
+        selected = selected.slice(5,10);
+    }
+
+    /*
+       Keep five questions per round.
+    */
+
+    return selected.slice(0,QUESTIONS_PER_ROUND);
+
+}
+
+
+/* =========================================
+   LOAD ROUND
+========================================= */
+
+function loadRound() {
+
+    clearInterval(timerInterval);
+
+    isSubmitting = false;
+
+    currentQuestion = 0;
+
+    const roundName = roundNames[currentRound];
+
+    document.getElementById("roundLabel").textContent =
+        "ROUND "+(currentRound+1)+" OF "+ROUND_COUNT;
+
+    document.getElementById("roundTitle").textContent =
+        roundName;
+
+    renderQuestion();
+
+    startTimer();
+
+}
+
+
+/* =========================================
+   RENDER QUESTION
+========================================= */
+
+function renderQuestion() {
+
+    const roundQuestions = getCurrentQuestions();
+
+    const question = roundQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION "+(currentQuestion+1)+" OF "+QUESTIONS_PER_ROUND;
+
+    document.getElementById("questionText").textContent =
+        question.q;
+
+    const optionsContainer =
+        document.getElementById("optionsList");
+
+    optionsContainer.innerHTML = "";
+
+    question.options.forEach((option,index)=>{
+
+        const label = document.createElement("label");
+
+        label.className = "option";
+
+        if(answers[currentRound][currentQuestion]===index) {
+            label.classList.add("selected");
+        }
+
+        const input = document.createElement("input");
+
+        input.type = "radio";
+        input.name = "answer";
+        input.value = index;
+
+        input.checked =
+            answers[currentRound][currentQuestion]===index;
+
+        input.addEventListener("change",()=>{
+
+            answers[currentRound][currentQuestion]=index;
+
+            document.querySelectorAll(".option").forEach(item=>{
+                item.classList.remove("selected");
+            });
+
+            label.classList.add("selected");
+
+        });
+
+        const span = document.createElement("span");
+
+        span.textContent = option;
+
+        label.appendChild(input);
+        label.appendChild(span);
+
+        optionsContainer.appendChild(label);
+
+    });
+
+    document.getElementById("previousButton").disabled =
+        currentQuestion===0;
+
+    document.getElementById("nextButton").textContent =
+        currentQuestion===QUESTIONS_PER_ROUND-1
+        ?"Submit Round"
+        :"Next →";
+
+    const progress =
+        ((currentQuestion+1)/QUESTIONS_PER_ROUND)*100;
+
+    document.getElementById("progressFill").style.width =
+        progress+"%";
+
+}
+
+
+/* =========================================
+   QUESTION NAVIGATION
+========================================= */
+
+function nextQuestion() {
+
+    if(currentQuestion<QUESTIONS_PER_ROUND-1) {
+
+        currentQuestion++;
+
+        renderQuestion();
+
+    } else {
+
+        submitRound(false);
+
+    }
+
+}
+
+
+function previousQuestion() {
+
+    if(currentQuestion>0) {
+
+        currentQuestion--;
+
+        renderQuestion();
+
+    }
+
+}
+
+
+/* =========================================
+   TIMER
+========================================= */
+
+function startTimer() {
+
+    timeRemaining = settings.minutes*60;
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(()=>{
+
+        timeRemaining--;
+
+        updateTimerDisplay();
+
+        if(timeRemaining<=0) {
+
+            clearInterval(timerInterval);
+
+            submitRound(true);
+
+        }
+
+    },1000);
+
+}
+
+
+function updateTimerDisplay() {
+
+    const minutes = Math.floor(timeRemaining/60);
+
+    const seconds = timeRemaining%60;
+
+    const timer = document.getElementById("timer");
+
+    timer.textContent =
+        String(minutes).padStart(2,"0")+":"+
+        String(seconds).padStart(2,"0");
+
+    if(timeRemaining<=60) {
+        timer.classList.add("warning");
+    } else {
+        timer.classList.remove("warning");
+    }
+
+}
+
+
+/* =========================================
+   TOPIC DETECTION
+========================================= */
+
+function getQuestionTopic(roundIndex,question) {
+
+    if(question.topic) {
+        return question.topic;
+    }
+
+    const q=question.q.toLowerCase();
+
+    if(roundIndex===0) {
+
+        if(/percent|profit|loss|increased|decreased/.test(q)) {
+            return "Percentages";
+        }
+
+        if(/average/.test(q)) {
+            return "Averages";
+        }
+
+        if(/train|speed|distance/.test(q)) {
+            return "Speed and Distance";
+        }
+
+        if(/worker|days|work/.test(q)) {
+            return "Time and Work";
+        }
+
+        if(/ratio/.test(q)) {
+            return "Ratio and Proportion";
+        }
+
+        return "Logical Reasoning";
+    }
+
+    if(/java|constructor|static|inherit|overrid|exception|interface|hashmap|collection|class|object/.test(q)) {
+        return "Java and OOP Concepts";
+    }
+
+    if(/stack|queue|array|linked list|lifo|fifo/.test(q)) {
+        return "Data Structures";
+    }
+
+    if(/complexity|algorithm|dijkstra|quicksort|merge sort|dynamic programming|binary search/.test(q)) {
+        return "Algorithms and DSA";
+    }
+
+    if(/sql|database|normalization|join|primary key|window function/.test(q)) {
+        return "SQL and Databases";
+    }
+
+    if(/project|contribution|architecture/.test(q)) {
+        return "Project Explanation";
+    }
+
+    if(/team|feedback|interview|communication/.test(q)) {
+        return "Professional Communication";
+    }
+
+    return "Technical Fundamentals";
+
+}
+
+
+/* =========================================
+   SUBMIT ROUND
+========================================= */
+
+function submitRound(timeExpired) {
+
+    if(isSubmitting) return;
+
+    isSubmitting = true;
+
+    clearInterval(timerInterval);
+
+    const roundName = roundNames[currentRound];
+
+    const roundQuestions = getCurrentQuestions();
+
+    let correct = 0;
+
+    const topicStats = {};
+
+    roundQuestions.forEach((question,index)=>{
+
+        const selected = answers[currentRound][index];
+
+        const isCorrect = selected===question.answer;
+
+        if(isCorrect) {
+            correct++;
+        }
+
+        const topic = getQuestionTopic(currentRound,question);
+
+        if(!topicStats[topic]) {
+            topicStats[topic]={
+                correct:0,
+                total:0
+            };
+        }
+
+        topicStats[topic].total++;
+
+        if(isCorrect) {
+            topicStats[topic].correct++;
+        }
+
+    });
+
+    const percentage =
+        Math.round(correct/roundQuestions.length*100);
+
+    const passed =
+        percentage>=settings.passMark;
+
+    results.push({
+
+        title:roundName,
+
+        correct:correct,
+
+        total:roundQuestions.length,
+
+        percentage:percentage,
+
+        passed:passed,
+
+        timeExpired:timeExpired,
+
+        topicStats:topicStats
+
+    });
+
+    if(passed && currentRound<ROUND_COUNT-1) {
+
+        currentRound++;
+
+        alert(
+            "Congratulations! You cleared "+roundName+
+            " with "+percentage+"%.\n\nProceeding to the next round."
+        );
+
+        loadRound();
+
+    } else {
+
+        showFinalReport();
+
+    }
+
+}
+
+
+/* =========================================
+   TOPIC PERFORMANCE ANALYSIS
+========================================= */
+
+function buildTopicAnalysis() {
+
+    const totals={};
+
+    results.forEach(round=>{
+
+        Object.entries(round.topicStats || {}).forEach(([topic,stat])=>{
+
+            if(!totals[topic]) {
+                totals[topic]={
+                    correct:0,
+                    total:0
+                };
+            }
+
+            totals[topic].correct+=stat.correct;
+            totals[topic].total+=stat.total;
+
+        });
+
+    });
+
+    const entries=Object.entries(totals).map(([topic,stat])=>({
+
+        topic:topic,
+
+        correct:stat.correct,
+
+        total:stat.total,
+
+        percentage:Math.round(stat.correct/stat.total*100)
+
+    })).sort((a,b)=>a.percentage-b.percentage);
+
+    const container=document.getElementById("topicAnalysis");
+
+    container.innerHTML="";
+
+    entries.forEach(item=>{
+
+        const card=document.createElement("div");
+
+        card.className="analysis-item"+
+            (item.percentage<settings.passMark?" weak":"");
+
+        const title=document.createElement("strong");
+
+        title.textContent=item.topic;
+
+        const detail=document.createElement("small");
+
+        detail.textContent=
+            item.correct+" of "+item.total+
+            " correct • "+item.percentage+"%";
+
+        const meter=document.createElement("div");
+
+        meter.className="analysis-meter";
+
+        const fill=document.createElement("span");
+
+        fill.style.width=item.percentage+"%";
+
+        meter.appendChild(fill);
+
+        card.append(title,detail,meter);
+
+        container.appendChild(card);
+
+    });
+
+    return entries;
+
+}
+
+
+/* =========================================
+   ATTEMPT HISTORY
+========================================= */
+
+function saveAndCompareAttempt(overall,cleared,totalCorrect,totalQuestions) {
+
+    const key="pppPlacementDriveHistory";
+
+    let history=[];
+
+    try {
+
+        history=JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+    } catch(error) {
+
+        history=[];
+
+    }
+
+    if(!Array.isArray(history)) {
+        history=[];
+    }
+
+    const previous=history.slice().reverse().find(item=>
+
+        item.drive===settings.drive &&
+        item.role===settings.role &&
+        item.difficulty===settings.difficulty
+
+    );
+
+    const attempt={
+
+        date:new Date().toISOString(),
+
+        drive:settings.drive,
+
+        role:settings.role,
+
+        difficulty:settings.difficulty,
+
+        overall:overall,
+
+        cleared:cleared,
+
+        totalCorrect:totalCorrect,
+
+        totalQuestions:totalQuestions
+
+    };
+
+    history.push(attempt);
+
+    history=history.slice(-30);
+
+    try {
+
+        localStorage.setItem(key,JSON.stringify(history));
+
+    } catch(error) {
+
+        console.warn("Could not save simulator history:",error);
+
+    }
+
+    const box=document.getElementById("attemptComparison");
+
+    if(previous) {
+
+        const difference=overall-previous.overall;
+
+        const direction=
+            difference>0
+            ?"improved"
+            :difference<0
+            ?"decreased"
+            :"stayed the same";
+
+        const sign=difference>0?"+":"";
+
+        box.textContent=
+            "Previous matching attempt: "+previous.overall+
+            "% ("+previous.cleared+"/5 rounds cleared). "+
+            "Current attempt: "+overall+"%. Your overall score "+
+            direction+" by "+sign+difference+" percentage points.";
+
+    } else {
+
+        box.textContent=
+            "This is your first saved attempt for this drive type, role and difficulty. "+
+            "Complete another matching simulation to compare your progress.";
+
+    }
+
+}
+
+
+/* =========================================
+   FINAL REPORT
+========================================= */
+
+function showFinalReport() {
+
+    clearInterval(timerInterval);
+
+    showScreen("resultScreen");
+
+    const totalCorrect=results.reduce(
+        (sum,r)=>sum+r.correct,0
+    );
+
+    const totalQuestions=results.reduce(
+        (sum,r)=>sum+r.total,0
+    );
+
+    const overall=totalQuestions
+        ?Math.round(totalCorrect/totalQuestions*100)
+        :0;
+
+    const cleared=results.filter(r=>r.passed).length;
+
+    const completedAll=
+        results.length===5 && cleared===5;
+
+    document.getElementById("reportDrive").textContent=
+        settings.drive;
+
+    document.getElementById("reportRole").textContent=
+        settings.role;
+
+    document.getElementById("reportDifficulty").textContent=
+        settings.difficulty;
+
+    document.getElementById("reportPassMark").textContent=
+        settings.passMark+"%";
+
+    document.getElementById("overallScore").textContent=
+        overall+"%";
+
+    document.getElementById("roundsCleared").textContent=
+        cleared+"/5";
+
+    document.getElementById("totalCorrect").textContent=
+        totalCorrect+"/"+totalQuestions;
+
+    document.getElementById("resultTitle").textContent=
+        completedAll
+        ?"Congratulations! All Rounds Cleared"
+        :"Simulation Completed";
+
+    document.getElementById("resultSubtitle").textContent=
+        completedAll
+        ?"You successfully cleared all five rounds of this practice drive."
+        :"You completed "+results.length+
+        " of 5 rounds. Review your report to improve.";
+
+    document.getElementById("resultIcon").textContent=
+        completedAll?"✓":"↗";
+
+    buildRoundResults();
+
+    buildFeedback();
+
+    buildRecommendations();
+
+    buildTopicAnalysis();
+
+    saveAndCompareAttempt(
+        overall,
+        cleared,
+        totalCorrect,
+        totalQuestions
+    );
+
+}
+
+
+/* =========================================
+   ROUND RESULTS
+========================================= */
+
+function buildRoundResults() {
+
+    const container=document.getElementById("roundResults");
+
+    container.innerHTML="";
+
+    results.forEach((result,index)=>{
+
+        const row=document.createElement("div");
+
+        row.className="result-row";
+
+        const left=document.createElement("div");
+
+        const title=document.createElement("strong");
+
+        title.textContent=
+            (index+1)+". "+result.title;
+
+        const details=document.createElement("small");
+
+        details.textContent=
+            result.correct+"/"+result.total+
+            " correct answers • "+result.percentage+"%";
+
+        left.appendChild(title);
+
+        left.appendChild(details);
+
+        const badge=document.createElement("span");
+
+        badge.className=
+            "status "+(result.passed?"pass":"fail");
+
+        badge.textContent=
+            result.passed?"CLEARED":"NOT CLEARED";
+
+        row.appendChild(left);
+
+        row.appendChild(badge);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+function addListItem(list,message) {
+
+    const li=document.createElement("li");
+
+    li.textContent=message;
+
+    list.appendChild(li);
+
+}
+
+
+function buildFeedback() {
+
+    const list=document.getElementById("feedbackList");
+
+    list.innerHTML="";
+
+    const correct=results.reduce(
+        (sum,r)=>sum+r.correct,0
+    );
+
+    const total=results.reduce(
+        (sum,r)=>sum+r.total,0
+    );
+
+    const percentage=total
+        ?Math.round(correct/total*100)
+        :0;
+
+    if(percentage>=80) {
+
+        addListItem(
+            list,
+            "Excellent performance. You demonstrated strong overall preparation."
+        );
+
+    } else if(percentage>=60) {
+
+        addListItem(
+            list,
+            "Good effort. Strengthen your weaker areas to improve consistency."
+        );
+
+    } else {
+
+        addListItem(
+            list,
+            "Focus on your fundamentals before attempting another practice drive."
+        );
+
+    }
+
+    results.forEach(result=>{
+
+        if(result.percentage<settings.passMark) {
+
+            addListItem(
+                list,
+                result.title+" needs improvement. Your score was "+
+                result.percentage+"%."
+            );
+
+        }
+
+        if(result.timeExpired) {
+
+            addListItem(
+                list,
+                "Time expired during "+result.title+
+                ". Practise time management."
+            );
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   IMPROVEMENT RECOMMENDATIONS
+========================================= */
+
+function buildRecommendations() {
+
+    const list=document.getElementById("recommendationList");
+
+    list.innerHTML="";
+
+    const recommendations={
+
+        "Online Assessment":
+        "Practise aptitude, percentages, number series and logical reasoning.",
+
+        "Technical Assessment":
+        "Revise technical concepts relevant to "+settings.role+".",
+
+        "Technical Interview":
+        "Practise explaining programming and role-related concepts with examples.",
+
+        "Project Discussion":
+        "Prepare your project architecture, database design, technologies and personal contribution.",
+
+        "HR Interview":
+        "Practise self-introduction, strengths, weaknesses and situational questions."
+
+    };
+
+    results.forEach(result=>{
+
+        if(result.percentage<80) {
+
+            addListItem(
+                list,
+                recommendations[result.title]
+            );
+
+        }
+
+    });
+
+    if(list.children.length===0) {
+
+        addListItem(
+            list,
+            "Continue practising advanced placement scenarios to maintain your performance."
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   RESTART
+========================================= */
+
+function restartSimulation() {
+
+    clearInterval(timerInterval);
+
+    currentRound=0;
+
+    currentQuestion=0;
+
+    answers=[];
+
+    results=[];
+
+    showScreen("setupScreen");
+
+}
+
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            min-height: 100vh;
+            padding: 27px 18px;
+            background: rgba(255,255,255,0.97);
+            border-right: 1px solid #e8eff2;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 20;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            color: #2878A5;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.5;
+            padding: 0 10px 28px;
+        }
+
+        .admin-label {
+            font-size: 10px;
+            color: #9aa9b3;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 0 11px;
+            margin-bottom: 12px;
+        }
+
+        .side-links {
+            display: grid;
+            gap: 6px;
+        }
+
+        .side-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 9px;
+            color: #657986;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .side-links a:hover,
+        .side-links a.active {
+            background: #eaf4f8;
+            color: #2878A5;
+        }
+
+        .side-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 12px;
+            border-radius: 9px;
+            color: #657986;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom a:hover {
+            background: #f0f6f8;
+            color: #2878A5;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 28px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: white;
+            color: #2878A5;
+            font-size: 22px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .topbar h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 26px;
+        }
+
+        .topbar p {
+            color: #82919c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: rgba(255,255,255,0.92);
+            padding: 9px 14px;
+            border-radius: 12px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, #2878A5, #54A99A);
+            font-weight: 800;
+        }
+
+        .admin-profile strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .admin-profile span {
+            font-size: 10px;
+            color: #82919c;
+        }
+
+        /* WELCOME */
+
+        .welcome-banner {
+            padding: 27px 30px;
+            border-radius: 17px;
+            color: white;
+            background:
+                linear-gradient(110deg,
+                    rgba(40,120,165,0.95),
+                    rgba(84,169,154,0.91)
+                ),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85");
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            color: rgba(255,255,255,0.9);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* STAT CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 21px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 5px 20px rgba(37,59,75,0.05);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #eaf4f8;
+            font-size: 18px;
+        }
+
+        .stat-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 26px;
+            color: #2878A5;
+        }
+
+        .stat-card p {
+            color: #82919c;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* PANELS */
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            padding: 23px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 5px 20px rgba(37,59,75,0.05);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 21px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+        }
+
+        .panel-heading span {
+            font-size: 11px;
+            color: #82919c;
+        }
+
+        /* ACTIVITY BARS */
+
+        .activity-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .activity-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .activity-top span:last-child {
+            color: #2878A5;
+        }
+
+        .track {
+            height: 9px;
+            background: #edf2f5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #2878A5, #54A99A);
+        }
+
+        /* QUICK ACTIONS */
+
+        .quick-actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        .action-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px;
+            border: 1px solid #edf1f3;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .action-link:hover {
+            border-color: #b9d8e4;
+            background: #f5fafc;
+        }
+
+        .action-link strong {
+            font-size: 12px;
+        }
+
+        .action-link p {
+            font-size: 10px;
+            color: #82919c;
+            margin-top: 4px;
+        }
+
+        .action-arrow {
+            color: #2878A5;
+            font-size: 18px;
+        }
+
+        /* STUDENT TABLE */
+
+        .table-panel {
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 220px;
+            max-width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dce6eb;
+            border-radius: 8px;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .search-input:focus {
+            border-color: #2878A5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 570px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 13px 10px;
+            border-bottom: 1px solid #eaf0f3;
+            color: #82919c;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #f0f3f5;
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #e9f6f1;
+            color: #327e73;
+            font-weight: 700;
+            font-size: 10px;
+        }
+
+        .status.pending {
+            background: #fff5e7;
+            color: #a87835;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+            color: #82919c;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #82919c;
+            font-size: 11px;
+        }
+
+        @media(max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                position: fixed;
+                left: -270px;
+                transition: left 0.25s ease;
+                box-shadow: 8px 0 25px rgba(37,59,75,0.08);
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main {
+                padding: 20px 15px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .welcome-banner {
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .admin-profile {
+                padding: 7px;
+            }
+
+            .admin-profile strong {
+                font-size: 10px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .panel-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            Placement Preparation Portal
+        </div>
+
+        <div class="admin-label">ADMINISTRATION</div>
+
+        <nav class="side-links">
+
+            <a href="#overview" class="active">
+                <span class="side-icon">▦</span>
+                Dashboard Overview
+            </a>
+
+            <a href="#students">
+                <span class="side-icon">👥</span>
+                Students
+            </a>
+
+            <a href="#analytics">
+                <span class="side-icon">📊</span>
+                Analytics
+            </a>
+
+            <a href="performance.html">
+                <span class="side-icon">📈</span>
+                Performance
+            </a>
+
+            <a href="placement-notifications.html">
+                <span class="side-icon">🔔</span>
+                Notifications
+            </a>
+
+            <a href="contact.html">
+                <span class="side-icon">✉️</span>
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html">← Visit Website</a>
+
+            <a href="login.html">↪ Return to Login</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="overview">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+<script src="./api.js"></script>
+
+
+            <div style="display:flex;align-items:center;gap:12px;">
+
+                <button class="menu-btn" id="menuButton" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p id="currentDate">Platform overview</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-profile">
+
+                <div class="avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Demo Admin Panel</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome-banner">
+
+            <h2>Welcome to the Admin Dashboard 👋</h2>
+
+            <p>
+                Manage the Placement Preparation Portal,
+                monitor platform activity and review student
+                preparation progress.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon">👨‍🎓</span>
+                </div>
+
+                <h3 id="studentCount">248</h3>
+
+                <p>Sample Student Records</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon">📝</span>
+                </div>
+
+                <h3 id="quizCount">1,420</h3>
+
+                <p>Sample Quiz Attempts</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon">📚</span>
+                </div>
+
+                <h3>06</h3>
+
+                <p>Learning Categories</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon">⭐</span>
+                </div>
+
+                <h3>85%</h3>
+
+                <p>Sample Average Score</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS AND ACTIONS -->
+
+        <section class="panel-grid" id="analytics">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>Learning Activity Overview</h2>
+
+                    <span>Illustrative data</span>
+
+                </div>
+
+
+                <div class="activity-list">
+
+                    <div>
+                        <div class="activity-top">
+                            <span>Aptitude Practice</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="track">
+                            <div class="fill" style="width:85%;"></div>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <div class="activity-top">
+                            <span>Reasoning Practice</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="track">
+                            <div class="fill" style="width:72%;"></div>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <div class="activity-top">
+                            <span>Coding Practice</span>
+                            <span>68%</span>
+                        </div>
+                        <div class="track">
+                            <div class="fill" style="width:68%;"></div>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <div class="activity-top">
+                            <span>Interview Preparation</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="track">
+                            <div class="fill" style="width:90%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>Quick Administration</h2>
+                    <span>Quick access</span>
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <a href="placement-notifications.html" class="action-link">
+
+                        <div>
+                            <strong>Manage Notifications</strong>
+                            <p>Create and manage placement updates</p>
+                        </div>
+
+                        <span class="action-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="contact.html" class="action-link">
+
+                        <div>
+                            <strong>Contact Management</strong>
+                            <p>Open the contact page</p>
+                        </div>
+
+                        <span class="action-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="performance.html" class="action-link">
+
+                        <div>
+                            <strong>Performance Reports</strong>
+                            <p>View student performance analytics</p>
+                        </div>
+
+                        <span class="action-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="study-planner.html" class="action-link">
+
+                        <div>
+                            <strong>Study Planner</strong>
+                            <p>View the learning planner</p>
+                        </div>
+
+                        <span class="action-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT RECORDS -->
+
+        <section class="panel table-panel" id="students">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Student Overview</h2>
+                    <span>Sample student records for interface demonstration</span>
+                </div>
+
+                <input
+                    type="search"
+                    class="search-input"
+                    id="studentSearch"
+                    placeholder="Search student..."
+                >
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>EMAIL</th>
+                            <th>COURSE</th>
+                            <th>YEAR</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>rahul@example.com</td>
+                            <td>CSE</td>
+                            <td>3rd Year</td>
+                            <td><span class="status">Active</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Priya Reddy</td>
+                            <td>priya@example.com</td>
+                            <td>IT</td>
+                            <td>3rd Year</td>
+                            <td><span class="status">Active</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Arjun Kumar</td>
+                            <td>arjun@example.com</td>
+                            <td>ECE</td>
+                            <td>4th Year</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Sneha Rao</td>
+                            <td>sneha@example.com</td>
+                            <td>CSE</td>
+                            <td>2nd Year</td>
+                            <td><span class="status">Active</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Vikram Singh</td>
+                            <td>vikram@example.com</td>
+                            <td>EEE</td>
+                            <td>3rd Year</td>
+                            <td><span class="status">Active</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="empty-message" id="emptyMessage" style="display:none;">
+                No matching students found.
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 Placement Preparation Portal | Admin Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Display current date
+
+    document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+
+    // Mobile sidebar
+
+    const sidebar = document.getElementById("sidebar");
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+        sidebar.classList.toggle("show");
+    });
+
+
+    // Student table search
+
+    const studentSearch = document.getElementById("studentSearch");
+
+    const studentRows =
+        document.querySelectorAll("#studentTable tr");
+
+    const emptyMessage =
+        document.getElementById("emptyMessage");
+
+    studentSearch.addEventListener("input", function() {
+
+        const value = this.value.toLowerCase().trim();
+
+        let visibleRows = 0;
+
+        studentRows.forEach(row => {
+
+            const matches =
+                row.textContent.toLowerCase().includes(value);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleRows++;
+            }
+
+        });
+
+        emptyMessage.style.display =
+            visibleRows === 0 ? "block" : "none";
+
+    });
+
+
+    // Close sidebar after selecting a navigation item
+
+    document.querySelectorAll(".side-links a").forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            document.querySelectorAll(".side-links a").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            sidebar.classList.remove("show");
+
+        });
+
+    });
+
+</script>
+
+
+
+</body>
+</html>

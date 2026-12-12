@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Blind Spot Detector | Placement Preparation Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #2878A5;
+    --teal: #54A99A;
+    --gold: #D6AD72;
+    --dark: #253B4B;
+    --muted: #748493;
+    --light: #F7FAFC;
+    --white: #FFFFFF;
+    --border: #E5EDF2;
+    --shadow: 0 12px 35px rgba(37,59,75,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.nav-content {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--blue);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d628a;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--dark);
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* HERO */
+
+.hero {
+    padding: 65px 0 45px;
+    background:
+        linear-gradient(120deg,rgba(247,250,252,.98),rgba(232,243,248,.92));
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #e7f2f8;
+    color: var(--blue);
+    padding: 7px 13px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px,5vw,45px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 650px;
+}
+
+/* MAIN */
+
+main {
+    padding: 35px 0 75px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+
+/* INTRO STATS */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.info-card {
+    background: #f5f9fb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 22px;
+    color: var(--blue);
+}
+
+.info-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: var(--dark);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40,120,165,.09);
+}
+
+/* PROGRESS */
+
+.progress-area {
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #eaf0f3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--blue),var(--teal));
+    border-radius: 20px;
+    transition: .3s;
+}
+
+/* QUESTIONS */
+
+.question-number {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.question-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+.question-category {
+    display: inline-block;
+    background: #eaf4f8;
+    color: var(--blue);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.options {
+    display: grid;
+    gap: 11px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: var(--blue);
+    background: #f7fbfd;
+}
+
+.option.selected {
+    border-color: var(--blue);
+    background: #edf6fa;
+}
+
+.option input {
+    margin-top: 5px;
+    accent-color: var(--blue);
+}
+
+.option span {
+    font-size: 13px;
+}
+
+.question-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* RESULT */
+
+.result-header {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.result-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.result-header h2 {
+    font-size: 27px;
+}
+
+.result-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.score-box {
+    background: linear-gradient(120deg,#e9f4f8,#eaf7f2);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.score-number {
+    color: var(--blue);
+    font-family: 'Manrope', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+}
+
+.score-box p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.result-card {
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.result-card h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.result-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.result-card strong {
+    display: block;
+    color: var(--blue);
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.category-result {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.category-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.category-top strong {
+    font-size: 13px;
+}
+
+.category-top span {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.category-result p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.high {
+    background: #fff0ed;
+    color: #c45c48;
+}
+
+.medium {
+    background: #fff7e8;
+    color: #a77a2c;
+}
+
+.low {
+    background: #eaf7f1;
+    color: #3d9277;
+}
+
+.recommendation {
+    background: #f5f9fb;
+    border-left: 4px solid var(--teal);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.recommendation h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.recommendation p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* HISTORY */
+
+.history-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.history-item strong {
+    font-size: 13px;
+}
+
+.history-item span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    background: #203746;
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+}
+
+footer p {
+    color: #bdcbd4;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    .nav-links {
+        display: none;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-controls {
+        flex-direction: column;
+    }
+
+    .question-controls button {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="ai-placement-mentor.html">AI Mentor</a>
+        </div>
+
+        <a href="index.html" class="btn btn-outline">← Back</a>
+
+    </div>
+</nav>
+
+<header class="hero">
+<script src="./api.js"></script>
+
+    <div class="container hero-content">
+
+        <span class="eyebrow">SMART PREPARATION ANALYSIS</span>
+
+        <h1>
+            Discover Your <span>Blind Spots.</span>
+        </h1>
+
+        <p>
+            You may know what you practise, but do you know what you are
+            ignoring? Evaluate your preparation habits and discover
+            areas that need more attention.
+        </p>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="panel" id="introPanel">
+
+        <h2>Find What You Are Missing</h2>
+
+        <p class="panel-description">
+            Answer honestly. This assessment examines your preparation
+            habits, confidence and practice consistency.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <strong>18</strong>
+                <span>Assessment Questions</span>
+            </div>
+
+            <div class="info-card">
+                <strong>6</strong>
+                <span>Preparation Areas</span>
+            </div>
+
+            <div class="info-card">
+                <strong>5–8 min</strong>
+                <span>Estimated Time</span>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="studentName">Your Name</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+                maxlength="50"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="targetRole">Your Target Role</label>
+            <select id="targetRole">
+                <option value="">Select your target role</option>
+                <option>Software Developer</option>
+                <option>Java Developer</option>
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Data Analyst</option>
+                <option>Full Stack Developer</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary" id="startBtn">
+            Start Assessment →
+        </button>
+
+    </section>
+
+
+    <!-- ASSESSMENT -->
+
+    <section class="panel hidden" id="quizPanel">
+
+        <div class="progress-area">
+
+            <div class="progress-info">
+                <span id="progressText">Question 1 of 18</span>
+                <span id="progressPercent">6%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </div>
+
+        <div class="question-number" id="questionNumber">
+            QUESTION 01
+        </div>
+
+        <h2 class="question-title" id="questionTitle"></h2>
+
+        <span class="question-category" id="questionCategory"></span>
+
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="question-controls">
+
+            <button class="btn btn-outline" id="previousBtn">
+                ← Previous
+            </button>
+
+            <button class="btn btn-primary" id="nextBtn">
+                Next Question →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <section class="panel hidden" id="resultPanel">
+
+        <div class="result-header">
+            <div class="result-icon">🔍</div>
+            <h2>Your Blind Spot Report</h2>
+            <p id="resultSubtitle"></p>
+        </div>
+
+        <div class="score-box">
+
+            <div class="score-number" id="overallScore">0%</div>
+
+            <p>Overall Preparation Coverage</p>
+
+            <p id="overallMessage"></p>
+
+        </div>
+
+        <h2>Preparation Area Analysis</h2>
+
+        <p class="panel-description">
+            Lower coverage indicates that an area may need more attention.
+        </p>
+
+        <div id="categoryResults"></div>
+
+        <h2 style="margin-top:30px;">Your Biggest Blind Spots</h2>
+
+        <div id="blindSpotResults"></div>
+
+        <h2 style="margin-top:30px;">Recommended Action Plan</h2>
+
+        <div id="recommendations"></div>
+
+        <div class="action-row">
+
+            <button class="btn btn-primary" id="downloadBtn">
+                Download Report
+            </button>
+
+            <button class="btn btn-outline" id="printBtn">
+                Print Report
+            </button>
+
+            <button class="btn btn-outline" id="restartBtn">
+                Retake Assessment
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section class="panel" id="historyPanel">
+
+        <h2>Previous Assessments</h2>
+
+        <p class="panel-description">
+            Review your previous Blind Spot Detector results on this browser.
+        </p>
+
+        <div id="historyList">
+            <p style="font-size:13px;color:#748493;">
+                No previous assessments found.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Placement Preparation Portal. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<script>
+
+/* =========================================
+   BLIND SPOT DETECTOR
+   RULE-BASED ASSESSMENT
+========================================= */
+
+const STORAGE_KEY = "pppBlindSpotHistory";
+
+const categories = [
+    "Aptitude",
+    "Reasoning",
+    "Coding",
+    "Technical Knowledge",
+    "Communication",
+    "Interview Preparation"
+];
+
+
+/* =========================================
+   QUESTION BANK
+
+   Options use coverage values:
+   0 = Major preparation gap
+   1 = Some preparation
+   2 = Good preparation
+   3 = Strong preparation
+========================================= */
+
+const questions = [
+
+    {
+        category: "Aptitude",
+        question: "How regularly do you practise quantitative aptitude?",
+        options: [
+            { text: "I rarely practise it.", value: 0 },
+            { text: "Only before tests or exams.", value: 1 },
+            { text: "Two or three times a week.", value: 2 },
+            { text: "Almost every day.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Aptitude",
+        question: "How comfortable are you with percentages, ratios and time-based problems?",
+        options: [
+            { text: "I struggle with most of these topics.", value: 0 },
+            { text: "I understand a few basic concepts.", value: 1 },
+            { text: "I can solve most standard problems.", value: 2 },
+            { text: "I can solve them accurately under time limits.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Aptitude",
+        question: "Do you practise aptitude questions with a time limit?",
+        options: [
+            { text: "Never.", value: 0 },
+            { text: "Very rarely.", value: 1 },
+            { text: "Sometimes.", value: 2 },
+            { text: "Regularly.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Reasoning",
+        question: "How often do you practise logical reasoning questions?",
+        options: [
+            { text: "I do not practise them.", value: 0 },
+            { text: "Only when an assessment is approaching.", value: 1 },
+            { text: "A few times every week.", value: 2 },
+            { text: "I practise them consistently.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Reasoning",
+        question: "How comfortable are you with puzzles, series and analytical problems?",
+        options: [
+            { text: "I find them very difficult.", value: 0 },
+            { text: "I can solve simple questions only.", value: 1 },
+            { text: "I can solve most common questions.", value: 2 },
+            { text: "I can solve different problem types confidently.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Reasoning",
+        question: "When you get a reasoning question wrong, what do you do?",
+        options: [
+            { text: "I usually move on without reviewing it.", value: 0 },
+            { text: "I check the answer only.", value: 1 },
+            { text: "I understand the solution.", value: 2 },
+            { text: "I understand it and practise similar questions.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Coding",
+        question: "How frequently do you write code without copying a solution?",
+        options: [
+            { text: "Almost never.", value: 0 },
+            { text: "Only for college assignments.", value: 1 },
+            { text: "Several times a week.", value: 2 },
+            { text: "Almost every day.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Coding",
+        question: "How comfortable are you with arrays, strings, loops and functions?",
+        options: [
+            { text: "I struggle to implement them.", value: 0 },
+            { text: "I know the basics but need help.", value: 1 },
+            { text: "I can solve common problems.", value: 2 },
+            { text: "I can independently solve different problems.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Coding",
+        question: "Do you practise data structures and algorithms?",
+        options: [
+            { text: "I have not started.", value: 0 },
+            { text: "I know a few basic concepts.", value: 1 },
+            { text: "I practise selected topics.", value: 2 },
+            { text: "I follow a consistent DSA practice routine.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Technical Knowledge",
+        question: "How well can you explain OOP concepts with examples?",
+        options: [
+            { text: "I cannot explain the concepts clearly.", value: 0 },
+            { text: "I remember definitions only.", value: 1 },
+            { text: "I can explain concepts with examples.", value: 2 },
+            { text: "I can explain and apply them in code.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Technical Knowledge",
+        question: "How comfortable are you with DBMS and SQL?",
+        options: [
+            { text: "I have very little understanding.", value: 0 },
+            { text: "I know basic definitions.", value: 1 },
+            { text: "I can write common SQL queries.", value: 2 },
+            { text: "I can solve practical database problems.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Technical Knowledge",
+        question: "Can you explain your core CS subjects such as OS and Computer Networks?",
+        options: [
+            { text: "I struggle to explain most topics.", value: 0 },
+            { text: "I remember only a few definitions.", value: 1 },
+            { text: "I can explain important topics.", value: 2 },
+            { text: "I can explain concepts and practical examples.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Communication",
+        question: "How confidently can you explain a technical concept to another person?",
+        options: [
+            { text: "I find it difficult to explain.", value: 0 },
+            { text: "I can explain only with considerable help.", value: 1 },
+            { text: "I can explain most familiar concepts.", value: 2 },
+            { text: "I can explain clearly and confidently.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Communication",
+        question: "How comfortable are you speaking in English during an interview?",
+        options: [
+            { text: "I avoid speaking whenever possible.", value: 0 },
+            { text: "I can speak only short sentences.", value: 1 },
+            { text: "I can communicate most of my ideas.", value: 2 },
+            { text: "I can communicate clearly and confidently.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Communication",
+        question: "How regularly do you practise explaining your answers aloud?",
+        options: [
+            { text: "Never.", value: 0 },
+            { text: "Only before interviews.", value: 1 },
+            { text: "Sometimes.", value: 2 },
+            { text: "Regularly.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Interview Preparation",
+        question: "Have you prepared a clear self-introduction?",
+        options: [
+            { text: "No, I have not prepared one.", value: 0 },
+            { text: "I have a rough idea.", value: 1 },
+            { text: "I have prepared and practised it.", value: 2 },
+            { text: "I can deliver it naturally and confidently.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Interview Preparation",
+        question: "How prepared are you to explain your academic projects?",
+        options: [
+            { text: "I cannot explain my project properly.", value: 0 },
+            { text: "I can explain only the basic idea.", value: 1 },
+            { text: "I can explain the technologies and workflow.", value: 2 },
+            { text: "I can explain design decisions, challenges and my contribution.", value: 3 }
+        ]
+    },
+
+    {
+        category: "Interview Preparation",
+        question: "How often do you participate in mock interviews?",
+        options: [
+            { text: "Never.", value: 0 },
+            { text: "Only once or twice.", value: 1 },
+            { text: "Occasionally.", value: 2 },
+            { text: "Regularly.", value: 3 }
+        ]
+    }
+
+];
+
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+let student = {
+    name: "",
+    role: ""
+};
+
+let latestReport = null;
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const introPanel = document.getElementById("introPanel");
+const quizPanel = document.getElementById("quizPanel");
+const resultPanel = document.getElementById("resultPanel");
+
+const startBtn = document.getElementById("startBtn");
+const previousBtn = document.getElementById("previousBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+const questionTitle = document.getElementById("questionTitle");
+const questionCategory = document.getElementById("questionCategory");
+const questionNumber = document.getElementById("questionNumber");
+const optionsContainer = document.getElementById("optionsContainer");
+
+const progressText = document.getElementById("progressText");
+const progressPercent = document.getElementById("progressPercent");
+const progressFill = document.getElementById("progressFill");
+
+
+/* =========================================
+   START ASSESSMENT
+========================================= */
+
+startBtn.addEventListener("click", function () {
+
+    const name = document.getElementById("studentName").value.trim();
+    const role = document.getElementById("targetRole").value;
+
+    if (!name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (!role) {
+        alert("Please select your target role.");
+        return;
+    }
+
+    student.name = name;
+    student.role = role;
+
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+
+    introPanel.classList.add("hidden");
+    resultPanel.classList.add("hidden");
+    quizPanel.classList.remove("hidden");
+
+    renderQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================================
+   DISPLAY QUESTION
+========================================= */
+
+function renderQuestion() {
+
+    const question = questions[currentQuestion];
+
+    const progress = Math.round(
+        ((currentQuestion + 1) / questions.length) * 100
+    );
+
+    progressText.textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    progressPercent.textContent = progress + "%";
+
+    progressFill.style.width = progress + "%";
+
+    questionNumber.textContent =
+        `QUESTION ${String(currentQuestion + 1).padStart(2,"0")}`;
+
+    questionTitle.textContent = question.question;
+
+    questionCategory.textContent = question.category;
+
+    optionsContainer.innerHTML = "";
+
+    question.options.forEach((option,index) => {
+
+        const label = document.createElement("label");
+
+        label.className = "option";
+
+        if (answers[currentQuestion] === index) {
+            label.classList.add("selected");
+        }
+
+        const radio = document.createElement("input");
+
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        radio.checked = answers[currentQuestion] === index;
+
+        const text = document.createElement("span");
+
+        text.textContent = option.text;
+
+        label.appendChild(radio);
+        label.appendChild(text);
+
+        label.addEventListener("click", function () {
+
+            answers[currentQuestion] = index;
+
+            document.querySelectorAll(".option").forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            label.classList.add("selected");
+
+            radio.checked = true;
+
+        });
+
+        optionsContainer.appendChild(label);
+
+    });
+
+    previousBtn.disabled = currentQuestion === 0;
+
+    if (currentQuestion === questions.length - 1) {
+        nextBtn.textContent = "Generate My Report →";
+    } else {
+        nextBtn.textContent = "Next Question →";
+    }
+
+}
+
+
+/* =========================================
+   NEXT QUESTION
+========================================= */
+
+nextBtn.addEventListener("click", function () {
+
+    if (answers[currentQuestion] === null) {
+        alert("Please select an answer before continuing.");
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        renderQuestion();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        generateReport();
+
+    }
+
+});
+
+
+/* =========================================
+   PREVIOUS QUESTION
+========================================= */
+
+previousBtn.addEventListener("click", function () {
+
+    if (currentQuestion > 0) {
+
+        currentQuestion--;
+
+        renderQuestion();
+
+    }
+
+});
+
+
+/* =========================================
+   ANALYZE CATEGORY SCORES
+========================================= */
+
+function analyzeCategories() {
+
+    const results = {};
+
+    categories.forEach(category => {
+
+        const categoryQuestions = questions
+            .map((question,index) => ({
+                question,
+                index
+            }))
+            .filter(item => item.question.category === category);
+
+        let total = 0;
+
+        categoryQuestions.forEach(item => {
+
+            const selectedIndex = answers[item.index];
+
+            const selectedValue =
+                questions[item.index].options[selectedIndex].value;
+
+            total += selectedValue;
+
+        });
+
+        const maximum = categoryQuestions.length * 3;
+
+        const percentage = Math.round(
+            (total / maximum) * 100
+        );
+
+        results[category] = {
+            score: percentage,
+            totalQuestions: categoryQuestions.length
+        };
+
+    });
+
+    return results;
+
+}
+
+
+/* =========================================
+   RISK CLASSIFICATION
+========================================= */
+
+function getRisk(score) {
+
+    if (score < 40) {
+        return {
+            label: "High Attention Needed",
+            className: "high"
+        };
+    }
+
+    if (score < 70) {
+        return {
+            label: "Needs Improvement",
+            className: "medium"
+        };
+    }
+
+    return {
+        label: "Good Coverage",
+        className: "low"
+    };
+
+}
+
+
+/* =========================================
+   RECOMMENDATION BANK
+========================================= */
+
+const recommendations = {
+
+    "Aptitude": {
+        title: "Build an Aptitude Practice Routine",
+        text: "Start with percentages, ratios, averages, profit and loss, time and work. Solve a small timed practice set regularly."
+    },
+
+    "Reasoning": {
+        title: "Strengthen Logical Reasoning",
+        text: "Practise number series, puzzles, directions, blood relations and analytical reasoning. Review incorrect answers."
+    },
+
+    "Coding": {
+        title: "Improve Independent Coding",
+        text: "Practise arrays, strings, loops, functions and basic DSA. Write solutions yourself before checking explanations."
+    },
+
+    "Technical Knowledge": {
+        title: "Revise Core Computer Science",
+        text: "Revise OOP, DBMS, SQL, operating systems and computer networks. Explain every concept with a simple example."
+    },
+
+    "Communication": {
+        title: "Practise Clear Communication",
+        text: "Explain one technical topic aloud every day. Practise short introductions and structured answers."
+    },
+
+    "Interview Preparation": {
+        title: "Prepare for Real Interviews",
+        text: "Practise self-introduction, project explanation, technical questions and mock interviews. Prepare examples of your own work."
+    }
+
+};
+
+
+/* =========================================
+   GENERATE REPORT
+========================================= */
+
+function generateReport() {
+
+    const results = analyzeCategories();
+
+    const scores = categories.map(category => {
+        return results[category].score;
+    });
+
+    const overall = Math.round(
+        scores.reduce((sum,value) => sum + value,0) / scores.length
+    );
+
+    const sorted = categories
+        .map(category => ({
+            category,
+            score: results[category].score
+        }))
+        .sort((a,b) => a.score - b.score);
+
+    const blindSpots = sorted.filter(item => item.score < 70);
+
+    let overallMessage = "";
+
+    if (overall < 40) {
+        overallMessage =
+            "Your preparation has several areas that need focused attention. Start with the weakest areas.";
+    } else if (overall < 70) {
+        overallMessage =
+            "You have a foundation, but some important preparation areas need more consistency.";
+    } else {
+        overallMessage =
+            "Your reported preparation coverage is encouraging. Continue practising and validate your skills through timed assessments.";
+    }
+
+    const report = {
+        id: Date.now(),
+        name: student.name,
+        role: student.role,
+        date: new Date().toLocaleString(),
+        overall,
+        overallMessage,
+        categories: results,
+        blindSpots: blindSpots
+    };
+
+    latestReport = report;
+
+    saveReport(report);
+
+    displayReport(report);
+
+}
+
+
+/* =========================================
+   DISPLAY REPORT
+========================================= */
+
+function displayReport(report) {
+
+    quizPanel.classList.add("hidden");
+    introPanel.classList.add("hidden");
+    resultPanel.classList.remove("hidden");
+
+    document.getElementById("resultSubtitle").textContent =
+        `${report.name} | Target Role: ${report.role}`;
+
+    document.getElementById("overallScore").textContent =
+        report.overall + "%";
+
+    document.getElementById("overallMessage").textContent =
+        report.overallMessage;
+
+    const categoryContainer =
+        document.getElementById("categoryResults");
+
+    categoryContainer.innerHTML = "";
+
+    categories.forEach(category => {
+
+        const score = report.categories[category].score;
+
+        const risk = getRisk(score);
+
+        const card = document.createElement("div");
+
+        card.className = "category-result";
+
+        const top = document.createElement("div");
+
+        top.className = "category-top";
+
+        const name = document.createElement("strong");
+
+        name.textContent = category;
+
+        const percentage = document.createElement("span");
+
+        percentage.textContent = score + "%";
+
+        top.appendChild(name);
+        top.appendChild(percentage);
+
+        const track = document.createElement("div");
+
+        track.className = "progress-track";
+
+        const fill = document.createElement("div");
+
+        fill.className = "progress-fill";
+        fill.style.width = score + "%";
+
+        track.appendChild(fill);
+
+        const badge = document.createElement("span");
+
+        badge.className = `risk-badge ${risk.className}`;
+        badge.textContent = risk.label;
+
+        const description = document.createElement("p");
+
+        description.textContent = score < 40
+            ? "This area may be a significant preparation gap."
+            : score < 70
+                ? "Give this area more regular practice."
+                : "Your answers indicate good preparation coverage.";
+
+        card.appendChild(top);
+        card.appendChild(track);
+        card.appendChild(badge);
+        card.appendChild(description);
+
+        categoryContainer.appendChild(card);
+
+    });
+
+
+    /* BLIND SPOTS */
+
+    const blindSpotContainer =
+        document.getElementById("blindSpotResults");
+
+    blindSpotContainer.innerHTML = "";
+
+    if (report.blindSpots.length === 0) {
+
+        const message = document.createElement("div");
+
+        message.className = "recommendation";
+
+        message.textContent =
+            "No major blind spots were identified by this assessment. Continue practising and test your skills regularly.";
+
+        blindSpotContainer.appendChild(message);
+
+    } else {
+
+        report.blindSpots.forEach((item,index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "result-card";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                `${index + 1}. ${item.category}`;
+
+            const score = document.createElement("strong");
+
+            score.textContent = item.score + "%";
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                recommendations[item.category].text;
+
+            card.appendChild(heading);
+            card.appendChild(score);
+            card.appendChild(description);
+
+            blindSpotContainer.appendChild(card);
+
+        });
+
+    }
+
+
+    /* ACTION PLAN */
+
+    const recommendationContainer =
+        document.getElementById("recommendations");
+
+    recommendationContainer.innerHTML = "";
+
+    const priorities = report.blindSpots.length
+        ? report.blindSpots
+        : report.categories
+            ? categories.map(category => ({
+                category,
+                score: report.categories[category].score
+            })).sort((a,b) => a.score - b.score).slice(0,3)
+        : [];
+
+    priorities.forEach((item,index) => {
+
+        const data = recommendations[item.category];
+
+        const box = document.createElement("div");
+
+        box.className = "recommendation";
+
+        const heading = document.createElement("h4");
+
+        heading.textContent =
+            `Priority ${index + 1}: ${data.title}`;
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = data.text;
+
+        box.appendChild(heading);
+        box.appendChild(paragraph);
+
+        recommendationContainer.appendChild(box);
+
+    });
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================
+   SAVE REPORT
+========================================= */
+
+function saveReport(report) {
+
+    let history = getHistory();
+
+    history.unshift(report);
+
+    history = history.slice(0,20);
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(history)
+    );
+
+    renderHistory();
+
+}
+
+
+/* =========================================
+   READ HISTORY
+========================================= */
+
+function getHistory() {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+/* =========================================
+   DISPLAY HISTORY
+========================================= */
+
+function renderHistory() {
+
+    const container =
+        document.getElementById("historyList");
+
+    const history = getHistory();
+
+    container.innerHTML = "";
+
+    if (history.length === 0) {
+
+        container.textContent =
+            "No previous assessments found.";
+
+        return;
+
+    }
+
+    history.forEach(report => {
+
+        const item = document.createElement("div");
+
+        item.className = "history-item";
+
+        const left = document.createElement("div");
+
+        const name = document.createElement("strong");
+
+        name.textContent = report.name;
+
+        const date = document.createElement("div");
+
+        date.innerHTML = "";
+
+        date.textContent = report.date;
+
+        left.appendChild(name);
+        left.appendChild(document.createElement("br"));
+        left.appendChild(date);
+
+        const right = document.createElement("div");
+
+        const score = document.createElement("strong");
+
+        score.textContent =
+            `Coverage: ${report.overall}%`;
+
+        const view = document.createElement("button");
+
+        view.className = "btn btn-outline";
+        view.style.marginLeft = "12px";
+        view.textContent = "View Report";
+
+        view.addEventListener("click", function () {
+
+            latestReport = report;
+
+            introPanel.classList.add("hidden");
+            quizPanel.classList.add("hidden");
+
+            displayReport(report);
+
+        });
+
+        right.appendChild(score);
+        right.appendChild(view);
+
+        item.appendChild(left);
+        item.appendChild(right);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================================
+   DOWNLOAD REPORT
+========================================= */
+
+document.getElementById("downloadBtn")
+.addEventListener("click", function () {
+
+    if (!latestReport) return;
+
+    let content = "";
+
+    content += "PLACEMENT PREPARATION PORTAL\n";
+    content += "BLIND SPOT DETECTOR REPORT\n";
+    content += "====================================\n\n";
+
+    content += `Student: ${latestReport.name}\n`;
+    content += `Target Role: ${latestReport.role}\n`;
+    content += `Date: ${latestReport.date}\n`;
+
+    content += `Overall Coverage: ${latestReport.overall}%\n\n`;
+
+    content += "CATEGORY ANALYSIS\n";
+    content += "------------------------------------\n";
+
+    categories.forEach(category => {
+
+        const score =
+            latestReport.categories[category].score;
+
+        content += `${category}: ${score}%\n`;
+
+    });
+
+    content += "\nIDENTIFIED BLIND SPOTS\n";
+    content += "------------------------------------\n";
+
+    if (latestReport.blindSpots.length === 0) {
+
+        content += "No major blind spots identified.\n";
+
+    } else {
+
+        latestReport.blindSpots.forEach(item => {
+
+            content += `${item.category}: ${item.score}%\n`;
+
+            content +=
+                recommendations[item.category].text + "\n\n";
+
+        });
+
+    }
+
+    content += "\nIMPORTANT NOTE\n";
+    content += "This is a self-reported, rule-based assessment.\n";
+    content += "It is not an objective test of actual skill or an AI evaluation.\n";
+
+    const blob = new Blob(
+        [content],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "Blind-Spot-Report.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+});
+
+
+/* =========================================
+   PRINT REPORT
+========================================= */
+
+document.getElementById("printBtn")
+.addEventListener("click", function () {
+
+    window.print();
+
+});
+
+
+/* =========================================
+   RETAKE ASSESSMENT
+========================================= */
+
+document.getElementById("restartBtn")
+.addEventListener("click", function () {
+
+    currentQuestion = 0;
+
+    answers = new Array(questions.length).fill(null);
+
+    latestReport = null;
+
+    document.getElementById("studentName").value =
+        student.name;
+
+    document.getElementById("targetRole").value =
+        student.role;
+
+    resultPanel.classList.add("hidden");
+    quizPanel.classList.add("hidden");
+    introPanel.classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+renderHistory();
+
+</script>
+
+
+
+</body>
+</html>

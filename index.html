@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Preparation Portal | Your Career Starts Here</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #2878A5;
+            --teal: #54A99A;
+            --gold: #D6AD72;
+            --dark: #253B4B;
+            --muted: #748493;
+            --light: #F7FAFC;
+            --white: #FFFFFF;
+            --border: #E5EDF2;
+            --shadow: 0 12px 35px rgba(37,59,75,.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1160px, 92%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--blue);
+            line-height: 1.3;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d628a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            background: white;
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 27px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 0 95px;
+            background:
+                linear-gradient(110deg, rgba(247,250,252,.98), rgba(232,243,248,.87)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--blue);
+            background: #e7f2f8;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(36px, 5vw, 57px);
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 570px;
+            margin-bottom: 29px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 15px 19px;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .floating-card.one {
+            bottom: 25px;
+            left: -28px;
+        }
+
+        .floating-card.two {
+            top: 25px;
+            right: -20px;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: var(--blue);
+            font-size: 19px;
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 22px 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            text-align: center;
+            gap: 15px;
+        }
+
+        .trust-item strong {
+            display: block;
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            color: var(--blue);
+        }
+
+        .trust-item span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* SECTION COMMON */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 42px;
+        }
+
+        .section-heading span {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(26px, 4vw, 36px);
+            margin: 9px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* QUICK ACCESS */
+
+        .quick-access {
+            background: white;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .quick-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg,#ffffff,#edf6fa);
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            transition: .3s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: #b8d5e5;
+        }
+
+        .quick-icon {
+            min-width: 70px;
+            height: 70px;
+            border-radius: 17px;
+            background: #e4f1f7;
+            display: grid;
+            place-items: center;
+            font-size: 33px;
+        }
+
+        .quick-card.dashboard .quick-icon {
+            background: #e4f5ef;
+        }
+
+        .quick-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .quick-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .quick-link {
+            font-size: 13px;
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        /* FEATURE CARDS */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            transition: .3s;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: #b8d5e5;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #eaf4f8;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .feature-card .arrow {
+            display: block;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 15px;
+        }
+
+        .category-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            margin: 35px 0 18px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .about-content h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            line-height: 1.3;
+            margin-bottom: 17px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .about-points {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .about-points li {
+            margin: 12px 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .about-points li::before {
+            content: "✓";
+            color: var(--teal);
+            font-weight: 800;
+            margin-right: 10px;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e8f3f8;
+            color: var(--blue);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            margin: 0 auto 15px;
+        }
+
+        .step-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(120deg,#245f80,#2878a5);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .cta h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 33px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            opacity: .85;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--blue);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #203746;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 35px;
+        }
+
+        footer h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #bdcbd4;
+            font-size: 13px;
+            max-width: 360px;
+        }
+
+        footer a {
+            display: block;
+            color: #bdcbd4;
+            font-size: 13px;
+            margin: 9px 0;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #bdcbd4;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: .6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 900px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero-grid {
+                gap: 30px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width: 720px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 0 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            .nav-actions {
+                display: none;
+                width: 100%;
+                padding-bottom: 15px;
+            }
+
+            .nav-actions.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image img {
+                height: 270px;
+            }
+
+            .floating-card.one {
+                left: 5px;
+            }
+
+            .floating-card.two {
+                right: 5px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(2,1fr);
+                row-gap: 22px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-card {
+                padding: 20px;
+                gap: 13px;
+            }
+
+            .quick-icon {
+                min-width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+
+            .quick-card h3 {
+                font-size: 16px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#quick-access">Quick Access</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-actions" id="navActions">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn btn-primary">Get Started</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+            <span class="eyebrow">YOUR CAREER DEVELOPMENT PARTNER</span>
+
+            <h1>
+                Prepare Today.<br>
+                <span>Succeed Tomorrow.</span>
+            </h1>
+
+            <p class="hero-description">
+                Build your skills, practise coding, improve your interview
+                confidence and prepare for your dream career with the
+                Placement Preparation Portal.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">
+                    Start Preparing →
+                </a>
+
+                <a href="#features" class="btn btn-outline">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+                alt="Students working together"
+            >
+
+            <div class="floating-card one">
+                <strong>🎯</strong>
+                Structured Preparation
+            </div>
+
+            <div class="floating-card two">
+                <strong>🤖</strong>
+                AI-Powered Learning
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+
+<section class="trust-strip">
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <strong>📚</strong>
+            <span>Structured Learning</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>💻</strong>
+            <span>Practical Coding</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>🤖</strong>
+            <span>AI Assistance</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>🚀</strong>
+            <span>Career Preparation</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- QUICK ACCESS -->
+
+<section class="section quick-access" id="quick-access">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>QUICK ACCESS</span>
+            <h2>Your Important Shortcuts</h2>
+            <p>Access your personal learning space and AI assistant directly.</p>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="ai-placement-mentor.html" class="quick-card">
+                <div class="quick-icon">🤖</div>
+
+                <div>
+                    <h3>AI Placement Mentor</h3>
+                    <p>Ask questions, upload images, understand concepts,
+                       solve coding problems and get learning assistance.</p>
+                    <span class="quick-link">Open AI Mentor →</span>
+                </div>
+            </a>
+
+            <a href="dashboard.html" class="quick-card dashboard">
+                <div class="quick-icon">📊</div>
+
+                <div>
+                    <h3>Student Dashboard</h3>
+                    <p>Access your profile, learning activities, preparation
+                       progress and important student tools.</p>
+                    <span class="quick-link">Open Dashboard →</span>
+                </div>
+            </a>
+
+            <a href="placement-drive-simulator.html" class="quick-card">
+                <div class="quick-icon">🎯</div>
+
+                <div>
+                    <h3>Placement Drive Reality Simulator</h3>
+                    <p>Experience timed placement rounds, test your skills
+                       and review your performance with a practice report.</p>
+                    <span class="quick-link">Start Drive Simulation →</span>
+                </div>
+            </a>
+
+            <!-- NEW: AI LIVE INTERVIEW ARENA -->
+
+            <a href="ai-live-interview.html" class="quick-card">
+                <div class="quick-icon">🎙️</div>
+
+                <div>
+                    <h3>AI Live Interview Arena</h3>
+                    <p>Practise real-time interviews using your microphone
+                       and camera with an AI interviewer.</p>
+                    <span class="quick-link">Start Live Interview →</span>
+                </div>
+            </a>
+
+            <!-- NEW: AI RESUME ANALYZER -->
+
+            <a href="ai-resume-analyzer.html" class="quick-card">
+                <div class="quick-icon">📄</div>
+
+                <div>
+                    <h3>AI Resume Analyzer</h3>
+                    <p>Check ATS compatibility, identify skill gaps and
+                       receive personalized resume improvement suggestions.</p>
+                    <span class="quick-link">Analyze My Resume →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>EXPLORE THE PORTAL</span>
+            <h2>Everything You Need in One Place</h2>
+            <p>Explore the tools and resources available to support your placement journey.</p>
+        </div>
+
+
+        <h3 class="category-title">📘 Core Placement Preparation</h3>
+
+        <div class="feature-grid">
+
+            <a href="aptitude.html" class="feature-card">
+                <div class="feature-icon">🧮</div>
+                <h3>Aptitude Practice</h3>
+                <p>Improve quantitative aptitude and problem-solving skills.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="reasoning.html" class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Logical Reasoning</h3>
+                <p>Develop analytical thinking and logical reasoning.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="coding.html" class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Coding Practice</h3>
+                <p>Practise programming problems and coding concepts.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="interview.html" class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3>Interview Preparation</h3>
+                <p>Prepare for common placement interview questions.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="technical-interview.html" class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Technical Interview</h3>
+                <p>Practise technical concepts and interview questions.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="hr-questions.html" class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>HR Questions</h3>
+                <p>Prepare answers for common HR interview questions.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">🤖 AI-Powered Learning & Practice</h3>
+
+        <div class="feature-grid">
+
+            <a href="ai-placement-mentor.html" class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Placement Mentor</h3>
+                <p>Get AI-powered explanations and assistance, including image analysis.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="mock-interview.html" class="feature-card">
+                <div class="feature-icon">🎙️</div>
+                <h3>Mock Interview</h3>
+                <p>Practise interview situations and improve your confidence.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="star-answer-builder.html" class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>STAR Answer Builder</h3>
+                <p>Structure interview answers using the STAR method.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="communication-assessment.html" class="feature-card">
+                <div class="feature-icon">🗣️</div>
+                <h3>Communication Assessment</h3>
+                <p>Practise and evaluate communication skills.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="ai-live-interview.html" class="feature-card">
+                <div class="feature-icon">🎙️</div>
+                <h3>AI Live Interview Arena</h3>
+                <p>Experience real-time AI interview practice using your microphone and camera.</p>
+                <span class="arrow">Start Interview →</span>
+            </a>
+
+            <a href="ai-resume-analyzer.html" class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>AI Resume Analyzer</h3>
+                <p>Analyze your resume, check ATS compatibility and receive improvement suggestions.</p>
+                <span class="arrow">Analyze Resume →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">📈 Progress & Performance</h3>
+
+        <div class="feature-grid">
+
+            <a href="dashboard.html" class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Student Dashboard</h3>
+                <p>View your learning activities and access student tools.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="performance.html" class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Performance Analytics</h3>
+                <p>Understand your practice performance and progress.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="readiness.html" class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Placement Readiness</h3>
+                <p>Evaluate your preparation and identify improvement areas.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="quiz-history.html" class="feature-card">
+                <div class="feature-icon">📜</div>
+                <h3>Quiz History</h3>
+                <p>Review your previous quiz attempts and results.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="skill-assessment.html" class="feature-card">
+                <div class="feature-icon">🏅</div>
+                <h3>Skill Assessment</h3>
+                <p>Assess your technical and placement-related skills.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="certificate.html" class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Certificates</h3>
+                <p>Access available certificates from your learning activities.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">📚 Learning & Daily Practice</h3>
+
+        <div class="feature-grid">
+
+            <a href="study-planner.html" class="feature-card">
+                <div class="feature-icon">🗓️</div>
+                <h3>Study Planner</h3>
+                <p>Organize your preparation with a structured study plan.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="study-notes.html" class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Study Notes</h3>
+                <p>Organize important concepts and revision notes.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="learning-resources.html" class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Learning Resources</h3>
+                <p>Explore useful learning materials and references.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="daily-challenge.html" class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Daily Challenge</h3>
+                <p>Improve your skills through daily practice challenges.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="daily-goals.html" class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Daily Goals</h3>
+                <p>Set daily learning goals and monitor your progress.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="motivation.html" class="feature-card">
+                <div class="feature-icon">🌟</div>
+                <h3>Motivation</h3>
+                <p>Stay focused and consistent during preparation.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">💻 Advanced Coding Practice</h3>
+
+        <div class="feature-grid">
+
+            <a href="coding-playground.html" class="feature-card">
+                <div class="feature-icon">⌨️</div>
+                <h3>Coding Playground</h3>
+                <p>Experiment with programming and practise coding.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="programming-tracker.html" class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Programming Tracker</h3>
+                <p>Track your programming learning journey.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="dsa-roadmap.html" class="feature-card">
+                <div class="feature-icon">🛣️</div>
+                <h3>DSA Roadmap</h3>
+                <p>Follow a structured data structures and algorithms roadmap.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="coding-contest.html" class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Coding Contest</h3>
+                <p>Challenge yourself with programming competitions.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="aptitude-formulas.html" class="feature-card">
+                <div class="feature-icon">➗</div>
+                <h3>Aptitude Formulas</h3>
+                <p>Revise useful formulas for aptitude preparation.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">💼 Career & Placement Opportunities</h3>
+
+        <div class="feature-grid">
+
+            <a href="resume-builder.html" class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Resume Builder</h3>
+                <p>Create and improve your professional resume.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="company-preparation.html" class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <h3>Company Preparation</h3>
+                <p>Prepare for company-specific placement processes.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="job-tracker.html" class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Job Tracker</h3>
+                <p>Organize and track your job applications.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="placement-notifications.html" class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Placement Notifications</h3>
+                <p>View placement-related announcements and updates.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="eligibility-checker.html" class="feature-card">
+                <div class="feature-icon">✔️</div>
+                <h3>Eligibility Checker</h3>
+                <p>Check placement eligibility criteria.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="placement-checklist.html" class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Placement Checklist</h3>
+                <p>Keep track of important placement preparation tasks.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="placement-drive-simulator.html" class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Placement Drive Reality Simulator</h3>
+                <p>Experience timed placement rounds, evaluate your answers
+                   and identify areas to improve before a real recruitment drive.</p>
+                <span class="arrow">Start Simulation →</span>
+            </a>
+
+        </div>
+
+
+        <h3 class="category-title">🌐 Planning & Student Community</h3>
+
+        <div class="feature-grid">
+
+            <a href="placement-calendar.html" class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Placement Calendar</h3>
+                <p>Organize placement activities and important dates.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="interview-scheduler.html" class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Interview Scheduler</h3>
+                <p>Plan your interview preparation sessions.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="leaderboard.html" class="feature-card">
+                <div class="feature-icon">🥇</div>
+                <h3>Leaderboard</h3>
+                <p>Explore student practice rankings where available.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="attendance.html" class="feature-card">
+                <div class="feature-icon">📌</div>
+                <h3>Attendance</h3>
+                <p>Access the attendance tracking feature.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="feedback.html" class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Feedback</h3>
+                <p>Share your suggestions and feedback.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+            <a href="contact.html" class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Contact Us</h3>
+                <p>Get in touch with the portal team.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+    <div class="container about-grid">
+
+        <div class="about-image">
+    <img
+        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+        alt="Students learning and working together"
+        loading="eager"
+        onerror="this.style.display='none';"
+    >
+</div>
+        <div class="about-content">
+
+            <span class="eyebrow">ABOUT OUR PORTAL</span>
+
+            <h2>A Smarter Way to Prepare for Your Career</h2>
+
+            <p>
+                Placement Preparation Portal is designed to help students
+                strengthen their knowledge, practise important skills and
+                prepare for placement opportunities.
+            </p>
+
+            <p>
+                It brings learning resources, coding practice, interview
+                preparation and AI-powered assistance together in one place.
+            </p>
+
+            <ul class="about-points">
+                <li>Organized placement preparation modules</li>
+                <li>AI-powered learning assistance</li>
+                <li>Practice and progress tracking tools</li>
+                <li>Career preparation resources</li>
+            </ul>
+
+            <a href="register.html" class="btn btn-primary">
+                Join the Portal →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>YOUR LEARNING JOURNEY</span>
+            <h2>How It Works</h2>
+            <p>Follow a simple process to make your preparation more organized.</p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Create Your Account</h3>
+                <p>Register and access your personal student learning space.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Learn and Practise</h3>
+                <p>Explore aptitude, coding, reasoning and interview preparation.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Track Your Progress</h3>
+                <p>Review your performance and continue improving your skills.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+    <div class="container">
+
+        <h2>Ready to Begin Your Preparation?</h2>
+
+        <p>
+            Start learning, practise consistently and take the next step
+            towards your career goals.
+        </p>
+
+        <a href="register.html" class="btn">
+            Get Started Today →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Placement Preparation Portal</h3>
+                <p>
+                    A learning and career preparation platform designed
+                    to help students improve their skills and prepare
+                    for placement opportunities.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Student Dashboard</a>
+                <a href="ai-placement-mentor.html">AI Placement Mentor</a>
+                <a href="ai-live-interview.html">AI Live Interview Arena</a>
+                <a href="ai-resume-analyzer.html">AI Resume Analyzer</a>
+                <a href="register.html">Register</a>
+                <a href="login.html">Login</a>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="aptitude.html">Aptitude</a>
+                <a href="coding.html">Coding Practice</a>
+                <a href="interview.html">Interview Preparation</a>
+                <a href="resume-builder.html">Resume Builder</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Placement Preparation Portal. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navActions = document.getElementById("navActions");
+
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+        navActions.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            navActions.classList.remove("active");
+        });
+    });
+
+    // Scroll reveal animation
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll(
+        ".feature-card, .quick-card, .step-card, .about-content, .about-image"
+    ).forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+    });
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Tracker | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 5%;
+            background: rgba(255,255,255,.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e7edf1;
+        }
+
+        .brand {
+            color: #2878A5;
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #526779;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        .hero {
+            padding: 35px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #eaf5fa, #f4f8f5);
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #6d7e8b;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e7edf1;
+            border-radius: 16px;
+            padding: 21px;
+            box-shadow: 0 7px 24px rgba(40,70,90,.05);
+        }
+
+        .stat-card span {
+            color: #7b8b98;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            color: #2878A5;
+            font-size: 27px;
+            margin: 8px 0 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e7edf1;
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: 0 8px 28px rgba(40,70,90,.05);
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 15px 0 7px;
+            color: #526779;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce5eb;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #253B4B;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #54a99a;
+            box-shadow: 0 0 0 3px rgba(84,169,154,.12);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 17px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #2878A5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e648d;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: #edf5f8;
+            color: #2878A5;
+        }
+
+        .btn-danger {
+            background: #fff0ee;
+            color: #c35b51;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+        }
+
+        .progress-section {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #687c89;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #edf1f4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #54a99a;
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h2 {
+            margin: 0;
+        }
+
+        .month-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .month-controls button {
+            border: none;
+            border-radius: 8px;
+            padding: 9px 13px;
+            background: #edf5f8;
+            color: #2878A5;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .day-name {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #84939e;
+            padding: 8px 0;
+        }
+
+        .day {
+            min-height: 75px;
+            border: 1px solid #e7edf1;
+            border-radius: 10px;
+            padding: 9px 5px;
+            background: #fff;
+            cursor: pointer;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .day:hover {
+            border-color: #80b8cf;
+            background: #f6fafc;
+        }
+
+        .day-number {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .day-mark {
+            display: block;
+            font-size: 11px;
+            margin-top: 8px;
+            font-weight: 800;
+        }
+
+        .day.present {
+            background: #edf8f2;
+            border-color: #a9d9bf;
+            color: #32845d;
+        }
+
+        .day.absent {
+            background: #fff3f1;
+            border-color: #edc1bb;
+            color: #c35b51;
+        }
+
+        .day.today {
+            outline: 2px solid #2878A5;
+            outline-offset: 1px;
+        }
+
+        .day.selected {
+            box-shadow: 0 0 0 2px #2878A5;
+        }
+
+        .day.empty {
+            border: none;
+            background: transparent;
+            cursor: default;
+        }
+
+        .legend {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+            color: #71818d;
+            font-size: 12px;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot.present {
+            background: #54a99a;
+        }
+
+        .dot.absent {
+            background: #d77a70;
+        }
+
+        .dot.unmarked {
+            background: #cbd5dc;
+        }
+
+        .selected-date {
+            margin-top: 22px;
+            padding: 18px;
+            background: #f5f9fb;
+            border-radius: 13px;
+        }
+
+        .selected-date h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .selected-date p {
+            color: #748493;
+            font-size: 13px;
+            margin: 0 0 13px;
+        }
+
+        .attendance-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .attendance-actions button {
+            font-size: 12px;
+        }
+
+        .history-panel {
+            margin-top: 23px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf1f4;
+            font-size: 13px;
+        }
+
+        .status-present {
+            color: #32845d;
+            font-weight: 800;
+        }
+
+        .status-absent {
+            color: #c35b51;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #82909b;
+            padding: 25px 10px;
+            font-size: 14px;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f3f8fa;
+            border-radius: 12px;
+            color: #687c89;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #82909b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .calendar {
+                gap: 4px;
+            }
+
+            .day {
+                min-height: 60px;
+                padding: 7px 2px;
+            }
+
+            .day-mark {
+                font-size: 9px;
+            }
+
+            .calendar-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="study-planner.html">Study Planner</a>
+        <a href="placement-calendar.html">Calendar</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">Consistency • Discipline • Progress</div>
+
+        <h1>Personal Attendance Tracker 📅</h1>
+
+        <p>
+            Track your daily learning activity, maintain consistency
+            and understand how regularly you are preparing for placements.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Days Marked</span>
+            <h2 id="markedDays">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Present Days</span>
+            <h2 id="presentDays">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Absent Days</span>
+            <h2 id="absentDays">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Attendance Rate</span>
+            <h2 id="attendanceRate">0%</h2>
+        </div>
+
+    </section>
+
+    <div class="grid">
+
+        <section class="panel">
+
+            <h2>📊 Attendance Overview</h2>
+
+            <div class="progress-section">
+                <div class="progress-label">
+                    <span>Overall Attendance</span>
+                    <strong id="progressPercentage">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <form id="attendanceForm">
+
+                <label for="activityDate">Select Date</label>
+                <input type="date" id="activityDate" required>
+
+                <label for="activityType">Learning Activity</label>
+
+                <select id="activityType">
+                    <option value="Aptitude Practice">Aptitude Practice</option>
+                    <option value="Reasoning Practice">Reasoning Practice</option>
+                    <option value="Coding Practice">Coding Practice</option>
+                    <option value="Technical Learning">Technical Learning</option>
+                    <option value="Interview Preparation">Interview Preparation</option>
+                    <option value="Mock Test">Mock Test</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="studyHours">Study Hours</label>
+
+                <input
+                    type="number"
+                    id="studyHours"
+                    min="0"
+                    max="24"
+                    step="0.5"
+                    value="1"
+                    required
+                >
+
+                <label for="notes">Notes (Optional)</label>
+
+                <textarea
+                    id="notes"
+                    placeholder="What did you learn today?"
+                ></textarea>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        Save Attendance
+                    </button>
+
+                    <button type="button" class="btn btn-light" id="clearButton">
+                        Clear Date
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="notice">
+                <strong>Study Tip:</strong>
+                Consistent daily practice is more valuable than
+                studying everything at the last moment.
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="calendar-header">
+                <h2 id="monthTitle">Attendance Calendar</h2>
+
+                <div class="month-controls">
+                    <button type="button" id="previousMonth">←</button>
+                    <button type="button" id="nextMonth">→</button>
+                </div>
+            </div>
+
+            <div class="calendar" id="calendar"></div>
+
+            <div class="legend">
+                <span><i class="dot present"></i> Present</span>
+                <span><i class="dot absent"></i> Absent</span>
+                <span><i class="dot unmarked"></i> Unmarked</span>
+            </div>
+
+            <div class="selected-date" id="selectedDatePanel">
+                <h3>Select a date</h3>
+                <p>Choose a date on the calendar to mark your attendance.</p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="panel history-panel">
+
+        <h2>📖 Recent Attendance Records</h2>
+
+        <div id="historyList"></div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        This is a personal study attendance tracker. It does not connect
+        to your college attendance system or official academic records.
+        Unmarked dates are not automatically counted as absent.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Placement Preparation Portal. All Rights Reserved.
+</footer>
+
+<script>
+
+const STORAGE_KEY = "studentAttendance";
+
+const activityDate = document.getElementById("activityDate");
+const activityType = document.getElementById("activityType");
+const studyHours = document.getElementById("studyHours");
+const notes = document.getElementById("notes");
+
+const calendar = document.getElementById("calendar");
+const selectedDatePanel = document.getElementById("selectedDatePanel");
+
+let attendance = loadAttendance();
+
+let currentMonth = new Date();
+let selectedDate = getToday();
+
+function getToday() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function loadAttendance() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "{}"
+        );
+
+        return saved && typeof saved === "object" && !Array.isArray(saved)
+            ? saved
+            : {};
+
+    } catch {
+        return {};
+    }
+}
+
+function saveAttendance() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(attendance)
+    );
+}
+
+function formatDate(date) {
+    const [year, month, day] = date.split("-").map(Number);
+
+    return new Date(year, month - 1, day).toLocaleDateString(
+        "en-IN",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+}
+
+function updateStats() {
+
+    const records = Object.values(attendance);
+
+    const present = records.filter(
+        item => item.status === "present"
+    ).length;
+
+    const absent = records.filter(
+        item => item.status === "absent"
+    ).length;
+
+    const marked = present + absent;
+
+    const rate = marked
+        ? Math.round((present / marked) * 100)
+        : 0;
+
+    document.getElementById("markedDays").textContent = marked;
+    document.getElementById("presentDays").textContent = present;
+    document.getElementById("absentDays").textContent = absent;
+    document.getElementById("attendanceRate").textContent = rate + "%";
+
+    document.getElementById("progressPercentage").textContent = rate + "%";
+    document.getElementById("progressFill").style.width = rate + "%";
+}
+
+function renderCalendar() {
+
+    calendar.innerHTML = "";
+
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth();
+
+    document.getElementById("monthTitle").textContent =
+        currentMonth.toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    dayNames.forEach(day => {
+
+        const element = document.createElement("div");
+
+        element.className = "day-name";
+        element.textContent = day;
+
+        calendar.appendChild(element);
+
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "day empty";
+
+        calendar.appendChild(empty);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const date = [
+            year,
+            String(month + 1).padStart(2, "0"),
+            String(day).padStart(2, "0")
+        ].join("-");
+
+        const record = attendance[date];
+
+        const element = document.createElement("button");
+
+        element.type = "button";
+        element.className = "day";
+
+        if (record?.status === "present") {
+            element.classList.add("present");
+        }
+
+        if (record?.status === "absent") {
+            element.classList.add("absent");
+        }
+
+        if (date === getToday()) {
+            element.classList.add("today");
+        }
+
+        if (date === selectedDate) {
+            element.classList.add("selected");
+        }
+
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = day;
+
+        const mark = document.createElement("span");
+        mark.className = "day-mark";
+
+        mark.textContent = record
+            ? (record.status === "present" ? "Present" : "Absent")
+            : "";
+
+        element.append(number, mark);
+
+        element.addEventListener("click", () => {
+
+            selectedDate = date;
+            activityDate.value = date;
+
+            loadSelectedDate();
+            renderCalendar();
+
+        });
+
+        calendar.appendChild(element);
+    }
+}
+
+function loadSelectedDate() {
+
+    const record = attendance[selectedDate];
+
+    if (!record) {
+
+        selectedDatePanel.innerHTML = `
+            <h3>${formatDate(selectedDate)}</h3>
+            <p>No attendance has been marked for this date.</p>
+
+            <div class="attendance-actions">
+                <button class="btn btn-primary" onclick="markAttendance('present')">
+                    ✓ Mark Present
+                </button>
+
+                <button class="btn btn-danger" onclick="markAttendance('absent')">
+                    ✕ Mark Absent
+                </button>
+            </div>
+        `;
+
+        activityDate.value = selectedDate;
+        return;
+    }
+
+    selectedDatePanel.innerHTML = `
+        <h3>${formatDate(selectedDate)}</h3>
+
+        <p>
+            Status:
+            <strong class="${record.status === "present" ? "status-present" : "status-absent"}">
+                ${record.status.toUpperCase()}
+            </strong>
+        </p>
+
+        <p>Activity: ${escapeHTML(record.activity || "Not specified")}</p>
+
+        <p>Study Hours: ${Number(record.hours) || 0}</p>
+
+        <p>Notes: ${escapeHTML(record.notes || "No notes")}</p>
+
+        <div class="attendance-actions">
+            <button class="btn btn-primary" onclick="markAttendance('present')">
+                ✓ Present
+            </button>
+
+            <button class="btn btn-danger" onclick="markAttendance('absent')">
+                ✕ Absent
+            </button>
+
+            <button class="btn btn-light" onclick="deleteRecord()">
+                Delete
+            </button>
+        </div>
+    `;
+
+    activityDate.value = selectedDate;
+    activityType.value = record.activity || "Aptitude Practice";
+    studyHours.value = Number(record.hours) || 1;
+    notes.value = record.notes || "";
+}
+
+function markAttendance(status) {
+
+    attendance[selectedDate] = {
+        status,
+        activity: activityType.value,
+        hours: Number(studyHours.value) || 0,
+        notes: notes.value.trim()
+    };
+
+    saveAttendance();
+
+    updateStats();
+    renderCalendar();
+    loadSelectedDate();
+    renderHistory();
+}
+
+document.getElementById("attendanceForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const date = activityDate.value;
+        const hours = Number(studyHours.value);
+
+        if (!date) {
+            alert("Please select a date.");
+            return;
+        }
+
+        if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
+            alert("Enter study hours between 0 and 24.");
+            return;
+        }
+
+        selectedDate = date;
+
+        markAttendance("present");
+
+        alert("Attendance saved successfully!");
+    }
+);
+
+function deleteRecord() {
+
+    if (!attendance[selectedDate]) return;
+
+    if (!confirm("Delete attendance for this date?")) return;
+
+    delete attendance[selectedDate];
+
+    saveAttendance();
+
+    updateStats();
+    renderCalendar();
+    loadSelectedDate();
+    renderHistory();
+
+    document.getElementById("attendanceForm").reset();
+}
+
+document.getElementById("clearButton").addEventListener("click", function() {
+
+    if (!confirm("Clear the attendance record for the selected date?")) return;
+
+    selectedDate = activityDate.value || selectedDate;
+
+    deleteRecord();
+
+});
+
+document.getElementById("previousMonth").addEventListener("click", function() {
+
+    currentMonth.setMonth(currentMonth.getMonth() - 1);
+
+    renderCalendar();
+
+});
+
+document.getElementById("nextMonth").addEventListener("click", function() {
+
+    currentMonth.setMonth(currentMonth.getMonth() + 1);
+
+    renderCalendar();
+
+});
+
+function renderHistory() {
+
+    const historyList = document.getElementById("historyList");
+
+    const records = Object.entries(attendance)
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .slice(0, 7);
+
+    if (records.length === 0) {
+
+        historyList.innerHTML = `
+            <div class="empty-state">
+                No attendance records yet. Start by marking your first day.
+            </div>
+        `;
+
+        return;
+    }
+
+    historyList.innerHTML = records.map(([date, record]) => {
+
+        return `
+            <div class="history-item">
+                <span>${formatDate(date)}</span>
+
+                <strong class="${record.status === "present" ? "status-present" : "status-absent"}">
+                    ${record.status.toUpperCase()}
+                </strong>
+            </div>
+        `;
+
+    }).join("");
+}
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+activityDate.value = selectedDate;
+
+updateStats();
+renderCalendar();
+loadSelectedDate();
+renderHistory();
+
+</script>
+
+
+
+</body>
+</html>

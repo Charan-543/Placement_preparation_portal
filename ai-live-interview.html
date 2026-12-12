@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Live Interview | Placement Preparation Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf4f5, #f5f7fb, #e6f0f4);
+            color: #203443;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            color: #176b78;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #607783;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 30px rgba(30, 70, 90, 0.09);
+        }
+
+        .status {
+            padding: 13px;
+            background: #edf6f6;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #176b78;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .video-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .video-box {
+            background: #172b35;
+            border-radius: 15px;
+            min-height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        video {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .interviewer {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #267e91, #64b8a8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            margin: auto auto 15px;
+        }
+
+        .interviewer p {
+            margin-top: 10px;
+            color: #c6d9df;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .primary {
+            background: #187b87;
+            color: white;
+        }
+
+        .secondary {
+            background: #e5f0f1;
+            color: #176b78;
+        }
+
+        .danger {
+            background: #ffe9e9;
+            color: #bd3c3c;
+        }
+
+        .transcript {
+            min-height: 180px;
+            max-height: 350px;
+            overflow-y: auto;
+            background: #f6f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            line-height: 1.7;
+        }
+
+        .transcript p {
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .transcript strong {
+            color: #176b78;
+        }
+
+        .privacy {
+            font-size: 13px;
+            color: #687c85;
+            line-height: 1.7;
+        }
+
+        .instructions {
+            background: #f1f8f8;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 18px;
+            color: #526c75;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            .video-area {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+<script src="./api.js"></script>
+
+        <h1>AI Live Interview Arena</h1>
+
+        <p>
+            Experience a real-time placement interview
+            with your AI interviewer.
+        </p>
+    </header>
+
+
+    <!-- INTERVIEW PANEL -->
+
+    <section class="panel">
+
+        <div class="status" id="status">
+            Status: Ready to start your interview.
+        </div>
+
+        <div class="video-area">
+
+            <!-- STUDENT CAMERA -->
+
+            <div>
+
+                <h3 style="margin-bottom:12px;">
+                    Your Camera
+                </h3>
+
+                <div class="video-box">
+
+                    <video
+                        id="cameraPreview"
+                        autoplay
+                        muted
+                        playsinline
+                        style="display:none;">
+                    </video>
+
+                    <span id="cameraMessage">
+                        Camera not started
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI INTERVIEWER -->
+
+            <div>
+
+                <h3 style="margin-bottom:12px;">
+                    AI Interviewer
+                </h3>
+
+                <div class="video-box">
+
+                    <div class="interviewer">
+
+                        <div class="avatar">
+                            AI
+                        </div>
+
+                        <h3>AI Interviewer</h3>
+
+                        <p id="aiState">
+                            Waiting to connect
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="controls">
+
+            <button class="primary" id="startButton">
+                Start Live Interview
+            </button>
+
+            <button class="secondary" id="cameraButton">
+                Start Camera
+            </button>
+
+            <button class="danger" id="stopButton" disabled>
+                End Interview
+            </button>
+
+        </div>
+
+        <div class="instructions">
+            <strong>Instructions:</strong><br>
+            1. Allow microphone permission when requested.<br>
+            2. Start your camera if you want a local camera preview.<br>
+            3. Click Start Live Interview.<br>
+            4. Listen to the AI question and answer naturally.<br>
+            5. Click End Interview when you finish.
+        </div>
+
+    </section>
+
+
+    <!-- TRANSCRIPT -->
+
+    <section class="panel">
+
+        <h3 style="margin-bottom:15px;">
+            Interview Conversation
+        </h3>
+
+        <div class="transcript" id="transcript">
+
+            <p>
+                Your interview conversation will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRIVACY -->
+
+    <section class="panel">
+
+        <h3 style="margin-bottom:12px;">
+            Privacy Information
+        </h3>
+
+        <p class="privacy">
+
+            Your microphone audio is sent to Gemini during
+            the interview.
+
+            Camera preview remains local in this version
+            and is not transmitted to Gemini.
+
+            Your browser requests permission before accessing
+            your camera and microphone.
+
+            End the interview to disconnect your devices.
+
+        </p>
+
+    </section>
+
+</div>
+
+
+<script type="module">
+
+import { GoogleGenAI } from
+"https://esm.sh/@google/genai@3.9.0";
+
+
+// ======================================
+// CONFIGURATION
+// ======================================
+
+const MODEL = "gemini-3.1-flash-live-preview";
+
+const API_URL =
+"http://localhost:5000/api/live-session";
+
+
+// ======================================
+// HTML ELEMENTS
+// ======================================
+
+const statusBox =
+document.getElementById("status");
+
+const aiState =
+document.getElementById("aiState");
+
+const transcript =
+document.getElementById("transcript");
+
+const startButton =
+document.getElementById("startButton");
+
+const cameraButton =
+document.getElementById("cameraButton");
+
+const stopButton =
+document.getElementById("stopButton");
+
+const cameraPreview =
+document.getElementById("cameraPreview");
+
+const cameraMessage =
+document.getElementById("cameraMessage");
+
+
+// ======================================
+// VARIABLES
+// ======================================
+
+let session = null;
+
+let microphoneStream = null;
+
+let cameraStream = null;
+
+let audioContext = null;
+
+let microphoneSource = null;
+
+let processor = null;
+
+let silentGain = null;
+
+let nextAudioTime = 0;
+
+let activeSources = [];
+
+let interviewStarted = false;
+
+let isStarting = false;
+
+let isStopping = false;
+
+let lastSpeechTime = 0;
+
+let audioStreamEnded = true;
+
+let lastInputTranscript = "";
+
+let lastOutputTranscript = "";
+
+
+// ======================================
+// STATUS
+// ======================================
+
+function setStatus(message) {
+
+    statusBox.textContent =
+    "Status: " + message;
+
+}
+
+
+// ======================================
+// TRANSCRIPT
+// ======================================
+
+function addTranscript(speaker, message) {
+
+    if (!message || !message.trim()) {
+        return;
+    }
+
+    const emptyMessage =
+    transcript.querySelector("p");
+
+    if (
+        emptyMessage &&
+        emptyMessage.textContent ===
+        "Your interview conversation will appear here."
+    ) {
+
+        transcript.innerHTML = "";
+
+    }
+
+    const line =
+    document.createElement("p");
+
+    const label =
+    document.createElement("strong");
+
+    label.textContent = speaker + ": ";
+
+    line.appendChild(label);
+
+    line.appendChild(
+        document.createTextNode(message)
+    );
+
+    transcript.appendChild(line);
+
+    transcript.scrollTop =
+    transcript.scrollHeight;
+
+}
+
+
+// ======================================
+// BASE64 CONVERSION
+// ======================================
+
+function bytesToBase64(bytes) {
+
+    let binary = "";
+
+    const chunkSize = 8192;
+
+    for (
+        let i = 0;
+        i < bytes.length;
+        i += chunkSize
+    ) {
+
+        const chunk =
+        bytes.subarray(i, i + chunkSize);
+
+        binary += String.fromCharCode(...chunk);
+
+    }
+
+    return btoa(binary);
+
+}
+
+
+function base64ToBytes(base64) {
+
+    const binary = atob(base64);
+
+    const bytes =
+    new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+
+        bytes[i] =
+        binary.charCodeAt(i);
+
+    }
+
+    return bytes;
+
+}
+
+
+// ======================================
+// CAMERA
+// ======================================
+
+async function startCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error(
+                "Camera access is unavailable. Open this page using localhost or HTTPS."
+            );
+        }
+
+        cameraStream =
+        await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            }
+
+        });
+
+        cameraPreview.srcObject =
+        cameraStream;
+
+        cameraPreview.style.display =
+        "block";
+
+        cameraMessage.style.display =
+        "none";
+
+        cameraButton.disabled = true;
+
+        await cameraPreview.play();
+
+        setStatus("Camera connected. Preview is local only.");
+
+    } catch (error) {
+
+        console.error("Camera error:", error);
+
+        setStatus(
+            "Camera error: " + error.message
+        );
+
+    }
+
+}
+
+
+// ======================================
+// STOP CAMERA
+// ======================================
+
+function stopCamera() {
+
+    if (cameraStream) {
+
+        cameraStream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        cameraStream = null;
+
+    }
+
+    cameraPreview.srcObject = null;
+
+    cameraPreview.style.display = "none";
+
+    cameraMessage.style.display = "block";
+
+    cameraButton.disabled = false;
+
+}
+
+
+// ======================================
+// PLAY GEMINI AUDIO
+// ======================================
+
+function playAudio(base64) {
+
+    if (!audioContext || audioContext.state === "closed") {
+        return;
+    }
+
+    const bytes =
+    base64ToBytes(base64);
+
+    const data =
+    new DataView(bytes.buffer);
+
+    const sampleCount =
+    Math.floor(bytes.byteLength / 2);
+
+    if (!sampleCount) {
+        return;
+    }
+
+    // Gemini Live audio output is PCM 24 kHz.
+
+    const audioBuffer =
+    audioContext.createBuffer(
+        1,
+        sampleCount,
+        24000
+    );
+
+    const channel =
+    audioBuffer.getChannelData(0);
+
+    for (let i = 0; i < sampleCount; i++) {
+
+        channel[i] =
+        data.getInt16(i * 2, true) / 32768;
+
+    }
+
+    const audioSource =
+    audioContext.createBufferSource();
+
+    audioSource.buffer = audioBuffer;
+
+    audioSource.connect(
+        audioContext.destination
+    );
+
+    const startAt = Math.max(
+        audioContext.currentTime,
+        nextAudioTime
+    );
+
+    audioSource.start(startAt);
+
+    nextAudioTime =
+    startAt + audioBuffer.duration;
+
+    activeSources.push(audioSource);
+
+    audioSource.onended = () => {
+
+        activeSources =
+        activeSources.filter(
+            item => item !== audioSource
+        );
+
+    };
+
+}
+
+
+// ======================================
+// STOP AI AUDIO PLAYBACK
+// ======================================
+
+function stopPlayback() {
+
+    activeSources.forEach(source => {
+
+        try {
+            source.stop();
+        } catch (error) {}
+
+    });
+
+    activeSources = [];
+
+    if (audioContext && audioContext.state !== "closed") {
+
+        nextAudioTime =
+        audioContext.currentTime;
+
+    }
+
+}
+
+
+// ======================================
+// RESAMPLE AUDIO TO 16 KHz
+// ======================================
+
+function resampleAudio(input, inputRate, outputRate) {
+
+    if (inputRate === outputRate) {
+        return input;
+    }
+
+    const ratio = inputRate / outputRate;
+
+    const outputLength =
+    Math.floor(input.length / ratio);
+
+    const output =
+    new Float32Array(outputLength);
+
+    for (let i = 0; i < outputLength; i++) {
+
+        const position = i * ratio;
+
+        const left = Math.floor(position);
+
+        const right = Math.min(
+            left + 1,
+            input.length - 1
+        );
+
+        const fraction = position - left;
+
+        output[i] =
+        input[left] * (1 - fraction) +
+        input[right] * fraction;
+
+    }
+
+    return output;
+
+}
+
+
+// ======================================
+// CONVERT FLOAT AUDIO TO PCM16
+// ======================================
+
+function convertToPCM16(floatAudio) {
+
+    const pcm =
+    new Int16Array(floatAudio.length);
+
+    for (let i = 0; i < floatAudio.length; i++) {
+
+        const sample = Math.max(
+            -1,
+            Math.min(1, floatAudio[i])
+        );
+
+        pcm[i] = sample < 0
+            ? sample * 32768
+            : sample * 32767;
+
+    }
+
+    return pcm;
+
+}
+
+
+// ======================================
+// SEND AUDIO STREAM END
+// ======================================
+
+function endAudioStream() {
+
+    if (
+        !session ||
+        !interviewStarted ||
+        audioStreamEnded
+    ) {
+        return;
+    }
+
+    try {
+
+        session.sendRealtimeInput({
+            audioStreamEnd: true
+        });
+
+        audioStreamEnded = true;
+
+    } catch (error) {
+
+        console.error(
+            "Audio stream end error:",
+            error
+        );
+
+    }
+
+}
+
+
+// ======================================
+// START MICROPHONE
+// ======================================
+
+async function startMicrophone() {
+
+    microphoneStream =
+    await navigator.mediaDevices.getUserMedia({
+
+        audio: {
+
+            channelCount: 1,
+
+            echoCancellation: true,
+
+            noiseSuppression: true,
+
+            autoGainControl: true
+
+        }
+
+    });
+
+
+    audioContext =
+    new AudioContext({
+
+        sampleRate: 16000
+
+    });
+
+
+    await audioContext.resume();
+
+
+    microphoneSource =
+    audioContext.createMediaStreamSource(
+        microphoneStream
+    );
+
+
+    // Approximately 128 ms of audio per block.
+
+    processor =
+    audioContext.createScriptProcessor(
+        2048,
+        1,
+        1
+    );
+
+
+    processor.onaudioprocess = (event) => {
+
+        if (
+            !session ||
+            !interviewStarted ||
+            isStopping
+        ) {
+            return;
+        }
+
+        const input =
+        event.inputBuffer.getChannelData(0);
+
+        const resampled =
+        resampleAudio(
+            input,
+            audioContext.sampleRate,
+            16000
+        );
+
+        if (!resampled.length) {
+            return;
+        }
+
+        // Detect speech activity using input volume.
+
+        let energy = 0;
+
+        for (let i = 0; i < resampled.length; i++) {
+            energy += resampled[i] * resampled[i];
+        }
+
+        const rms =
+        Math.sqrt(energy / resampled.length);
+
+        const now = Date.now();
+
+        if (rms > 0.012) {
+
+            lastSpeechTime = now;
+
+            audioStreamEnded = false;
+
+        }
+
+        // Convert to signed PCM16.
+
+        const pcm =
+        convertToPCM16(resampled);
+
+        const base64Audio =
+        bytesToBase64(
+            new Uint8Array(pcm.buffer)
+        );
+
+
+        try {
+
+            session.sendRealtimeInput({
+
+                audio: {
+
+                    data: base64Audio,
+
+                    mimeType: "audio/pcm;rate=16000"
+
+                }
+
+            });
+
+            audioStreamEnded = false;
+
+        } catch (error) {
+
+            console.error(
+                "Microphone sending error:",
+                error
+            );
+
+            setStatus(
+                "Microphone transmission error. Check Console."
+            );
+
+        }
+
+
+        // Send audioStreamEnd after a period of silence.
+
+        if (
+            audioStreamEnded === false &&
+            now - lastSpeechTime > 900
+        ) {
+
+            endAudioStream();
+
+        }
+
+    };
+
+
+    microphoneSource.connect(processor);
+
+
+    // Prevent microphone sound from playing through speakers.
+
+    silentGain =
+    audioContext.createGain();
+
+    silentGain.gain.value = 0;
+
+    processor.connect(silentGain);
+
+    silentGain.connect(
+        audioContext.destination
+    );
+
+}
+
+
+// ======================================
+// STOP MICROPHONE
+// ======================================
+
+function stopMicrophone() {
+
+    if (processor) {
+
+        processor.disconnect();
+
+        processor.onaudioprocess = null;
+
+        processor = null;
+
+    }
+
+    if (microphoneSource) {
+
+        microphoneSource.disconnect();
+
+        microphoneSource = null;
+
+    }
+
+    if (silentGain) {
+
+        silentGain.disconnect();
+
+        silentGain = null;
+
+    }
+
+    if (microphoneStream) {
+
+        microphoneStream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        microphoneStream = null;
+
+    }
+
+}
+
+
+// ======================================
+// HANDLE GEMINI RESPONSE
+// ======================================
+
+function handleGeminiMessage(message) {
+
+    console.log(
+        "Gemini Live response:",
+        message
+    );
+
+
+    const content =
+    message.serverContent;
+
+    if (!content) {
+        return;
+    }
+
+
+    // USER TRANSCRIPTION
+
+    if (
+        content.inputTranscription &&
+        content.inputTranscription.text
+    ) {
+
+        const text =
+        content.inputTranscription.text;
+
+        if (text !== lastInputTranscript) {
+
+            addTranscript("You", text);
+
+            lastInputTranscript = text;
+
+        }
+
+    }
+
+
+    // AI TRANSCRIPTION
+
+    if (
+        content.outputTranscription &&
+        content.outputTranscription.text
+    ) {
+
+        const text =
+        content.outputTranscription.text;
+
+        if (text !== lastOutputTranscript) {
+
+            addTranscript(
+                "AI Interviewer",
+                text
+            );
+
+            lastOutputTranscript = text;
+
+        }
+
+    }
+
+
+    // AI AUDIO AND TEXT
+
+    if (
+        content.modelTurn &&
+        content.modelTurn.parts
+    ) {
+
+        for (
+            const part of content.modelTurn.parts
+        ) {
+
+            if (
+                part.inlineData &&
+                part.inlineData.data
+            ) {
+
+                playAudio(
+                    part.inlineData.data
+                );
+
+            }
+
+            // Text fallback if the model provides it.
+
+            if (
+                part.text &&
+                !content.outputTranscription
+            ) {
+
+                addTranscript(
+                    "AI Interviewer",
+                    part.text
+                );
+
+            }
+
+        }
+
+    }
+
+
+    // MODEL INTERRUPTED
+
+    if (content.interrupted) {
+
+        stopPlayback();
+
+        aiState.textContent =
+        "Listening to your answer";
+
+    }
+
+
+    // MODEL FINISHED SPEAKING
+
+    if (content.turnComplete) {
+
+        aiState.textContent =
+        "Listening to your answer";
+
+    }
+
+}
+
+
+// ======================================
+// START LIVE INTERVIEW
+// ======================================
+
+async function startInterview() {
+
+    if (interviewStarted || isStarting) {
+        return;
+    }
+
+    isStarting = true;
+
+    startButton.disabled = true;
+
+    cameraButton.disabled = true;
+
+    try {
+
+        // STEP 1: CHECK BROWSER SUPPORT
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+
+            throw new Error(
+                "Microphone access is unavailable. Use localhost or HTTPS."
+            );
+
+        }
+
+
+        // STEP 2: MICROPHONE
+
+        setStatus(
+            "Requesting microphone permission..."
+        );
+
+        aiState.textContent =
+        "Connecting microphone";
+
+        await startMicrophone();
+
+
+        // STEP 3: CREATE TEMPORARY TOKEN
+
+        setStatus(
+            "Creating secure Gemini session..."
+        );
+
+        const response =
+        await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify({})
+
+        });
+
+
+        const result =
+        await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success ||
+            !result.token
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Could not create Gemini session."
+            );
+
+        }
+
+
+        // STEP 4: CONNECT TO GEMINI
+
+        setStatus(
+            "Connecting to Gemini Live..."
+        );
+
+        aiState.textContent =
+        "Connecting to AI interviewer";
+
+
+        const ai =
+        new GoogleGenAI({
+
+            apiKey: result.token,
+
+            httpOptions: {
+
+                apiVersion: "v1alpha"
+
+            }
+
+        });
+
+
+        session =
+        await ai.live.connect({
+
+            model: MODEL,
+
+            config: {
+
+                responseModalities: ["AUDIO"],
+
+                speechConfig: {
+
+                    voiceConfig: {
+
+                        prebuiltVoiceConfig: {
+
+                            voiceName: "Aoede"
+
+                        }
+
+                    }
+
+                },
+
+                inputAudioTranscription: {},
+
+                outputAudioTranscription: {},
+
+                sessionResumption: {},
+
+                systemInstruction: {
+
+                    parts: [
+
+                        {
+
+                            text: `
+
+You are a professional placement interviewer.
+
+You are interviewing a B.Tech Computer Science student.
+
+Conduct a realistic technical and HR placement interview.
+
+Start by greeting the candidate.
+
+Ask only one question at a time.
+
+Wait for the candidate's spoken answer.
+
+Listen carefully and ask relevant follow-up questions.
+
+Cover these topics:
+
+1. Self introduction.
+2. Java programming.
+3. Python programming.
+4. SQL and DBMS.
+5. Data structures and algorithms.
+6. Problem solving.
+7. Computer networks.
+8. Object-oriented programming.
+9. Project explanation.
+10. HR interview questions.
+
+Use simple English.
+
+Speak naturally and professionally.
+
+Do not give the answer before the candidate attempts the question.
+
+Give constructive feedback when appropriate.
+
+Do not interrupt the candidate unnecessarily.
+
+At the end, provide a short interview summary and suggestions for improvement.
+
+Keep each question clear and concise.
+
+`
+
+                        }
+
+                    ]
+
+                }
+
+            },
+
+
+            // ======================================
+            // GEMINI CALLBACKS
+            // ======================================
+
+            callbacks: {
+
+                onopen: () => {
+
+                    console.log(
+                        "Gemini Live connected."
+                    );
+
+                    setStatus(
+                        "Gemini connected. Starting interview..."
+                    );
+
+                },
+
+
+                onmessage: (message) => {
+
+                    handleGeminiMessage(message);
+
+                },
+
+
+                onerror: (error) => {
+
+                    console.error(
+                        "Gemini Live error:",
+                        error
+                    );
+
+                    setStatus(
+                        "Gemini connection error. Check browser Console."
+                    );
+
+                },
+
+
+                onclose: (event) => {
+
+                    console.log(
+                        "Gemini connection closed:",
+                        event
+                    );
+
+                    aiState.textContent =
+                    "Disconnected";
+
+                    if (interviewStarted) {
+
+                        setStatus(
+                            "Gemini connection closed. Please check Console."
+                        );
+
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        // STEP 5: SESSION READY
+
+        interviewStarted = true;
+
+        isStarting = false;
+
+        isStopping = false;
+
+        aiState.textContent =
+        "Listening to your answers";
+
+        setStatus(
+            "Interview connected. The AI interviewer is starting."
+        );
+
+        stopButton.disabled = false;
+
+
+        addTranscript(
+            "System",
+            "Live interview connected successfully."
+        );
+
+
+        // STEP 6: ASK FIRST QUESTION
+
+        session.sendClientContent({
+
+            turns: [
+
+                {
+
+                    role: "user",
+
+                    parts: [
+
+                        {
+
+                            text:
+                            "Please begin my placement interview. Greet me and ask your first question."
+
+                        }
+
+                    ]
+
+                }
+
+            ],
+
+            turnComplete: true
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Interview start error:",
+            error
+        );
+
+        setStatus(
+            "Unable to start: " + error.message
+        );
+
+        await stopInterview();
+
+    } finally {
+
+        isStarting = false;
+
+        if (!interviewStarted) {
+
+            startButton.disabled = false;
+
+            cameraButton.disabled = false;
+
+        }
+
+    }
+
+}
+
+
+// ======================================
+// END INTERVIEW
+// ======================================
+
+async function stopInterview() {
+
+    if (isStopping) {
+        return;
+    }
+
+    isStopping = true;
+
+    interviewStarted = false;
+
+    stopMicrophone();
+
+    stopPlayback();
+
+
+    if (session) {
+
+        try {
+
+            session.close();
+
+        } catch (error) {
+
+            console.error(
+                "Session close error:",
+                error
+            );
+
+        }
+
+        session = null;
+
+    }
+
+
+    if (audioContext) {
+
+        try {
+
+            await audioContext.close();
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+        audioContext = null;
+
+    }
+
+
+    stopCamera();
+
+
+    aiState.textContent =
+    "Interview ended";
+
+    startButton.disabled = false;
+
+    cameraButton.disabled = false;
+
+    stopButton.disabled = true;
+
+    setStatus(
+        "Interview ended. Your devices are disconnected."
+    );
+
+    isStopping = false;
+
+}
+
+
+// ======================================
+// BUTTON EVENTS
+// ======================================
+
+startButton.addEventListener(
+    "click",
+    startInterview
+);
+
+
+cameraButton.addEventListener(
+    "click",
+    startCamera
+);
+
+
+stopButton.addEventListener(
+    "click",
+    stopInterview
+);
+
+
+// ======================================
+// PAGE CLOSE CLEANUP
+// ======================================
+
+window.addEventListener(
+    "beforeunload",
+    () => {
+
+        stopMicrophone();
+
+        stopCamera();
+
+        if (session) {
+
+            session.close();
+
+        }
+
+        if (audioContext) {
+
+            audioContext.close();
+
+        }
+
+    }
+);
+
+</script>
+
+
+
+</body>
+</html>

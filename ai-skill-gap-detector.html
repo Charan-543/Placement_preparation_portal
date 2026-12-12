@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skill Gap Detector | Placement Preparation Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #172033;
+    min-height: 100vh;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8edf5;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: #2457d6;
+}
+
+header a {
+    color: #44516a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e7efff;
+    color: #2457d6;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+    color: #172b55;
+}
+
+.hero p {
+    color: #66738b;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 35px rgba(30, 55, 100, 0.07);
+    border: 1px solid #e9eef7;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #1b2d50;
+}
+
+.subtitle {
+    color: #77839a;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #34415b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    background: #fbfcff;
+    color: #26334b;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #4779ed;
+    box-shadow: 0 0 0 3px rgba(71, 121, 237, 0.10);
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.hint {
+    font-size: 12px;
+    color: #8792a6;
+}
+
+.analyze-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    background: linear-gradient(120deg, #285bd8, #7048df);
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(65, 85, 210, 0.22);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.status.error {
+    display: block;
+    background: #fff0f0;
+    color: #bd3030;
+}
+
+.status.loading {
+    display: block;
+    background: #edf3ff;
+    color: #285bd8;
+}
+
+.results {
+    display: none;
+    margin-top: 30px;
+}
+
+.results h2 {
+    margin-bottom: 20px;
+}
+
+.result-section {
+    background: #fff;
+    padding: 23px;
+    margin-bottom: 17px;
+    border-radius: 14px;
+    border: 1px solid #e7edf6;
+}
+
+.result-section h3 {
+    color: #254b9e;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.result-section p {
+    color: #536078;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.result-section ul {
+    padding-left: 22px;
+    color: #536078;
+    line-height: 1.9;
+}
+
+.score-box {
+    background: linear-gradient(120deg, #285bd8, #7048df);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.score-box h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.score {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.score-description {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8792a6;
+    font-size: 13px;
+    margin-top: 45px;
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .container {
+        margin-top: 30px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<script src="./api.js"></script>
+
+    <div class="logo">Placement Preparation Portal</div>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="badge">✦ AI-POWERED CAREER ANALYSIS</div>
+        <h1>AI Skill Gap Detector</h1>
+        <p>
+            Discover the skills you already have, identify what you are
+            missing for your dream job, and get a personalized learning
+            roadmap to become job-ready.
+        </p>
+    </section>
+
+    <section class="card">
+
+        <h2>Build Your Skill Profile</h2>
+        <p class="subtitle">
+            Tell us about your current skills and the job role you want.
+        </p>
+
+        <form id="skillForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="role">Target Job Role *</label>
+
+                    <select id="role" required>
+                        <option value="">Select your target role</option>
+                        <option>Java Developer</option>
+                        <option>Python Developer</option>
+                        <option>Full Stack Developer</option>
+                        <option>Frontend Developer</option>
+                        <option>Backend Developer</option>
+                        <option>Software Engineer</option>
+                        <option>Data Analyst</option>
+                        <option>Data Scientist</option>
+                        <option>DevOps Engineer</option>
+                        <option>Cloud Engineer</option>
+                        <option>Cybersecurity Analyst</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level *</label>
+
+                    <select id="experience" required>
+                        <option value="">Select experience</option>
+                        <option>Fresher</option>
+                        <option>Student</option>
+                        <option>Intern</option>
+                        <option>Less than 1 year</option>
+                        <option>1–2 years</option>
+                        <option>2–3 years</option>
+                        <option>More than 3 years</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="skills">Your Current Skills *</label>
+
+                    <textarea
+                        id="skills"
+                        placeholder="Example: Java, Python, SQL, HTML, CSS, JavaScript, Data Structures, Communication..."
+                        required
+                        maxlength="3000"
+                    ></textarea>
+
+                    <span class="hint">
+                        Enter your technical skills, programming languages,
+                        tools and soft skills.
+                    </span>
+                </div>
+
+                <div class="form-group full">
+                    <label for="goal">Your Career Goal (Optional)</label>
+
+                    <textarea
+                        id="goal"
+                        placeholder="Example: I want to become a Java developer and get placed in a product-based company."
+                        maxlength="1000"
+                        style="min-height:85px;"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="analyze-btn" id="analyzeBtn">
+                ✨ Analyze My Skill Gaps
+            </button>
+
+        </form>
+
+        <div id="status" class="status"></div>
+
+    </section>
+
+    <section class="results" id="results">
+
+        <h2>🎯 Your AI Skill Gap Report</h2>
+
+        <div id="resultContent"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Placement Preparation Portal. All Rights Reserved.
+</footer>
+
+<script>
+
+const skillForm = document.getElementById("skillForm");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const statusBox = document.getElementById("status");
+const results = document.getElementById("results");
+const resultContent = document.getElementById("resultContent");
+
+function showStatus(message, type) {
+    statusBox.className = "status " + type;
+    statusBox.textContent = message;
+}
+
+function createSection(title, content) {
+
+    const section = document.createElement("div");
+    section.className = "result-section";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content || "No information provided.";
+
+    section.appendChild(heading);
+    section.appendChild(paragraph);
+
+    return section;
+}
+
+function createListSection(title, items) {
+
+    const section = document.createElement("div");
+    section.className = "result-section";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    section.appendChild(heading);
+
+    if (!Array.isArray(items)) {
+        items = items ? [items] : [];
+    }
+
+    if (items.length === 0) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "No information provided.";
+        section.appendChild(paragraph);
+        return section;
+    }
+
+    const list = document.createElement("ul");
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = typeof item === "string"
+            ? item
+            : JSON.stringify(item);
+
+        list.appendChild(li);
+    });
+
+    section.appendChild(list);
+
+    return section;
+}
+
+function displayResults(data) {
+
+    resultContent.innerHTML = "";
+
+    const scoreBox = document.createElement("div");
+    scoreBox.className = "score-box";
+
+    const scoreHeading = document.createElement("h3");
+    scoreHeading.textContent = "Your Skill Match Score";
+
+    const scoreValue = document.createElement("div");
+    scoreValue.className = "score";
+
+    const score = Number(data.matchScore);
+
+    scoreValue.textContent = Number.isFinite(score)
+        ? Math.max(0, Math.min(100, score)) + "%"
+        : "N/A";
+
+    const scoreDescription = document.createElement("div");
+    scoreDescription.className = "score-description";
+    scoreDescription.textContent =
+        "AI-estimated alignment with your selected job role.";
+
+    scoreBox.appendChild(scoreHeading);
+    scoreBox.appendChild(scoreValue);
+    scoreBox.appendChild(scoreDescription);
+
+    resultContent.appendChild(scoreBox);
+
+    resultContent.appendChild(
+        createSection("📌 Overall Analysis", data.summary)
+    );
+
+    resultContent.appendChild(
+        createListSection("✅ Your Existing Skills", data.existingSkills)
+    );
+
+    resultContent.appendChild(
+        createListSection("❌ Missing Skills", data.missingSkills)
+    );
+
+    resultContent.appendChild(
+        createListSection("🔥 Priority Skills to Learn", data.prioritySkills)
+    );
+
+    resultContent.appendChild(
+        createListSection("📅 Your 30-Day Learning Roadmap", data.roadmap)
+    );
+
+    resultContent.appendChild(
+        createListSection("💡 Recommended Projects", data.projects)
+    );
+
+    resultContent.appendChild(
+        createSection("🎯 Final Recommendation", data.recommendation)
+    );
+
+    results.style.display = "block";
+
+    results.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+skillForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const role = document.getElementById("role").value;
+    const experience = document.getElementById("experience").value;
+    const skills = document.getElementById("skills").value.trim();
+    const goal = document.getElementById("goal").value.trim();
+
+    if (!role || !experience || !skills) {
+        showStatus("Please complete all required fields.", "error");
+        return;
+    }
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = "⏳ Analyzing Your Skills...";
+    results.style.display = "none";
+
+    showStatus(
+        "AI is comparing your skills with your target job requirements. Please wait...",
+        "loading"
+    );
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:5000/api/skill-gap",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    role,
+                    experience,
+                    skills,
+                    goal
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Unable to analyze your skills."
+            );
+        }
+
+        statusBox.style.display = "none";
+
+        displayResults(data);
+
+    } catch (error) {
+
+        showStatus(
+            error.message ||
+            "Something went wrong. Please check whether the backend is running.",
+            "error"
+        );
+
+    } finally {
+
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "✨ Analyze My Skill Gaps";
+
+    }
+
+});
+
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Notifications | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            color: #253B4B;
+        }
+
+        .page-container {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 35px 0 60px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 5%;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e7edf1;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2878A5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #526779;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .hero {
+            padding: 35px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #eaf5fa, #f4f8f5);
+            margin-bottom: 28px;
+        }
+
+        .hero-label {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #6d7e8b;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8eef2;
+            padding: 23px;
+            border-radius: 17px;
+            box-shadow: 0 7px 25px rgba(40, 70, 90, 0.05);
+        }
+
+        .stat-card span {
+            color: #7b8b98;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            margin: 10px 0 0;
+            color: #2878A5;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e7edf1;
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: 0 8px 28px rgba(40, 70, 90, 0.05);
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 15px 0 7px;
+            color: #526779;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce5eb;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #253B4B;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #54a99a;
+            box-shadow: 0 0 0 3px rgba(84,169,154,0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 17px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2878A5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e648d;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: #edf5f8;
+            color: #2878A5;
+        }
+
+        .btn-danger {
+            background: #fff0ee;
+            color: #c35b51;
+        }
+
+        .btn-success {
+            background: #e9f6ef;
+            color: #32845d;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .list-header h2 {
+            margin: 0;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 170px;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .notification-card {
+            border: 1px solid #e7edf1;
+            border-radius: 15px;
+            padding: 19px;
+            margin-bottom: 14px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .notification-card:hover {
+            border-color: #b9d8e6;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(40,70,90,0.06);
+        }
+
+        .notification-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .notification-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #edf5f8;
+            color: #2878A5;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .notification-date {
+            color: #748493;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #71818d;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .status-upcoming {
+            color: #2878A5;
+            background: #eaf4fa;
+        }
+
+        .status-completed {
+            color: #32845d;
+            background: #e9f6ef;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .card-actions button {
+            font-size: 12px;
+            padding: 9px 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #84939e;
+        }
+
+        .empty-state .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 17px;
+            border-radius: 13px;
+            background: #f3f8fa;
+            color: #687c89;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #82909b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            Placement Preparation Portal
+        </a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="job-tracker.html">Job Tracker</a>
+            <a href="placement-calendar.html">Calendar</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <section class="hero">
+            <div class="hero-label">Stay Organized • Stay Prepared</div>
+
+            <h1>Placement Notifications 🔔</h1>
+
+            <p>
+                Never miss an important placement deadline.
+                Create reminders for company drives, interviews,
+                assessments and application deadlines in one place.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Reminders</span>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Upcoming Reminders</span>
+                <h2 id="upcomingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed Reminders</span>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+        </section>
+
+        <div class="main-grid">
+
+            <!-- ADD REMINDER FORM -->
+
+            <section class="panel">
+
+                <h2 id="formHeading">＋ Add New Reminder</h2>
+
+                <form id="notificationForm">
+
+                    <input type="hidden" id="editId">
+
+                    <label for="title">Reminder Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Example: TCS Application Deadline"
+                        required
+                    >
+
+                    <label for="company">Company / Organization</label>
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Example: TCS"
+                    >
+
+                    <label for="category">Reminder Category *</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Application Deadline">Application Deadline</option>
+                        <option value="Placement Drive">Placement Drive</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Assessment Test">Assessment Test</option>
+                        <option value="Resume Submission">Resume Submission</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="date">Reminder Date *</label>
+                    <input type="date" id="date" required>
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Add details about this reminder..."
+                    ></textarea>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary" id="saveButton">
+                            Save Reminder
+                        </button>
+
+                        <button type="button" class="btn btn-light" id="cancelButton" style="display:none;">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="info-box">
+                    <strong>💡 Tip:</strong>
+                    Add application deadlines and interview dates
+                    as soon as you receive them. Check this page regularly.
+                </div>
+
+            </section>
+
+            <!-- REMINDER LIST -->
+
+            <section class="panel">
+
+                <div class="list-header">
+                    <h2>Your Reminders</h2>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search reminders..."
+                    >
+
+                    <select id="filterStatus">
+                        <option value="all">All Reminders</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                </div>
+
+                <div id="notificationList"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Placement Preparation Portal. All Rights Reserved.
+    </footer>
+
+    <script>
+
+        const STORAGE_KEY = "placementNotifications";
+
+        const form = document.getElementById("notificationForm");
+        const titleInput = document.getElementById("title");
+        const companyInput = document.getElementById("company");
+        const categoryInput = document.getElementById("category");
+        const dateInput = document.getElementById("date");
+        const descriptionInput = document.getElementById("description");
+
+        const editIdInput = document.getElementById("editId");
+        const notificationList = document.getElementById("notificationList");
+
+        const searchInput = document.getElementById("searchInput");
+        const filterStatus = document.getElementById("filterStatus");
+
+        const cancelButton = document.getElementById("cancelButton");
+        const saveButton = document.getElementById("saveButton");
+
+        let notifications = loadNotifications();
+
+        function loadNotifications() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                return Array.isArray(saved) ? saved : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveNotifications() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications));
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+        }
+
+        function isCompleted(item) {
+            return item.completed === true;
+        }
+
+        function updateStats() {
+            const completed = notifications.filter(isCompleted).length;
+            const upcoming = notifications.length - completed;
+
+            document.getElementById("totalCount").textContent =
+                notifications.length;
+
+            document.getElementById("upcomingCount").textContent =
+                upcoming;
+
+            document.getElementById("completedCount").textContent =
+                completed;
+        }
+
+        function formatDate(date) {
+            if (!date) return "Date not available";
+
+            const parts = date.split("-");
+
+            if (parts.length !== 3) return date;
+
+            return new Date(
+                Number(parts[0]),
+                Number(parts[1]) - 1,
+                Number(parts[2])
+            ).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        function renderNotifications() {
+
+            updateStats();
+
+            const search = searchInput.value.toLowerCase().trim();
+            const filter = filterStatus.value;
+
+            let filtered = notifications.filter(item => {
+
+                const searchText = [
+                    item.title,
+                    item.company,
+                    item.category,
+                    item.description
+                ].join(" ").toLowerCase();
+
+                const matchesSearch = searchText.includes(search);
+
+                const matchesStatus =
+                    filter === "all" ||
+                    (filter === "completed" && isCompleted(item)) ||
+                    (filter === "upcoming" && !isCompleted(item));
+
+                return matchesSearch && matchesStatus;
+            });
+
+            filtered.sort((a, b) => {
+
+                if (isCompleted(a) !== isCompleted(b)) {
+                    return isCompleted(a) ? 1 : -1;
+                }
+
+                return a.date.localeCompare(b.date);
+            });
+
+            if (filtered.length === 0) {
+
+                notificationList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📅</div>
+                        <h3>No reminders found</h3>
+                        <p>Add a new reminder or change your search filters.</p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            notificationList.innerHTML = filtered.map(item => {
+
+                const completed = isCompleted(item);
+
+                return `
+                    <article class="notification-card">
+
+                        <div class="notification-top">
+
+                            <div>
+                                <h3>${escapeHTML(item.title)}</h3>
+
+                                <span class="category">
+                                    ${escapeHTML(item.category)}
+                                </span>
+                            </div>
+
+                            <span class="status ${completed ? "status-completed" : "status-upcoming"}">
+                                ${completed ? "Completed" : "Upcoming"}
+                            </span>
+
+                        </div>
+
+                        <div class="notification-date">
+                            📅 ${escapeHTML(formatDate(item.date))}
+                            ${item.company ? " &nbsp; | &nbsp; 🏢 " + escapeHTML(item.company) : ""}
+                        </div>
+
+                        ${
+                            item.description
+                            ? `<p class="description">${escapeHTML(item.description)}</p>`
+                            : ""
+                        }
+
+                        <div class="card-actions">
+
+                            <button
+                                class="btn ${completed ? "btn-light" : "btn-success"}"
+                                onclick="toggleComplete('${item.id}')"
+                            >
+                                ${completed ? "↩ Mark Pending" : "✓ Mark Complete"}
+                            </button>
+
+                            <button
+                                class="btn btn-light"
+                                onclick="editNotification('${item.id}')"
+                            >
+                                ✏ Edit
+                            </button>
+
+                            <button
+                                class="btn btn-danger"
+                                onclick="deleteNotification('${item.id}')"
+                            >
+                                🗑 Delete
+                            </button>
+
+                        </div>
+
+                    </article>
+                `;
+
+            }).join("");
+        }
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const title = titleInput.value.trim();
+            const company = companyInput.value.trim();
+            const category = categoryInput.value;
+            const date = dateInput.value;
+            const description = descriptionInput.value.trim();
+
+            if (!title || !category || !date) {
+                alert("Please fill in all required fields.");
+                return;
+            }
+
+            const selectedDate = new Date(date + "T00:00:00");
+
+            if (Number.isNaN(selectedDate.getTime())) {
+                alert("Please enter a valid date.");
+                return;
+            }
+
+            const editId = editIdInput.value;
+
+            if (editId) {
+
+                const index = notifications.findIndex(
+                    item => item.id === editId
+                );
+
+                if (index !== -1) {
+
+                    notifications[index] = {
+                        ...notifications[index],
+                        title,
+                        company,
+                        category,
+                        date,
+                        description
+                    };
+                }
+
+            } else {
+
+                notifications.push({
+                    id: Date.now().toString() + Math.random().toString(16).slice(2),
+                    title,
+                    company,
+                    category,
+                    date,
+                    description,
+                    completed: false
+                });
+
+            }
+
+            saveNotifications();
+            resetForm();
+            renderNotifications();
+
+        });
+
+        function editNotification(id) {
+
+            const item = notifications.find(
+                notification => notification.id === id
+            );
+
+            if (!item) return;
+
+            editIdInput.value = item.id;
+            titleInput.value = item.title;
+            companyInput.value = item.company || "";
+            categoryInput.value = item.category;
+            dateInput.value = item.date;
+            descriptionInput.value = item.description || "";
+
+            document.getElementById("formHeading").textContent =
+                "✏ Edit Reminder";
+
+            saveButton.textContent = "Update Reminder";
+            cancelButton.style.display = "block";
+
+            document.querySelector(".main-grid").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function deleteNotification(id) {
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this reminder?"
+            );
+
+            if (!confirmed) return;
+
+            notifications = notifications.filter(
+                item => item.id !== id
+            );
+
+            saveNotifications();
+            renderNotifications();
+
+            if (editIdInput.value === id) {
+                resetForm();
+            }
+        }
+
+        function toggleComplete(id) {
+
+            notifications = notifications.map(item => {
+
+                if (item.id === id) {
+                    return {
+                        ...item,
+                        completed: !isCompleted(item)
+                    };
+                }
+
+                return item;
+            });
+
+            saveNotifications();
+            renderNotifications();
+        }
+
+        function resetForm() {
+
+            form.reset();
+
+            editIdInput.value = "";
+
+            document.getElementById("formHeading").textContent =
+                "＋ Add New Reminder";
+
+            saveButton.textContent = "Save Reminder";
+            cancelButton.style.display = "none";
+        }
+
+        cancelButton.addEventListener("click", resetForm);
+
+        searchInput.addEventListener("input", renderNotifications);
+        filterStatus.addEventListener("change", renderNotifications);
+
+        renderNotifications();
+
+    </script>
+
+
+
+</body>
+</html>

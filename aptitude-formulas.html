@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptitude Formula Library | Placement Preparation Portal</title>
+<link rel="stylesheet" href="premium-theme.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:#253B4B}
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5%;background:rgba(255,255,255,.94);box-shadow:0 4px 20px rgba(30,60,80,.07)}
+.brand{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;color:#2878A5;text-decoration:none}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#526879;font-size:14px;font-weight:600}
+.nav-links a:hover{color:#2878A5}
+.container{width:min(1150px,92%);margin:auto;padding:35px 0 70px}
+.hero{padding:42px;border-radius:23px;background:linear-gradient(120deg,rgba(40,120,165,.95),rgba(84,169,154,.92));color:white;margin-bottom:25px}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.hero p{line-height:1.8;max-width:680px;margin:0;color:#f1f8fa}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat{background:white;padding:21px;border-radius:16px;box-shadow:0 7px 22px #263d4b0c}
+.stat span{font-size:13px;color:#748493}
+.stat h2{margin:8px 0 0;color:#2878A5;font-size:28px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.controls input,.controls select{padding:13px 15px;border:1px solid #dce5eb;border-radius:11px;font:inherit;background:white;outline:none}
+.controls input{flex:1;min-width:220px}
+.controls select{min-width:190px}
+.controls input:focus,.controls select:focus{border-color:#54A99A}
+.section-title{font-family:Manrope,sans-serif;font-size:23px;margin:30px 0 15px}
+.formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.formula-card{background:white;padding:22px;border-radius:17px;border:1px solid #e2eaee;box-shadow:0 7px 22px #263d4b0b;transition:.2s}
+.formula-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #263d4b15}
+.tag{font-size:11px;font-weight:800;color:#2878A5;text-transform:uppercase;letter-spacing:.7px}
+.formula-card h3{font-size:18px;margin:10px 0}
+.formula{background:#f0f6f8;padding:14px;border-radius:10px;font-weight:700;color:#246d8d;line-height:1.7;overflow-wrap:anywhere}
+.explanation{color:#748493;font-size:13px;line-height:1.7;margin:12px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.btn{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.primary{background:#2878A5;color:white}
+.light{background:#edf5f7;color:#2878A5}
+.btn:hover{opacity:.85}
+.empty{text-align:center;padding:30px;color:#84939e;background:white;border-radius:15px}
+.saved-section{margin-top:42px;background:#ffffffd9;padding:23px;border-radius:19px;border:1px solid #e2eaee}
+.footer{text-align:center;padding:28px;color:#748493;font-size:13px}
+@media(max-width:700px){
+.navbar{align-items:flex-start;flex-direction:column}
+.nav-links{gap:12px}
+.hero{padding:28px 22px}
+.stats{grid-template-columns:1fr}
+.formula-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<a href="index.html" class="brand">Placement Preparation Portal</a>
+<div class="nav-links">
+<a href="dashboard.html">Dashboard</a>
+<a href="aptitude.html">Aptitude</a>
+<a href="study-planner.html">Study Planner</a>
+<a href="performance.html">Performance</a>
+</div>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+<h1>Aptitude Formula Library 🧮</h1>
+<p>Revise important quantitative aptitude formulas in one place. Search, understand, copy and save formulas for faster placement preparation.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><span>Total Formulas</span><h2 id="totalCount">0</h2></div>
+<div class="stat"><span>Available Topics</span><h2 id="topicCount">0</h2></div>
+<div class="stat"><span>My Favourites</span><h2 id="savedCount">0</h2></div>
+</section>
+
+<h2 class="section-title">Explore Formulas</h2>
+
+<div class="controls">
+<input type="search" id="searchInput" placeholder="Search a formula or topic...">
+<select id="categoryFilter">
+<option value="All">All Topics</option>
+<option>Percentage</option>
+<option>Profit and Loss</option>
+<option>Interest</option>
+<option>Time and Work</option>
+<option>Speed, Time and Distance</option>
+<option>Average</option>
+<option>Number System</option>
+</select>
+</div>
+
+<div class="formula-grid" id="formulaGrid"></div>
+
+<section class="saved-section">
+<h2 class="section-title" style="margin-top:0">⭐ My Favourite Formulas</h2>
+<div class="formula-grid" id="savedGrid"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+© 2026 Placement Preparation Portal. Learn. Practice. Grow.
+</footer>
+
+<script>
+const formulas = [
+{
+id:1,topic:"Percentage",name:"Percentage",
+formula:"Percentage = (Value / Total Value) × 100",
+explanation:"To calculate what percentage one number represents of another. Example: 25 out of 100 = 25%."
+},
+{
+id:2,topic:"Percentage",name:"Percentage Increase",
+formula:"Increase % = (Increase / Original Value) × 100",
+explanation:"Used to calculate the percentage increase from an original value."
+},
+{
+id:3,topic:"Percentage",name:"Percentage Decrease",
+formula:"Decrease % = (Decrease / Original Value) × 100",
+explanation:"Used to calculate the percentage decrease from an original value."
+},
+{
+id:4,topic:"Percentage",name:"New Value After Increase",
+formula:"New Value = Original Value × (1 + R/100)",
+explanation:"R represents the percentage increase."
+},
+{
+id:5,topic:"Profit and Loss",name:"Profit",
+formula:"Profit = Selling Price − Cost Price",
+explanation:"Profit occurs when the selling price is greater than the cost price."
+},
+{
+id:6,topic:"Profit and Loss",name:"Loss",
+formula:"Loss = Cost Price − Selling Price",
+explanation:"Loss occurs when the cost price is greater than the selling price."
+},
+{
+id:7,topic:"Profit and Loss",name:"Profit Percentage",
+formula:"Profit % = (Profit / Cost Price) × 100",
+explanation:"Profit percentage is always calculated on cost price."
+},
+{
+id:8,topic:"Profit and Loss",name:"Loss Percentage",
+formula:"Loss % = (Loss / Cost Price) × 100",
+explanation:"Loss percentage is calculated using cost price."
+},
+{
+id:9,topic:"Interest",name:"Simple Interest",
+formula:"SI = (P × R × T) / 100",
+explanation:"P = Principal, R = Annual interest rate, T = Time in years."
+},
+{
+id:10,topic:"Interest",name:"Total Amount with Simple Interest",
+formula:"Amount = Principal + Simple Interest",
+explanation:"The final amount is the original principal plus simple interest."
+},
+{
+id:11,topic:"Interest",name:"Compound Amount",
+formula:"A = P(1 + R/100)^T",
+explanation:"Used when interest is compounded annually. P = Principal, R = Annual rate, T = Years."
+},
+{
+id:12,topic:"Interest",name:"Compound Interest",
+formula:"CI = A − P",
+explanation:"Compound interest is the final amount minus the original principal."
+},
+{
+id:13,topic:"Time and Work",name:"One Day Work",
+formula:"One Day Work = 1 / Number of Days",
+explanation:"If a person completes a job in 10 days, one day's work is 1/10."
+},
+{
+id:14,topic:"Time and Work",name:"Combined Work",
+formula:"Combined Rate = 1/A + 1/B",
+explanation:"If A and B work together, add their individual one-day work rates."
+},
+{
+id:15,topic:"Time and Work",name:"Combined Time",
+formula:"Time = (A × B) / (A + B)",
+explanation:"For two people completing the same work together, where A and B are their individual completion times."
+},
+{
+id:16,topic:"Speed, Time and Distance",name:"Speed",
+formula:"Speed = Distance / Time",
+explanation:"Speed tells us how much distance is covered per unit of time."
+},
+{
+id:17,topic:"Speed, Time and Distance",name:"Distance",
+formula:"Distance = Speed × Time",
+explanation:"Multiply speed by time to calculate distance."
+},
+{
+id:18,topic:"Speed, Time and Distance",name:"Time",
+formula:"Time = Distance / Speed",
+explanation:"Divide distance by speed to calculate the time taken."
+},
+{
+id:19,topic:"Speed, Time and Distance",name:"Kilometres per Hour to Metres per Second",
+formula:"km/h × 5/18 = m/s",
+explanation:"Multiply speed in kilometres per hour by 5/18 to convert it into metres per second."
+},
+{
+id:20,topic:"Speed, Time and Distance",name:"Metres per Second to Kilometres per Hour",
+formula:"m/s × 18/5 = km/h",
+explanation:"Multiply speed in metres per second by 18/5 to convert it into kilometres per hour."
+},
+{
+id:21,topic:"Average",name:"Average",
+formula:"Average = Sum of Observations / Number of Observations",
+explanation:"Add all values and divide by the total number of values."
+},
+{
+id:22,topic:"Average",name:"Total Sum",
+formula:"Sum = Average × Number of Observations",
+explanation:"Useful when the average and number of values are known."
+},
+{
+id:23,topic:"Average",name:"New Average",
+formula:"New Average = New Total Sum / New Number of Values",
+explanation:"Calculate the new total first, then divide by the updated number of values."
+},
+{
+id:24,topic:"Number System",name:"Sum of First n Natural Numbers",
+formula:"Sum = n(n + 1) / 2",
+explanation:"For example, 1 + 2 + 3 + 4 + 5 = 5 × 6 / 2 = 15."
+},
+{
+id:25,topic:"Number System",name:"Sum of First n Even Numbers",
+formula:"Sum = n(n + 1)",
+explanation:"For example, 2 + 4 + 6 + 8 = 4 × 5 = 20."
+},
+{
+id:26,topic:"Number System",name:"Sum of First n Odd Numbers",
+formula:"Sum = n²",
+explanation:"For example, 1 + 3 + 5 + 7 = 4² = 16."
+}
+];
+
+let favourites = JSON.parse(localStorage.getItem("aptitudeFavouriteFormulas") || "[]");
+
+const grid = document.getElementById("formulaGrid");
+const savedGrid = document.getElementById("savedGrid");
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g, char => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[char]));
+}
+
+function cardHTML(item, savedView=false){
+const isFavourite = favourites.includes(item.id);
+
+return `
+<article class="formula-card">
+<span class="tag">${escapeHTML(item.topic)}</span>
+<h3>${escapeHTML(item.name)}</h3>
+<div class="formula">${escapeHTML(item.formula)}</div>
+<p class="explanation">${escapeHTML(item.explanation)}</p>
+<div class="actions">
+<button class="btn primary" onclick="copyFormula(${item.id})">Copy Formula</button>
+<button class="btn light" onclick="toggleFavourite(${item.id})">
+${savedView ? "Remove Favourite" : (isFavourite ? "★ Saved" : "☆ Favourite")}
+</button>
+</div>
+</article>`;
+}
+
+function render(){
+const search = document.getElementById("searchInput").value.toLowerCase().trim();
+const category = document.getElementById("categoryFilter").value;
+
+const filtered = formulas.filter(item=>{
+const matchesSearch =
+item.name.toLowerCase().includes(search) ||
+item.topic.toLowerCase().includes(search) ||
+item.formula.toLowerCase().includes(search) ||
+item.explanation.toLowerCase().includes(search);
+
+const matchesCategory = category==="All" || item.topic===category;
+return matchesSearch && matchesCategory;
+});
+
+grid.innerHTML = filtered.length
+? filtered.map(item=>cardHTML(item)).join("")
+: `<div class="empty">No matching formulas found.</div>`;
+
+const saved = formulas.filter(item=>favourites.includes(item.id));
+
+savedGrid.innerHTML = saved.length
+? saved.map(item=>cardHTML(item,true)).join("")
+: `<div class="empty">You haven't saved any favourite formulas yet.</div>`;
+
+document.getElementById("totalCount").textContent = formulas.length;
+document.getElementById("topicCount").textContent = new Set(formulas.map(x=>x.topic)).size;
+document.getElementById("savedCount").textContent = favourites.length;
+}
+
+function toggleFavourite(id){
+if(favourites.includes(id)){
+favourites = favourites.filter(item=>item!==id);
+}else{
+favourites.push(id);
+}
+
+localStorage.setItem("aptitudeFavouriteFormulas",JSON.stringify(favourites));
+render();
+}
+
+function copyFormula(id){
+const item = formulas.find(x=>x.id===id);
+if(!item)return;
+
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(item.formula)
+.then(()=>alert("Formula copied successfully!"))
+.catch(()=>alert("Unable to copy. Please select and copy the formula manually."));
+}else{
+alert("Clipboard access is unavailable here. Please select and copy the formula manually.");
+}
+}
+
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("categoryFilter").addEventListener("change",render);
+
+render();
+</script>
+
+
+
+</body>
+</html>

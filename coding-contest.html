@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coding Contest Arena | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #253B4B;
+    margin: 0;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+.navbar {
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e7edf1;
+    padding: 17px 0;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    color: #2878A5;
+    text-decoration: none;
+    font-size: 19px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #526879;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #2878A5;
+}
+
+.hero {
+    padding: 60px 0 30px;
+}
+
+.eyebrow {
+    color: #2878A5;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1, h2, h3 {
+    font-family: Manrope, sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #748493;
+    max-width: 680px;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e8eef2;
+    border-radius: 18px;
+    padding: 23px;
+    box-shadow: 0 8px 25px rgba(37,59,75,.045);
+}
+
+.stat-label {
+    color: #748493;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: 800;
+    color: #2878A5;
+    margin-top: 8px;
+}
+
+.contest-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    margin: 25px 0;
+    align-items: start;
+}
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin: 20px 0;
+}
+
+.level-card {
+    border: 1px solid #e1e9ee;
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    background: #fff;
+    text-align: left;
+    transition: .2s;
+}
+
+.level-card:hover {
+    border-color: #54A99A;
+    transform: translateY(-2px);
+}
+
+.level-card.selected {
+    border-color: #2878A5;
+    background: #f0f7fa;
+    box-shadow: 0 0 0 2px rgba(40,120,165,.1);
+}
+
+.level-card strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.level-card span {
+    font-size: 12px;
+    color: #748493;
+}
+
+.btn {
+    border: none;
+    border-radius: 11px;
+    padding: 13px 19px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: #2878A5;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1f648b;
+}
+
+.btn-light {
+    background: #edf4f7;
+    color: #2878A5;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.contest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.timer {
+    padding: 10px 15px;
+    background: #edf5f8;
+    color: #2878A5;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.question-progress {
+    height: 8px;
+    background: #edf2f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 22px;
+}
+
+.question-progress div {
+    height: 100%;
+    background: linear-gradient(90deg, #2878A5, #54A99A);
+    width: 0;
+    transition: width .2s;
+}
+
+.question-text {
+    font-size: 20px;
+    line-height: 1.6;
+    font-weight: 700;
+    margin: 20px 0;
+    white-space: pre-wrap;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    border: 1px solid #dce5eb;
+    background: #fbfdfe;
+    padding: 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: #253B4B;
+}
+
+.option:hover {
+    border-color: #54A99A;
+    background: #f4faf8;
+}
+
+.option.selected {
+    border-color: #2878A5;
+    background: #edf5f8;
+}
+
+.question-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+}
+
+.sidebar p {
+    color: #748493;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.result-score {
+    font-size: 58px;
+    font-weight: 800;
+    color: #2878A5;
+    margin: 15px 0;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.result-details div {
+    padding: 15px;
+    background: #f5f9fb;
+    border-radius: 12px;
+}
+
+.result-details strong {
+    display: block;
+    font-size: 23px;
+    color: #2878A5;
+}
+
+.result-details span {
+    font-size: 12px;
+    color: #748493;
+}
+
+.review-item {
+    border: 1px solid #e8eef2;
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 13px;
+}
+
+.review-item p {
+    font-size: 13px;
+    color: #748493;
+    line-height: 1.6;
+}
+
+.correct {
+    color: #31845b;
+    font-weight: 700;
+}
+
+.wrong {
+    color: #c14d46;
+    font-weight: 700;
+}
+
+.history-list {
+    display: grid;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #edf1f4;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.history-item span {
+    color: #748493;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #748493;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #748493;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .contest-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .stats, .difficulty-options, .result-details {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .question-text {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="brand">Placement Preparation Portal</a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="coding.html">Coding</a>
+            <a href="dsa-roadmap.html">DSA Roadmap</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">Test Your Problem-Solving Skills</div>
+        <h1>Coding Contest Arena</h1>
+        <p>
+            Challenge yourself with programming and computer science questions.
+            Choose a difficulty level, complete the timed contest and review
+            your answers to improve your preparation.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <div class="stat-label">Total Contests</div>
+            <div class="stat-value" id="totalContests">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Average Score</div>
+            <div class="stat-value" id="averageScore">0%</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Best Score</div>
+            <div class="stat-value" id="bestScore">0%</div>
+        </div>
+    </section>
+
+    <section class="contest-layout">
+
+        <div>
+
+            <section class="card" id="setupSection">
+                <h2>Choose Your Challenge</h2>
+                <p class="muted">
+                    Select a difficulty level to begin your timed contest.
+                </p>
+
+                <div class="difficulty-options">
+                    <button class="level-card selected" data-level="Easy">
+                        <strong>Easy</strong>
+                        <span>10 questions · 5 minutes</span>
+                    </button>
+
+                    <button class="level-card" data-level="Medium">
+                        <strong>Medium</strong>
+                        <span>10 questions · 8 minutes</span>
+                    </button>
+
+                    <button class="level-card" data-level="Hard">
+                        <strong>Hard</strong>
+                        <span>10 questions · 12 minutes</span>
+                    </button>
+                </div>
+
+                <button class="btn btn-primary" id="startButton">
+                    Start Contest →
+                </button>
+            </section>
+
+            <section class="card hidden" id="contestSection">
+
+                <div class="contest-header">
+                    <div>
+                        <span class="eyebrow" id="contestLevel">Easy Contest</span>
+                        <h2 id="questionCounter">Question 1 of 10</h2>
+                    </div>
+
+                    <div class="timer" id="timer">05:00</div>
+                </div>
+
+                <div class="question-progress">
+                    <div id="questionProgress"></div>
+                </div>
+
+                <div class="question-text" id="questionText"></div>
+
+                <div class="options" id="options"></div>
+
+                <div class="question-actions">
+                    <button class="btn btn-light" id="previousButton">
+                        ← Previous
+                    </button>
+
+                    <button class="btn btn-primary" id="nextButton">
+                        Next →
+                    </button>
+                </div>
+
+                <button class="btn btn-primary hidden"
+                    id="submitButton"
+                    style="width:100%; margin-top:15px;">
+                    Submit Contest
+                </button>
+
+            </section>
+
+            <section class="card hidden" id="resultSection">
+                <div class="result">
+                    <div class="eyebrow">Contest Completed</div>
+                    <h2>Your Performance</h2>
+
+                    <div class="result-score" id="resultPercentage">0%</div>
+
+                    <p class="muted" id="resultMessage"></p>
+
+                    <div class="result-details">
+                        <div>
+                            <strong id="correctCount">0</strong>
+                            <span>Correct</span>
+                        </div>
+
+                        <div>
+                            <strong id="wrongCount">0</strong>
+                            <span>Incorrect</span>
+                        </div>
+
+                        <div>
+                            <strong id="unansweredCount">0</strong>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="reviewButton">
+                        Review Answers
+                    </button>
+
+                    <button class="btn btn-light" id="againButton">
+                        Try Another Contest
+                    </button>
+                </div>
+
+                <div id="reviewSection" class="hidden">
+                    <h2>Answer Review</h2>
+                    <div id="reviewList"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="card sidebar">
+            <h3>Contest Guidelines</h3>
+
+            <p>
+                <strong>1. Read carefully</strong><br>
+                Understand each question before selecting an answer.
+            </p>
+
+            <p>
+                <strong>2. Manage time</strong><br>
+                Keep track of the countdown timer.
+            </p>
+
+            <p>
+                <strong>3. Review answers</strong><br>
+                Learn from both correct and incorrect responses.
+            </p>
+
+            <p>
+                <strong>4. Practise regularly</strong><br>
+                Consistency improves problem-solving ability.
+            </p>
+
+            <hr style="border:0;border-top:1px solid #edf1f4;margin:20px 0;">
+
+            <h3>Your Contest History</h3>
+            <div class="history-list" id="historyList"></div>
+        </aside>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Practice. Improve. Achieve.
+</footer>
+
+<script>
+const STORAGE_KEY = "codingContestHistory";
+
+const questionBank = {
+
+Easy: [
+{
+q: "What is the output of the following Java code?\n\nint x = 5;\nSystem.out.println(x++);",
+options: ["4", "5", "6", "Error"],
+answer: 1,
+explanation: "Post-increment prints the current value first, then increases it."
+},
+{
+q: "Which data structure follows LIFO?",
+options: ["Queue", "Stack", "Array", "Linked List"],
+answer: 1,
+explanation: "A stack follows Last In, First Out."
+},
+{
+q: "What is the time complexity of accessing an array element by index?",
+options: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+answer: 2,
+explanation: "Array indexing provides constant-time access."
+},
+{
+q: "Which keyword is used to create an object in Java?",
+options: ["class", "new", "this", "static"],
+answer: 1,
+explanation: "The new keyword creates an object."
+},
+{
+q: "Which loop executes at least once?",
+options: ["for", "while", "do-while", "foreach"],
+answer: 2,
+explanation: "A do-while loop checks its condition after executing the body."
+},
+{
+q: "Which symbol is used for comments in Python?",
+options: ["//", "#", "/*", "<!--"],
+answer: 1,
+explanation: "Python uses # for single-line comments."
+},
+{
+q: "What is the result of 10 % 3?",
+options: ["1", "2", "3", "0"],
+answer: 0,
+explanation: "The modulus operator returns the remainder. 10 divided by 3 leaves 1."
+},
+{
+q: "Which of these is a linear data structure?",
+options: ["Tree", "Graph", "Array", "Heap"],
+answer: 2,
+explanation: "Array elements are arranged in a linear sequence."
+},
+{
+q: "Which method is commonly used to find an element in a sorted array efficiently?",
+options: ["Linear search", "Binary search", "Bubble sort", "DFS"],
+answer: 1,
+explanation: "Binary search repeatedly halves the search range."
+},
+{
+q: "What does HTML stand for?",
+options: [
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Hyper Tool Multi Language",
+"Home Text Markup Language"
+],
+answer: 0,
+explanation: "HTML stands for Hyper Text Markup Language."
+}
+],
+
+Medium: [
+{
+q: "What is the time complexity of binary search on a sorted array?",
+options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+answer: 1,
+explanation: "Binary search halves the search space in each step."
+},
+{
+q: "Which traversal of a Binary Search Tree gives sorted values?",
+options: ["Preorder", "Postorder", "Inorder", "Level order"],
+answer: 2,
+explanation: "Inorder traversal visits left subtree, root and right subtree."
+},
+{
+q: "What is the output of this Python code?\n\nprint([1, 2, 3][::-1])",
+options: ["[1, 2, 3]", "[3, 2, 1]", "[2, 1, 3]", "Error"],
+answer: 1,
+explanation: "The slice with step -1 reverses the list."
+},
+{
+q: "Which algorithm is commonly used to find the shortest path in a graph with non-negative edge weights?",
+options: ["DFS", "Dijkstra's algorithm", "Bubble sort", "Binary search"],
+answer: 1,
+explanation: "Dijkstra's algorithm finds shortest paths with non-negative edge weights."
+},
+{
+q: "What is the average time complexity of searching in a well-distributed hash table?",
+options: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+answer: 2,
+explanation: "Hash table search is O(1) on average, though worst-case can be O(n)."
+},
+{
+q: "Which data structure is generally used for BFS?",
+options: ["Stack", "Queue", "Heap", "Tree"],
+answer: 1,
+explanation: "BFS uses a queue to explore nodes level by level."
+},
+{
+q: "What is the time complexity of merge sort?",
+options: ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+answer: 1,
+explanation: "Merge sort divides the input and merges sorted parts in O(n log n) time."
+},
+{
+q: "Which concept allows a class to acquire properties of another class?",
+options: ["Encapsulation", "Inheritance", "Abstraction", "Polymorphism"],
+answer: 1,
+explanation: "Inheritance allows a class to reuse and extend another class."
+},
+{
+q: "Which SQL command is used to retrieve records?",
+options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+answer: 2,
+explanation: "SELECT retrieves data from database tables."
+},
+{
+q: "What is the space complexity of an iterative binary search?",
+options: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+answer: 2,
+explanation: "The iterative version uses a fixed number of extra variables."
+}
+],
+
+Hard: [
+{
+q: "What is the time complexity of finding the longest increasing subsequence using the optimized binary-search approach?",
+options: ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+answer: 1,
+explanation: "The optimized method uses binary search for each element, giving O(n log n)."
+},
+{
+q: "Which technique is commonly used to solve the 0/1 Knapsack problem optimally for integer capacities?",
+options: ["Greedy only", "Dynamic Programming", "Binary Search only", "DFS only"],
+answer: 1,
+explanation: "Dynamic programming considers the best value for each item and capacity state."
+},
+{
+q: "Which algorithm can find a minimum spanning tree?",
+options: ["Dijkstra", "Kruskal", "Binary Search", "KMP"],
+answer: 1,
+explanation: "Kruskal's algorithm builds a minimum spanning tree by selecting edges in increasing weight order."
+},
+{
+q: "What is the worst-case time complexity of Quick Sort?",
+options: ["O(n log n)", "O(n)", "O(n²)", "O(log n)"],
+answer: 2,
+explanation: "Poor pivot choices can produce highly unbalanced partitions."
+},
+{
+q: "Which data structure is commonly used to implement a priority queue efficiently?",
+options: ["Heap", "Stack", "Linked list only", "Queue only"],
+answer: 0,
+explanation: "A binary heap supports efficient priority queue operations."
+},
+{
+q: "Which algorithm is used for pattern matching in strings and has linear time complexity?",
+options: ["KMP", "Bubble Sort", "Prim", "Dijkstra"],
+answer: 0,
+explanation: "Knuth-Morris-Pratt uses a prefix table to achieve O(n + m) matching."
+},
+{
+q: "What is the time complexity of inserting an element into a binary heap?",
+options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+answer: 1,
+explanation: "The new element may move up the heap height, which is O(log n)."
+},
+{
+q: "Which technique is used to avoid repeated computation in recursive problems?",
+options: ["Memoization", "Linear search", "Sorting", "Hash collision"],
+answer: 0,
+explanation: "Memoization stores previously calculated results."
+},
+{
+q: "Which traversal is generally used to detect a cycle in an undirected graph?",
+options: ["DFS with parent tracking", "Inorder", "Binary search", "Merge sort"],
+answer: 0,
+explanation: "DFS can detect a visited neighbour that is not the current node's parent."
+},
+{
+q: "What is the time complexity of Floyd-Warshall's all-pairs shortest path algorithm?",
+options: ["O(V)", "O(V log V)", "O(V²)", "O(V³)"],
+answer: 3,
+explanation: "The algorithm uses three nested loops over the vertices."
+}
+]
+};
+
+let selectedLevel = "Easy";
+let questions = [];
+let answers = {};
+let currentIndex = 0;
+let timerInterval = null;
+let remainingSeconds = 0;
+let contestFinished = false;
+let lastResult = null;
+
+let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+const setupSection = document.getElementById("setupSection");
+const contestSection = document.getElementById("contestSection");
+const resultSection = document.getElementById("resultSection");
+
+function updateHistory() {
+    document.getElementById("totalContests").textContent = history.length;
+
+    const average = history.length
+        ? Math.round(history.reduce((sum, item) => sum + item.percentage, 0) / history.length)
+        : 0;
+
+    const best = history.length
+        ? Math.max(...history.map(item => item.percentage))
+        : 0;
+
+    document.getElementById("averageScore").textContent = average + "%";
+    document.getElementById("bestScore").textContent = best + "%";
+
+    const list = document.getElementById("historyList");
+
+    if (!history.length) {
+        list.innerHTML = '<div class="empty">No contests completed yet.</div>';
+        return;
+    }
+
+    list.innerHTML = history.slice(0, 5).map(item => `
+        <div class="history-item">
+            <div>
+                <strong>${item.level} Contest</strong><br>
+                <span>${escapeHTML(item.date)}</span>
+            </div>
+            <strong>${item.percentage}%</strong>
+        </div>
+    `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+document.querySelectorAll(".level-card").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".level-card").forEach(item =>
+            item.classList.remove("selected")
+        );
+
+        button.classList.add("selected");
+        selectedLevel = button.dataset.level;
+    });
+});
+
+function startContest() {
+    questions = questionBank[selectedLevel].map(question => ({
+        ...question,
+        options: [...question.options]
+    }));
+
+    answers = {};
+    currentIndex = 0;
+    contestFinished = false;
+    lastResult = null;
+
+    remainingSeconds = {
+        Easy: 300,
+        Medium: 480,
+        Hard: 720
+    }[selectedLevel];
+
+    setupSection.classList.add("hidden");
+    resultSection.classList.add("hidden");
+    contestSection.classList.remove("hidden");
+
+    document.getElementById("contestLevel").textContent =
+        selectedLevel + " Contest";
+
+    renderQuestion();
+    updateTimer();
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimer();
+
+        if (remainingSeconds <= 0) {
+            finishContest();
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+
+    document.getElementById("timer").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function renderQuestion() {
+    const question = questions[currentIndex];
+
+    document.getElementById("questionCounter").textContent =
+        `Question ${currentIndex + 1} of ${questions.length}`;
+
+    document.getElementById("questionProgress").style.width =
+        ((currentIndex + 1) / questions.length * 100) + "%";
+
+    document.getElementById("questionText").textContent = question.q;
+
+    document.getElementById("options").innerHTML =
+        question.options.map((option, index) => `
+            <button class="option ${
+                answers[currentIndex] === index ? "selected" : ""
+            }" data-option="${index}">
+                ${String.fromCharCode(65 + index)}. ${escapeHTML(option)}
+            </button>
+        `).join("");
+
+    document.getElementById("previousButton").disabled =
+        currentIndex === 0;
+
+    const lastQuestion = currentIndex === questions.length - 1;
+
+    document.getElementById("nextButton").classList.toggle(
+        "hidden", lastQuestion
+    );
+
+    document.getElementById("submitButton").classList.toggle(
+        "hidden", !lastQuestion
+    );
+}
+
+document.getElementById("options").addEventListener("click", event => {
+    const button = event.target.closest("[data-option]");
+    if (!button || contestFinished) return;
+
+    answers[currentIndex] = Number(button.dataset.option);
+    renderQuestion();
+});
+
+document.getElementById("previousButton").addEventListener("click", () => {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+    }
+});
+
+document.getElementById("nextButton").addEventListener("click", () => {
+    if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+    }
+});
+
+document.getElementById("submitButton").addEventListener("click", () => {
+    if (confirm("Are you sure you want to submit your contest?")) {
+        finishContest();
+    }
+});
+
+function finishContest() {
+    if (contestFinished) return;
+
+    contestFinished = true;
+    clearInterval(timerInterval);
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    questions.forEach((question, index) => {
+        if (answers[index] === undefined) {
+            unanswered++;
+        } else if (answers[index] === question.answer) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    const percentage = Math.round((correct / questions.length) * 100);
+
+    const result = {
+        level: selectedLevel,
+        date: new Date().toLocaleString(),
+        correct,
+        wrong,
+        unanswered,
+        percentage
+    };
+
+    history.unshift(result);
+    history = history.slice(0, 50);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+
+    lastResult = result;
+
+    contestSection.classList.add("hidden");
+    resultSection.classList.remove("hidden");
+
+    document.getElementById("resultPercentage").textContent =
+        percentage + "%";
+
+    document.getElementById("correctCount").textContent = correct;
+    document.getElementById("wrongCount").textContent = wrong;
+    document.getElementById("unansweredCount").textContent = unanswered;
+
+    document.getElementById("resultMessage").textContent =
+        percentage >= 80
+            ? "Excellent work! You have demonstrated strong understanding."
+            : percentage >= 50
+                ? "Good effort! Review the explanations and practise again."
+                : "Keep learning. Review the concepts and try another contest.";
+
+    updateHistory();
+}
+
+document.getElementById("reviewButton").addEventListener("click", () => {
+    const reviewSection = document.getElementById("reviewSection");
+    const reviewList = document.getElementById("reviewList");
+
+    reviewSection.classList.remove("hidden");
+
+    reviewList.innerHTML = questions.map((question, index) => {
+        const selected = answers[index];
+        const isCorrect = selected === question.answer;
+
+        return `
+            <div class="review-item">
+                <strong>${index + 1}. ${escapeHTML(question.q)}</strong>
+
+                <p>
+                    Your answer:
+                    <span class="${isCorrect ? "correct" : "wrong"}">
+                        ${selected === undefined
+                            ? "Not answered"
+                            : escapeHTML(question.options[selected])}
+                    </span>
+                </p>
+
+                <p>
+                    Correct answer:
+                    <span class="correct">
+                        ${escapeHTML(question.options[question.answer])}
+                    </span>
+                </p>
+
+                <p>${escapeHTML(question.explanation)}</p>
+            </div>
+        `;
+    }).join("");
+
+    reviewSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+document.getElementById("againButton").addEventListener("click", () => {
+    clearInterval(timerInterval);
+
+    resultSection.classList.add("hidden");
+    contestSection.classList.add("hidden");
+    setupSection.classList.remove("hidden");
+
+    document.getElementById("reviewSection").classList.add("hidden");
+});
+
+document.getElementById("startButton").addEventListener("click", startContest);
+
+updateHistory();
+</script>
+
+
+
+</body>
+</html>

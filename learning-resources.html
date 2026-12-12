@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Resources | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .page-container {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 35px 0 70px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 5%;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(30,60,80,0.07);
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #526879;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, rgba(40,120,165,.94), rgba(84,169,154,.91));
+            color: white;
+            padding: 45px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(40,120,165,.15);
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            margin: 0;
+            color: rgba(255,255,255,.92);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(35,65,85,.07);
+        }
+
+        .stat-card span {
+            font-size: 13px;
+            color: #748493;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            margin: 8px 0 0;
+            color: #2878A5;
+        }
+
+        .section-heading {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            margin: 35px 0 18px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .controls input,
+        .controls select,
+        .form-group input,
+        .form-group select {
+            padding: 13px 15px;
+            border: 1px solid #dce5eb;
+            border-radius: 11px;
+            background: white;
+            font: inherit;
+            outline: none;
+        }
+
+        .controls input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .controls select {
+            min-width: 170px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #54A99A;
+            box-shadow: 0 0 0 3px rgba(84,169,154,.12);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border: 1px solid rgba(210,225,235,.8);
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(35,65,85,.06);
+            transition: .25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(35,65,85,.11);
+        }
+
+        .resource-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #edf6f8;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .category-label {
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .resource-card h3 {
+            margin: 9px 0;
+            font-size: 19px;
+        }
+
+        .resource-card p {
+            color: #748493;
+            line-height: 1.65;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 15px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #2878A5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d638b;
+        }
+
+        .btn-light {
+            background: #edf5f7;
+            color: #2878A5;
+        }
+
+        .btn-light:hover {
+            background: #dcecf0;
+        }
+
+        .btn-danger {
+            background: #fff0ef;
+            color: #c45d55;
+        }
+
+        .saved-section {
+            background: rgba(255,255,255,.82);
+            border: 1px solid #e1e9ed;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 45px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #84939e;
+            padding: 30px 10px;
+        }
+
+        .add-resource {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(35,65,85,.06);
+            margin-top: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 30px 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="coding.html">Coding</a>
+        <a href="study-planner.html">Study Planner</a>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <section class="hero">
+        <h1>Learning Resources Library 📚</h1>
+        <p>
+            Discover useful learning materials, explore trusted documentation,
+            and build your own collection of resources for placement preparation.
+            Learn something new every day.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Available Resources</span>
+            <h2 id="totalResources">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>My Saved Resources</span>
+            <h2 id="savedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>My Custom Resources</span>
+            <h2 id="customCount">0</h2>
+        </div>
+    </section>
+
+    <h2 class="section-heading">Explore Resources</h2>
+
+    <div class="controls">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search Java, Python, SQL, HTML..."
+        >
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Database">Database</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Interview">Interview</option>
+        </select>
+    </div>
+
+    <div class="resource-grid" id="resourceGrid"></div>
+
+    <section class="saved-section">
+        <h2 class="section-heading" style="margin-top:0">
+            ⭐ My Saved Resources
+        </h2>
+
+        <div class="resource-grid" id="savedGrid"></div>
+    </section>
+
+    <section class="add-resource">
+        <h2 class="section-heading" style="margin-top:0">
+            Add Your Own Resource
+        </h2>
+
+        <p style="color:#748493; line-height:1.7">
+            Found a useful tutorial, video, or website? Add it to your
+            personal learning library.
+        </p>
+
+        <form id="resourceForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="resourceTitle">Resource Name</label>
+                    <input
+                        type="text"
+                        id="resourceTitle"
+                        placeholder="Example: Java Complete Tutorial"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceCategory">Category</label>
+                    <select id="resourceCategory" required>
+                        <option value="">Choose Category</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Database">Database</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Interview">Interview</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="resourceDescription">Description</label>
+                    <input
+                        type="text"
+                        id="resourceDescription"
+                        placeholder="What will you learn from this resource?"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="resourceUrl">Resource Website URL</label>
+                    <input
+                        type="url"
+                        id="resourceUrl"
+                        placeholder="https://example.com"
+                        required
+                    >
+                </div>
+
+                <div class="full-width">
+                    <button class="btn btn-primary" type="submit">
+                        + Add Resource
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn. Practice. Grow.
+</footer>
+
+<script>
+    const defaultResources = [
+        {
+            id: "java",
+            title: "Java Documentation",
+            category: "Programming",
+            icon: "☕",
+            description: "Explore Java language concepts, classes, methods and official documentation.",
+            url: "https://docs.oracle.com/en/java/"
+        },
+        {
+            id: "python",
+            title: "Python Documentation",
+            category: "Programming",
+            icon: "🐍",
+            description: "Learn Python syntax, functions, data structures and programming concepts.",
+            url: "https://docs.python.org/3/"
+        },
+        {
+            id: "javascript",
+            title: "JavaScript Guide",
+            category: "Web Development",
+            icon: "💻",
+            description: "Understand JavaScript fundamentals, functions, objects and modern features.",
+            url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        },
+        {
+            id: "html",
+            title: "HTML Learning Guide",
+            category: "Web Development",
+            icon: "🌐",
+            description: "Learn how to structure websites using HTML elements and semantic tags.",
+            url: "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+            id: "css",
+            title: "CSS Learning Guide",
+            category: "Web Development",
+            icon: "🎨",
+            description: "Explore layouts, responsive design, animations and styling techniques.",
+            url: "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        },
+        {
+            id: "sql",
+            title: "SQLBolt",
+            category: "Database",
+            icon: "🗄️",
+            description: "Practice SQL through interactive lessons and database exercises.",
+            url: "https://sqlbolt.com/"
+        },
+        {
+            id: "mongodb",
+            title: "MongoDB University",
+            category: "Database",
+            icon: "🍃",
+            description: "Explore MongoDB courses and learn NoSQL database concepts.",
+            url: "https://learn.mongodb.com/"
+        },
+        {
+            id: "dsa",
+            title: "GeeksforGeeks",
+            category: "Computer Science",
+            icon: "🧠",
+            description: "Study data structures, algorithms, programming and computer science topics.",
+            url: "https://www.geeksforgeeks.org/"
+        },
+        {
+            id: "git",
+            title: "Git Documentation",
+            category: "Computer Science",
+            icon: "🔧",
+            description: "Learn version control, repositories, commits and collaborative development.",
+            url: "https://git-scm.com/doc"
+        },
+        {
+            id: "interview",
+            title: "Interview Preparation",
+            category: "Interview",
+            icon: "🎯",
+            description: "Explore technical interview preparation resources and practice topics.",
+            url: "https://www.interviewbit.com/"
+        },
+        {
+            id: "react",
+            title: "React Documentation",
+            category: "Web Development",
+            icon: "⚛️",
+            description: "Learn React components, state, props and modern frontend development.",
+            url: "https://react.dev/learn"
+        },
+        {
+            id: "node",
+            title: "Node.js Documentation",
+            category: "Programming",
+            icon: "🟢",
+            description: "Understand server-side JavaScript and backend development with Node.js.",
+            url: "https://nodejs.org/en/learn"
+        }
+    ];
+
+    let savedResources = JSON.parse(
+        localStorage.getItem("savedLearningResources") || "[]"
+    );
+
+    let customResources = JSON.parse(
+        localStorage.getItem("customLearningResources") || "[]"
+    );
+
+    const resourceGrid = document.getElementById("resourceGrid");
+    const savedGrid = document.getElementById("savedGrid");
+
+    function saveData() {
+        localStorage.setItem(
+            "savedLearningResources",
+            JSON.stringify(savedResources)
+        );
+
+        localStorage.setItem(
+            "customLearningResources",
+            JSON.stringify(customResources)
+        );
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function validUrl(url) {
+        try {
+            const parsed = new URL(url);
+            return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+            return false;
+        }
+    }
+
+    function isSaved(id) {
+        return savedResources.includes(id);
+    }
+
+    function createCard(resource, isCustom = false, isSavedSection = false) {
+        const saved = isSaved(resource.id);
+
+        return `
+            <article class="resource-card">
+
+                <div class="resource-icon">
+                    ${escapeHTML(resource.icon || "📘")}
+                </div>
+
+                <span class="category-label">
+                    ${escapeHTML(resource.category)}
+                </span>
+
+                <h3>${escapeHTML(resource.title)}</h3>
+
+                <p>${escapeHTML(resource.description)}</p>
+
+                <div class="card-actions">
+
+                    <a
+                        href="${escapeHTML(resource.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary"
+                    >
+                        Visit Resource ↗
+                    </a>
+
+                    ${
+                        isSavedSection
+                        ? `
+                            <button
+                                class="btn btn-light"
+                                onclick="removeSaved('${escapeHTML(resource.id)}')"
+                            >
+                                Remove
+                            </button>
+                        `
+                        : `
+                            <button
+                                class="btn btn-light"
+                                onclick="toggleSave('${escapeHTML(resource.id)}')"
+                            >
+                                ${saved ? "★ Saved" : "☆ Save"}
+                            </button>
+                        `
+                    }
+
+                    ${
+                        isCustom
+                        ? `
+                            <button
+                                class="btn btn-danger"
+                                onclick="deleteCustom('${escapeHTML(resource.id)}')"
+                            >
+                                Delete
+                            </button>
+                        `
+                        : ""
+                    }
+
+                </div>
+            </article>
+        `;
+    }
+
+    function getAllResources() {
+        return [...defaultResources, ...customResources];
+    }
+
+    function renderResources() {
+        const search = document
+            .getElementById("searchInput")
+            .value.toLowerCase()
+            .trim();
+
+        const category = document.getElementById("categoryFilter").value;
+
+        const filtered = getAllResources().filter(resource => {
+            const matchesSearch =
+                resource.title.toLowerCase().includes(search) ||
+                resource.description.toLowerCase().includes(search) ||
+                resource.category.toLowerCase().includes(search);
+
+            const matchesCategory =
+                category === "All" || resource.category === category;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        resourceGrid.innerHTML = filtered.length
+            ? filtered.map(resource =>
+                createCard(
+                    resource,
+                    customResources.some(item => item.id === resource.id)
+                )
+            ).join("")
+            : `<div class="empty-state">No matching resources found.</div>`;
+
+        renderSavedResources();
+        updateStats();
+    }
+
+    function renderSavedResources() {
+        const all = getAllResources();
+
+        const saved = all.filter(resource =>
+            savedResources.includes(resource.id)
+        );
+
+        savedGrid.innerHTML = saved.length
+            ? saved.map(resource =>
+                createCard(
+                    resource,
+                    customResources.some(item => item.id === resource.id),
+                    true
+                )
+            ).join("")
+            : `<div class="empty-state">
+                    You have not saved any resources yet.
+               </div>`;
+    }
+
+    function toggleSave(id) {
+        if (isSaved(id)) {
+            savedResources = savedResources.filter(item => item !== id);
+        } else {
+            savedResources.push(id);
+        }
+
+        saveData();
+        renderResources();
+    }
+
+    function removeSaved(id) {
+        savedResources = savedResources.filter(item => item !== id);
+        saveData();
+        renderResources();
+    }
+
+    function deleteCustom(id) {
+        if (!confirm("Are you sure you want to delete this resource?")) {
+            return;
+        }
+
+        customResources = customResources.filter(item => item.id !== id);
+        savedResources = savedResources.filter(item => item !== id);
+
+        saveData();
+        renderResources();
+    }
+
+    function updateStats() {
+        document.getElementById("totalResources").textContent =
+            getAllResources().length;
+
+        document.getElementById("savedCount").textContent =
+            savedResources.length;
+
+        document.getElementById("customCount").textContent =
+            customResources.length;
+    }
+
+    document.getElementById("searchInput")
+        .addEventListener("input", renderResources);
+
+    document.getElementById("categoryFilter")
+        .addEventListener("change", renderResources);
+
+    document.getElementById("resourceForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById("resourceTitle").value.trim();
+            const category = document.getElementById("resourceCategory").value;
+            const description = document.getElementById("resourceDescription").value.trim();
+            const url = document.getElementById("resourceUrl").value.trim();
+
+            if (!title || !category || !description || !url) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            if (!validUrl(url)) {
+                alert("Please enter a valid HTTP or HTTPS website link.");
+                return;
+            }
+
+            const resource = {
+                id: "custom-" + Date.now(),
+                title,
+                category,
+                description,
+                url,
+                icon: "📘"
+            };
+
+            customResources.push(resource);
+
+            saveData();
+            this.reset();
+
+            renderResources();
+
+            alert("Your resource has been added successfully!");
+        });
+
+    renderResources();
+</script>
+
+
+
+</body>
+</html>

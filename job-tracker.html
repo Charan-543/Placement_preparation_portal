@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Application Tracker | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2878a5;
+            --teal: #54a99a;
+            --gold: #d6ad72;
+            --dark: #253b4b;
+            --muted: #748493;
+            --border: #e6edf2;
+            --soft: #f3f8fb;
+            --shadow: 0 12px 35px rgba(37,59,75,.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 7%;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 35px auto 65px;
+        }
+
+        .hero {
+            padding: 38px;
+            border-radius: 24px;
+            background: linear-gradient(120deg, rgba(40,120,165,.96), rgba(84,169,154,.92));
+            color: white;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            line-height: 1.7;
+            opacity: .94;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .stat-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+        }
+
+        .card {
+            background: rgba(255,255,255,.97);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+            margin-top: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--dark);
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(40,120,165,.09);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e668e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #eaf3f7;
+            color: var(--primary);
+        }
+
+        .btn-danger {
+            background: #fff0ed;
+            color: #bd5b4e;
+        }
+
+        .btn-light {
+            background: #f0f4f6;
+            color: var(--dark);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .toolbar select {
+            width: 210px;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .application-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            background: white;
+            transition: .2s;
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .application-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .company-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .role-name {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-applied {
+            background: #eaf3fb;
+            color: #2878a5;
+        }
+
+        .status-interview {
+            background: #fff5e7;
+            color: #a8782e;
+        }
+
+        .status-selected {
+            background: #e8f7ed;
+            color: #27814b;
+        }
+
+        .status-rejected {
+            background: #fff0ed;
+            color: #bd5b4e;
+        }
+
+        .status-hold {
+            background: #f0effa;
+            color: #6c62a5;
+        }
+
+        .application-details {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        .detail-row span:first-child {
+            color: var(--muted);
+        }
+
+        .detail-row span:last-child {
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .application-notes {
+            margin-top: 12px;
+            background: var(--soft);
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: var(--muted);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-actions button {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: var(--muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf7ef;
+            color: #267548;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ed;
+            color: #b74e41;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: 12px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 22px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid,
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 19px;
+            }
+
+            .toolbar select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement Preparation Portal
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="company-preparation.html">Companies</a>
+        <a href="performance.html">Performance</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="hero-tag">CAREER MANAGEMENT • PLACEMENT JOURNEY</span>
+
+        <h1>Your Job Application Tracker</h1>
+
+        <p>
+            Keep all your job applications organised in one place.
+            Track the companies you apply to, monitor interview progress,
+            and celebrate your placement achievements.
+        </p>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <p>Total Applications</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📨</div>
+            <p>Applied</p>
+            <h2 id="appliedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎤</div>
+            <p>Interviews</p>
+            <h2 id="interviewCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <p>Selected</p>
+            <h2 id="selectedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <p>On Hold</p>
+            <h2 id="holdCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- ADD APPLICATION -->
+
+    <section class="card" id="formSection">
+
+        <h2 class="section-heading" id="formTitle">
+            Add New Job Application
+        </h2>
+
+        <p class="muted">
+            Enter the details of a company where you have applied.
+        </p>
+
+        <form id="applicationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="company">Company Name *</label>
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Example: Deloitte"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Job Role *</label>
+                    <input
+                        type="text"
+                        id="role"
+                        placeholder="Example: Software Developer"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="applicationDate">Application Date *</label>
+                    <input type="date" id="applicationDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Application Status *</label>
+
+                    <select id="status" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview Scheduled">Interview Scheduled</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="On Hold">On Hold</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="jobLink">Job / Application Link (Optional)</label>
+
+                    <input
+                        type="url"
+                        id="jobLink"
+                        placeholder="https://company.com/careers"
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label for="notes">Notes (Optional)</label>
+
+                    <textarea
+                        id="notes"
+                        maxlength="1000"
+                        placeholder="Example: Online assessment completed. Waiting for interview update."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary" id="submitButton">
+                    + Add Application
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    id="cancelEditButton"
+                    style="display:none;"
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+            <div id="formMessage" class="message"></div>
+
+        </form>
+
+    </section>
+
+    <!-- APPLICATION LIST -->
+
+    <section class="card">
+
+        <h2 class="section-heading">Your Applications</h2>
+
+        <p class="muted">
+            Search, filter, edit, and manage your job applications.
+        </p>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search company or job role..."
+            >
+
+            <select id="filterStatus">
+                <option value="All">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+                <option value="On Hold">On Hold</option>
+            </select>
+
+        </div>
+
+        <div class="applications-grid" id="applicationsList"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Learn • Practise • Succeed.
+</footer>
+
+<script>
+    const STORAGE_KEY = "studentJobApplications";
+
+    const applicationForm = document.getElementById("applicationForm");
+    const applicationsList = document.getElementById("applicationsList");
+
+    const companyInput = document.getElementById("company");
+    const roleInput = document.getElementById("role");
+    const dateInput = document.getElementById("applicationDate");
+    const statusInput = document.getElementById("status");
+    const linkInput = document.getElementById("jobLink");
+    const notesInput = document.getElementById("notes");
+
+    const searchInput = document.getElementById("searchInput");
+    const filterStatus = document.getElementById("filterStatus");
+
+    const formMessage = document.getElementById("formMessage");
+
+    let applications = loadApplications();
+    let editingId = null;
+
+    function loadApplications() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveApplications() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function formatDate(dateValue) {
+        if (!dateValue) return "Not provided";
+
+        const parts = dateValue.split("-");
+
+        if (parts.length !== 3) return dateValue;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getStatusClass(status) {
+        const classes = {
+            "Applied": "status-applied",
+            "Interview Scheduled": "status-interview",
+            "Selected": "status-selected",
+            "Rejected": "status-rejected",
+            "On Hold": "status-hold"
+        };
+
+        return classes[status] || "status-applied";
+    }
+
+    function updateStatistics() {
+        document.getElementById("totalCount").textContent =
+            applications.length;
+
+        document.getElementById("appliedCount").textContent =
+            applications.filter(a => a.status === "Applied").length;
+
+        document.getElementById("interviewCount").textContent =
+            applications.filter(a => a.status === "Interview Scheduled").length;
+
+        document.getElementById("selectedCount").textContent =
+            applications.filter(a => a.status === "Selected").length;
+
+        document.getElementById("holdCount").textContent =
+            applications.filter(a => a.status === "On Hold").length;
+    }
+
+    function renderApplications() {
+
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedStatus = filterStatus.value;
+
+        const filtered = applications.filter(application => {
+
+            const matchesSearch =
+                application.company.toLowerCase().includes(searchTerm) ||
+                application.role.toLowerCase().includes(searchTerm);
+
+            const matchesStatus =
+                selectedStatus === "All" ||
+                application.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        if (filtered.length === 0) {
+
+            applicationsList.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">📂</div>
+                    <h3>No applications found</h3>
+                    <p style="margin-top:8px;">
+                        Add a new application or change your search filters.
+                    </p>
+                </div>
+            `;
+
+            return;
+        }
+
+        applicationsList.innerHTML = filtered.map(application => {
+
+            const safeLink = isValidWebLink(application.jobLink)
+                ? escapeHTML(application.jobLink)
+                : "";
+
+            return `
+                <article class="application-card">
+
+                    <div class="application-top">
+
+                        <div>
+                            <div class="company-name">
+                                ${escapeHTML(application.company)}
+                            </div>
+
+                            <div class="role-name">
+                                ${escapeHTML(application.role)}
+                            </div>
+                        </div>
+
+                        <span class="status ${getStatusClass(application.status)}">
+                            ${escapeHTML(application.status)}
+                        </span>
+
+                    </div>
+
+                    <div class="application-details">
+
+                        <div class="detail-row">
+                            <span>Application Date</span>
+                            <span>${formatDate(escapeHTML(application.date))}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Job Link</span>
+                            <span>
+                                ${
+                                    safeLink
+                                    ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" style="color:#2878a5;">Open Link ↗</a>`
+                                    : "Not added"
+                                }
+                            </span>
+                        </div>
+
+                        ${
+                            application.notes
+                            ? `<div class="application-notes">${escapeHTML(application.notes)}</div>`
+                            : ""
+                        }
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="editApplication('${application.id}')"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="deleteApplication('${application.id}')"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                </article>
+            `;
+        }).join("");
+    }
+
+    function isValidWebLink(value) {
+        if (!value) return false;
+
+        try {
+            const url = new URL(value);
+
+            return url.protocol === "https:" ||
+                   url.protocol === "http:";
+        } catch {
+            return false;
+        }
+    }
+
+    applicationForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const company = companyInput.value.trim();
+        const role = roleInput.value.trim();
+        const date = dateInput.value;
+        const status = statusInput.value;
+        const jobLink = linkInput.value.trim();
+        const notes = notesInput.value.trim();
+
+        if (!company || !role || !date) {
+            showMessage("Please complete all required fields.", "error");
+            return;
+        }
+
+        if (jobLink && !isValidWebLink(jobLink)) {
+            showMessage("Please enter a valid HTTP or HTTPS job link.", "error");
+            return;
+        }
+
+        if (editingId !== null) {
+
+            const index = applications.findIndex(
+                item => String(item.id) === String(editingId)
+            );
+
+            if (index !== -1) {
+
+                applications[index] = {
+                    ...applications[index],
+                    company,
+                    role,
+                    date,
+                    status,
+                    jobLink,
+                    notes
+                };
+
+                showMessage("Application updated successfully!", "success");
+            }
+
+            editingId = null;
+
+        } else {
+
+            const newApplication = {
+
+                id: String(Date.now()) + Math.random().toString(16).slice(2),
+
+                company,
+                role,
+                date,
+                status,
+                jobLink,
+                notes,
+
+                createdAt: new Date().toISOString()
+
+            };
+
+            applications.unshift(newApplication);
+
+            showMessage("New application added successfully!", "success");
+        }
+
+        saveApplications();
+        updateStatistics();
+        renderApplications();
+
+        resetForm();
+    });
+
+    function editApplication(id) {
+
+        const application = applications.find(
+            item => String(item.id) === String(id)
+        );
+
+        if (!application) return;
+
+        editingId = id;
+
+        companyInput.value = application.company;
+        roleInput.value = application.role;
+        dateInput.value = application.date;
+        statusInput.value = application.status;
+        linkInput.value = application.jobLink || "";
+        notesInput.value = application.notes || "";
+
+        document.getElementById("formTitle").textContent =
+            "Edit Job Application";
+
+        document.getElementById("submitButton").textContent =
+            "Update Application";
+
+        document.getElementById("cancelEditButton").style.display =
+            "inline-block";
+
+        formMessage.className = "message";
+
+        document.getElementById("formSection").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    function deleteApplication(id) {
+
+        const application = applications.find(
+            item => String(item.id) === String(id)
+        );
+
+        if (!application) return;
+
+        const confirmed = confirm(
+            `Delete the application for ${application.company}?`
+        );
+
+        if (!confirmed) return;
+
+        applications = applications.filter(
+            item => String(item.id) !== String(id)
+        );
+
+        if (String(editingId) === String(id)) {
+            resetForm();
+        }
+
+        saveApplications();
+        updateStatistics();
+        renderApplications();
+    }
+
+    function resetForm() {
+
+        applicationForm.reset();
+
+        editingId = null;
+
+        document.getElementById("formTitle").textContent =
+            "Add New Job Application";
+
+        document.getElementById("submitButton").textContent =
+            "+ Add Application";
+
+        document.getElementById("cancelEditButton").style.display =
+            "none";
+
+        formMessage.className = "message";
+
+        dateInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    function showMessage(message, type) {
+
+        formMessage.textContent = message;
+        formMessage.className = "message " + type;
+    }
+
+    document.getElementById("cancelEditButton")
+        .addEventListener("click", resetForm);
+
+    searchInput.addEventListener("input", renderApplications);
+
+    filterStatus.addEventListener("change", renderApplications);
+
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    updateStatistics();
+    renderApplications();
+
+</script>
+
+
+
+</body>
+</html>

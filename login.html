@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            color: #253B4B;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e9eff2;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+        }
+
+        .home-link {
+            color: #2878A5;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 950px;
+            min-height: 560px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255,255,255,0.95);
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 18px 60px rgba(37,59,75,0.12);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        /* LEFT PANEL */
+
+        .welcome-panel {
+            position: relative;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            background:
+                linear-gradient(
+                    140deg,
+                    rgba(25,83,115,0.88),
+                    rgba(40,120,165,0.76),
+                    rgba(42,130,130,0.78)
+                ),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .welcome-panel .small-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-panel h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 35px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel p {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .welcome-features {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .welcome-features div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.17);
+            border-radius: 9px;
+        }
+
+        /* RIGHT PANEL */
+
+        .login-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-heading {
+            margin-bottom: 30px;
+        }
+
+        .login-heading .tag {
+            color: #54A99A;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .login-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            margin: 9px 0;
+            color: #253B4B;
+        }
+
+        .login-heading p {
+            color: #748493;
+            font-size: 13px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #526978;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #dce6eb;
+            border-radius: 10px;
+            background: #fbfdfe;
+            color: #253B4B;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2878A5;
+            box-shadow: 0 0 0 3px rgba(40,120,165,0.1);
+            background: white;
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2878A5;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0 23px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #748493;
+        }
+
+        .remember input {
+            accent-color: #2878A5;
+        }
+
+        .forgot-link {
+            color: #2878A5;
+            font-weight: 700;
+        }
+
+        /* BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #2878A5, #54A99A);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 17px rgba(40,120,165,0.2);
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(40,120,165,0.28);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            min-height: 18px;
+            color: #d9534f;
+        }
+
+        .register-text {
+            margin-top: 25px;
+            text-align: center;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #2878A5;
+            font-weight: 800;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            text-align: center;
+            color: #91a0aa;
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            color: #748493;
+            font-size: 12px;
+            border-top: 1px solid #e9eff2;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+            .login-wrapper {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 35px 30px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 27px;
+            }
+
+            .welcome-features {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .main-container {
+                padding: 30px 14px;
+            }
+
+            .login-panel {
+                padding: 35px 23px;
+            }
+
+            .login-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+<script src="./api.js"></script>
+
+
+        <a href="index.html" class="logo">
+            Placement Preparation Portal
+        </a>
+
+        <a href="index.html" class="home-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- LOGIN SECTION -->
+
+    <main class="main-container">
+
+        <div class="login-wrapper">
+
+            <!-- LEFT SIDE -->
+
+            <section class="welcome-panel">
+
+                <span class="small-tag">YOUR CAREER STARTS HERE</span>
+
+                <h1>
+                    Welcome Back!
+                    Continue Your Placement Journey.
+                </h1>
+
+                <p>
+                    Sign in to access your learning dashboard,
+                    practise important skills and track your
+                    placement preparation.
+                </p>
+
+                <div class="welcome-features">
+
+                    <div>
+                        <span class="feature-icon">🧠</span>
+                        Aptitude and reasoning practice
+                    </div>
+
+                    <div>
+                        <span class="feature-icon">💻</span>
+                        Programming and technical skills
+                    </div>
+
+                    <div>
+                        <span class="feature-icon">🎯</span>
+                        Placement readiness tracking
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE -->
+
+            <section class="login-panel">
+
+                <div class="login-heading">
+
+                    <span class="tag">STUDENT ACCOUNT</span>
+
+                    <h2>Sign In</h2>
+
+                    <p>Enter your account details to continue.</p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your registered email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="password-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+
+                        <a href="forgot-password.html" class="forgot-link">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+                        Login to Your Account →
+                    </button>
+
+                    <div id="message" class="message"></div>
+
+                </form>
+
+
+                <div class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </div>
+
+                <div class="security-note">
+                    🔒 Your account details are protected.
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Placement Preparation Portal. All rights reserved.
+    </footer>
+
+
+    <!-- PASSWORD VISIBILITY -->
+
+    <script>
+
+        const passwordInput = document.getElementById("password");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- EXISTING LOGIN BACKEND SCRIPT -->
+
+    <script src="login.js"></script>
+
+
+
+</body>
+</html>

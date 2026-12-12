@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mistake DNA Analyzer | Placement Preparation Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #2878A5;
+    --teal: #54A99A;
+    --gold: #D6AD72;
+    --dark: #253B4B;
+    --muted: #748493;
+    --bg: #F4F8FB;
+    --white: #FFFFFF;
+    --red: #DC6868;
+    --green: #329B78;
+    --border: #E5EDF2;
+    --shadow: 0 10px 35px rgba(37,59,75,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+header {
+    background: rgba(255,255,255,.95);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--dark);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 22px 70px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #2878A5, #54A99A);
+    border-radius: 22px;
+    padding: 38px;
+    color: white;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "DNA";
+    position: absolute;
+    right: 35px;
+    top: 15px;
+    font-size: 110px;
+    font-weight: 800;
+    opacity: .10;
+}
+
+.hero small {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: .85;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 4vw, 39px);
+    margin: 12px 0;
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.7;
+    opacity: .94;
+}
+
+.hero-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.17);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card {
+    padding: 22px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 9px;
+    font-family: 'Manrope', sans-serif;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.card {
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: var(--dark);
+    background: #FCFDFE;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40,120,165,.09);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #20658d;
+    transform: translateY(-1px);
+}
+
+.btn-light {
+    background: #EAF3F8;
+    color: var(--blue);
+}
+
+.btn-danger {
+    background: #FFF0F0;
+    color: var(--red);
+}
+
+.full {
+    width: 100%;
+}
+
+.topic-row {
+    margin: 18px 0;
+}
+
+.topic-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.progress {
+    height: 9px;
+    background: #EDF2F5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+
+.error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.error-item {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.error-item h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.error-item p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.count-badge {
+    background: #FFF0ED;
+    color: #C66C56;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.recommendation {
+    background: #EFF8F6;
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 13px;
+}
+
+.recommendation h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.recommendation p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #526B6A;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.history-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.history-item small {
+    color: var(--muted);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--red);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.insight-box {
+    background: #FFF9F0;
+    border: 1px solid #F2E4CD;
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 15px;
+}
+
+.insight-box h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.insight-box p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #74634B;
+}
+
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero::after {
+        font-size: 70px;
+        right: 15px;
+        top: 25px;
+    }
+
+    .container {
+        padding: 25px 14px 50px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<script src="./api.js"></script>
+
+    <a href="index.html" class="logo">Placement <span>Preparation Portal</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <small>Smart Performance Analysis</small>
+        <h1>Mistake DNA Analyzer</h1>
+        <p>
+            Understand why you make mistakes, discover your repeated
+            weak areas and build a smarter preparation strategy.
+            Every mistake is an opportunity to improve.
+        </p>
+        <span class="hero-badge">Track • Analyze • Improve</span>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Mistakes</p>
+            <h2 id="totalMistakes">0</h2>
+            <small>Recorded mistakes</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Repeated Mistakes</p>
+            <h2 id="repeatedMistakes">0</h2>
+            <small>Topics with repeated errors</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Topics Affected</p>
+            <h2 id="topicsAffected">0</h2>
+            <small>Different weak topics</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Most Common Error</p>
+            <h2 id="commonError" style="font-size:18px;">--</h2>
+            <small>Based on your records</small>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div>
+
+            <div class="card">
+                <h2>📝 Record a Mistake</h2>
+                <p class="subtitle">
+                    Add a mistake after completing a quiz, coding problem
+                    or placement practice session.
+                </p>
+
+                <form id="mistakeForm">
+
+                    <div class="form-group">
+                        <label for="category">Preparation Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Aptitude">Aptitude</option>
+                            <option value="Reasoning">Reasoning</option>
+                            <option value="Coding">Coding</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Communication">Communication</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic">Topic</label>
+                        <input type="text" id="topic"
+                               placeholder="Example: Time and Work, Arrays, SQL"
+                               required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mistakeType">Mistake Type</label>
+                        <select id="mistakeType" required>
+                            <option value="">Select mistake type</option>
+                            <option value="Conceptual">Conceptual mistake</option>
+                            <option value="Calculation">Calculation mistake</option>
+                            <option value="Time Management">Time management</option>
+                            <option value="Careless">Careless mistake</option>
+                            <option value="Syntax">Syntax mistake</option>
+                            <option value="Logical">Logical mistake</option>
+                            <option value="Memory">Forgot the concept</option>
+                            <option value="Communication">Communication issue</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Why did you make this mistake?</label>
+                        <textarea id="reason"
+                                  placeholder="Example: I forgot the formula or misunderstood the question."
+                                  maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solution">What will you do to avoid it next time?</label>
+                        <textarea id="solution"
+                                  placeholder="Example: Practise 10 questions and revise the formula."
+                                  maxlength="500"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary full">
+                        + Add Mistake to My DNA
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>📊 Weak Topic Analysis</h2>
+                <p class="subtitle">
+                    Topics with the highest number of recorded mistakes.
+                </p>
+
+                <div id="topicAnalysis">
+                    <div class="empty">
+                        No mistakes recorded yet. Add your first mistake
+                        to generate your analysis.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="card">
+                <h2>🧬 Your Mistake Patterns</h2>
+                <p class="subtitle">
+                    Discover the mistake types that appear most frequently.
+                </p>
+
+                <div id="patternAnalysis">
+                    <div class="empty">
+                        Your mistake patterns will appear here after
+                        recording mistakes.
+                    </div>
+                </div>
+
+                <div class="insight-box" id="mainInsight">
+                    <h3>💡 Your Personal Insight</h3>
+                    <p>
+                        Start recording mistakes to discover your
+                        personal preparation patterns.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Smart Practice Recommendations</h2>
+                <p class="subtitle">
+                    Recommendations generated from your recorded mistakes.
+                </p>
+
+                <div id="recommendations">
+                    <div class="empty">
+                        Recommendations will appear after you record
+                        your mistakes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📚 Mistake History</h2>
+                <p class="subtitle">
+                    Review the mistakes you have recorded.
+                </p>
+
+                <div id="mistakeHistory">
+                    <div class="empty">No mistake history available.</div>
+                </div>
+
+                <button class="btn btn-light full"
+                        style="margin-top:15px;"
+                        onclick="exportReport()">
+                    Download My Report
+                </button>
+
+                <button class="btn btn-danger full"
+                        style="margin-top:10px;"
+                        onclick="clearAllMistakes()">
+                    Clear All Records
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Placement Preparation Portal. Learn from mistakes. Improve every day.
+</footer>
+
+<script>
+const STORAGE_KEY = "pppMistakeDNARecords";
+
+let mistakes = [];
+
+function loadMistakes() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+
+        mistakes = Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        mistakes = [];
+        console.error("Unable to load mistake records:", error);
+    }
+
+    renderDashboard();
+}
+
+function saveMistakes() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(mistakes));
+}
+
+document.getElementById("mistakeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const mistake = {
+        id: Date.now() + Math.random().toString(16).slice(2),
+        category: document.getElementById("category").value,
+        topic: document.getElementById("topic").value.trim(),
+        type: document.getElementById("mistakeType").value,
+        reason: document.getElementById("reason").value.trim(),
+        solution: document.getElementById("solution").value.trim(),
+        date: new Date().toISOString()
+    };
+
+    if (!mistake.category || !mistake.topic || !mistake.type) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    mistakes.unshift(mistake);
+
+    saveMistakes();
+
+    this.reset();
+
+    renderDashboard();
+
+    alert("Mistake successfully added to your Mistake DNA Analyzer!");
+});
+
+function getTopicGroups() {
+    const groups = {};
+
+    mistakes.forEach(item => {
+        const key = item.category + "||" + item.topic.toLowerCase();
+
+        if (!groups[key]) {
+            groups[key] = {
+                category: item.category,
+                topic: item.topic,
+                count: 0
+            };
+        }
+
+        groups[key].count++;
+    });
+
+    return Object.values(groups).sort((a, b) => b.count - a.count);
+}
+
+function getTypeGroups() {
+    const groups = {};
+
+    mistakes.forEach(item => {
+        groups[item.type] = (groups[item.type] || 0) + 1;
+    });
+
+    return Object.entries(groups).sort((a, b) => b[1] - a[1]);
+}
+
+function renderDashboard() {
+    const total = mistakes.length;
+    const topics = getTopicGroups();
+    const types = getTypeGroups();
+
+    const repeated = topics.filter(item => item.count >= 2).length;
+
+    document.getElementById("totalMistakes").textContent = total;
+    document.getElementById("repeatedMistakes").textContent = repeated;
+    document.getElementById("topicsAffected").textContent = topics.length;
+
+    document.getElementById("commonError").textContent =
+        types.length ? types[0][0] : "--";
+
+    renderTopics(topics);
+    renderPatterns(types);
+    renderRecommendations(topics, types);
+    renderHistory();
+    renderInsight(topics, types);
+}
+
+function renderTopics(topics) {
+    const container = document.getElementById("topicAnalysis");
+
+    if (!topics.length) {
+        container.innerHTML = `
+            <div class="empty">No topic analysis available yet.</div>
+        `;
+        return;
+    }
+
+    const maximum = topics[0].count;
+
+    container.innerHTML = topics.slice(0, 8).map(item => {
+        const percentage = Math.round((item.count / maximum) * 100);
+
+        return `
+            <div class="topic-row">
+                <div class="topic-info">
+                    <span>${escapeHTML(item.topic)}
+                    <small style="color:#8997A2;">(${escapeHTML(item.category)})</small></span>
+                    <span>${item.count} mistake${item.count > 1 ? "s" : ""}</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width:${percentage}%"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderPatterns(types) {
+    const container = document.getElementById("patternAnalysis");
+
+    if (!types.length) {
+        container.innerHTML = `
+            <div class="empty">No mistake patterns found yet.</div>
+        `;
+        return;
+    }
+
+    const maximum = types[0][1];
+
+    container.innerHTML = types.map(([type, count]) => {
+        const percentage = Math.round((count / maximum) * 100);
+
+        return `
+            <div class="topic-row">
+                <div class="topic-info">
+                    <span>${escapeHTML(type)}</span>
+                    <span>${count}</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width:${percentage}%"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderInsight(topics, types) {
+    const container = document.getElementById("mainInsight");
+
+    if (!mistakes.length) {
+        container.innerHTML = `
+            <h3>💡 Your Personal Insight</h3>
+            <p>Start recording mistakes to discover your preparation patterns.</p>
+        `;
+        return;
+    }
+
+    const topTopic = topics[0];
+    const topType = types[0];
+
+    let message = "";
+
+    if (topTopic.count >= 2) {
+        message = `You have recorded ${topTopic.count} mistakes in ${topTopic.topic}.
+        This is a repeated weak area. Give this topic additional practice.`;
+    } else {
+        message = `Your current most-recorded topic is ${topTopic.topic}.
+        Continue recording your practice mistakes to identify repeated patterns.`;
+    }
+
+    container.innerHTML = `
+        <h3>💡 Your Personal Insight</h3>
+        <p>${escapeHTML(message)}</p>
+        <p style="margin-top:8px;">
+            Most common mistake type:
+            <strong>${escapeHTML(topType[0])}</strong>.
+        </p>
+    `;
+}
+
+function renderRecommendations(topics, types) {
+    const container = document.getElementById("recommendations");
+
+    if (!mistakes.length) {
+        container.innerHTML = `
+            <div class="empty">
+                Record mistakes to receive practice recommendations.
+            </div>
+        `;
+        return;
+    }
+
+    const recommendations = [];
+
+    topics.slice(0, 3).forEach(item => {
+        let action = "";
+
+        if (item.count >= 3) {
+            action = "High priority: revise the fundamentals and solve at least 15 practice questions on this topic.";
+        } else if (item.count === 2) {
+            action = "Practise this topic again and review the mistakes you previously recorded.";
+        } else {
+            action = "Revise the concepts and attempt a short practice test.";
+        }
+
+        recommendations.push({
+            title: item.topic,
+            description: action
+        });
+    });
+
+    const commonType = types[0][0];
+
+    const typeActions = {
+        "Conceptual": "Review the fundamental concepts before attempting advanced questions.",
+        "Calculation": "Practise calculations step by step and verify your final answers.",
+        "Time Management": "Use timed practice sessions and learn when to skip difficult questions.",
+        "Careless": "Read every question carefully and verify your answer before submission.",
+        "Syntax": "Practise writing code and review language syntax regularly.",
+        "Logical": "Break problems into smaller steps and practise tracing your logic.",
+        "Memory": "Create short revision notes and revise important concepts regularly.",
+        "Communication": "Practise explaining your answers clearly and confidently."
+    };
+
+    recommendations.push({
+        title: commonType + " improvement",
+        description: typeActions[commonType] || "Review your previous mistakes and practise regularly."
+    });
+
+    container.innerHTML = recommendations.map(item => `
+        <div class="recommendation">
+            <h3>🎯 ${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.description)}</p>
+        </div>
+    `).join("");
+}
+
+function renderHistory() {
+    const container = document.getElementById("mistakeHistory");
+
+    if (!mistakes.length) {
+        container.innerHTML = `
+            <div class="empty">No mistake history available.</div>
+        `;
+        return;
+    }
+
+    container.innerHTML = mistakes.slice(0, 12).map(item => {
+        const date = new Date(item.date).toLocaleDateString();
+
+        return `
+            <div class="history-item">
+                <div>
+                    <strong>${escapeHTML(item.topic)}</strong>
+                    <small>
+                        ${escapeHTML(item.category)} •
+                        ${escapeHTML(item.type)} • ${date}
+                    </small>
+                </div>
+
+                <button class="delete-btn"
+                        onclick="deleteMistake('${item.id}')">
+                    Delete
+                </button>
+            </div>
+        `;
+    }).join("");
+}
+
+function deleteMistake(id) {
+    if (!confirm("Delete this mistake record?")) return;
+
+    mistakes = mistakes.filter(item => item.id !== id);
+
+    saveMistakes();
+    renderDashboard();
+}
+
+function clearAllMistakes() {
+    if (!mistakes.length) {
+        alert("There are no records to clear.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete all your mistake records? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    mistakes = [];
+
+    saveMistakes();
+    renderDashboard();
+}
+
+function exportReport() {
+    if (!mistakes.length) {
+        alert("Record at least one mistake before downloading a report.");
+        return;
+    }
+
+    const topics = getTopicGroups();
+    const types = getTypeGroups();
+
+    let report = "PLACEMENT PREPARATION PORTAL\n";
+    report += "MISTAKE DNA ANALYZER REPORT\n";
+    report += "Generated: " + new Date().toLocaleString() + "\n\n";
+
+    report += "SUMMARY\n";
+    report += "Total mistakes: " + mistakes.length + "\n";
+    report += "Topics affected: " + topics.length + "\n";
+    report += "Repeated weak topics: " +
+        topics.filter(item => item.count >= 2).length + "\n\n";
+
+    report += "TOPIC ANALYSIS\n";
+
+    topics.forEach(item => {
+        report += `${item.category} - ${item.topic}: ${item.count} mistake(s)\n`;
+    });
+
+    report += "\nMISTAKE PATTERNS\n";
+
+    types.forEach(([type, count]) => {
+        report += `${type}: ${count}\n`;
+    });
+
+    report += "\nDETAILED HISTORY\n";
+
+    mistakes.forEach((item, index) => {
+        report += `\n${index + 1}. ${item.topic}\n`;
+        report += `Category: ${item.category}\n`;
+        report += `Mistake type: ${item.type}\n`;
+        report += `Reason: ${item.reason || "Not provided"}\n`;
+        report += `Improvement plan: ${item.solution || "Not provided"}\n`;
+        report += `Date: ${new Date(item.date).toLocaleString()}\n`;
+    });
+
+    const blob = new Blob([report], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Mistake-DNA-Report.txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+loadMistakes();
+</script>
+
+
+
+</body>
+</html>

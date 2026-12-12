@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivation | Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="premium-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #253B4B;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e8eef1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #2878A5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #536879;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2878A5;
+        }
+
+        .page {
+            width: min(1120px, 90%);
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 35px 15px 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eaf4f7;
+            color: #2878A5;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 53px);
+            line-height: 1.15;
+            margin: 20px 0 14px;
+        }
+
+        .hero h1 span {
+            color: #2878A5;
+        }
+
+        .hero p {
+            color: #748493;
+            font-size: 16px;
+            max-width: 650px;
+            line-height: 1.8;
+            margin: auto;
+        }
+
+        .quote-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #ffffff, #edf6f7);
+            border: 1px solid #e1ebed;
+            border-radius: 26px;
+            padding: 55px 35px;
+            text-align: center;
+            box-shadow: 0 18px 50px rgba(36, 75, 96, 0.09);
+        }
+
+        .quote-card::before {
+            content: "“";
+            position: absolute;
+            top: -30px;
+            left: 25px;
+            font-family: Georgia, serif;
+            font-size: 180px;
+            color: rgba(40,120,165,0.07);
+        }
+
+        .quote-label {
+            color: #54A99A;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        #quoteText {
+            position: relative;
+            max-width: 800px;
+            margin: 25px auto 20px;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(23px, 3.5vw, 34px);
+            font-weight: 700;
+            line-height: 1.5;
+            color: #253B4B;
+        }
+
+        #quoteAuthor {
+            color: #748493;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .quote-button {
+            margin-top: 30px;
+            border: none;
+            background: #2878A5;
+            color: white;
+            padding: 14px 27px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .quote-button:hover {
+            background: #1d638c;
+            transform: translateY(-2px);
+        }
+
+        .section-heading {
+            margin: 65px 0 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #748493;
+            line-height: 1.6;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.94);
+            border: 1px solid #e6edef;
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(36,75,96,0.05);
+            transition: 0.25s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(36,75,96,0.09);
+        }
+
+        .tip-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #eaf4f7;
+            font-size: 23px;
+        }
+
+        .tip-card h3 {
+            font-size: 17px;
+            margin: 19px 0 9px;
+        }
+
+        .tip-card p {
+            color: #748493;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .daily-card {
+            margin-top: 65px;
+            padding: 35px;
+            border-radius: 23px;
+            background: linear-gradient(120deg, #eaf4f7, #f5f8f6);
+            border: 1px solid #e0ebeb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .daily-card h2 {
+            margin: 0 0 10px;
+            font-size: 23px;
+        }
+
+        .daily-card p {
+            margin: 0;
+            color: #748493;
+            line-height: 1.7;
+        }
+
+        .daily-button {
+            display: inline-block;
+            background: #2878A5;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 11px;
+            text-decoration: none;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: rgba(255,255,255,0.9);
+            border-top: 1px solid #e8eef1;
+            color: #748493;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page {
+                padding-top: 30px;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-card {
+                padding: 40px 20px;
+            }
+
+            .daily-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Placement Preparation Portal</a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="coding.html">Coding</a>
+        <a href="interview.html">Interview</a>
+        <a href="study-planner.html">Study Planner</a>
+    </div>
+</nav>
+
+<main class="page">
+
+    <section class="hero">
+        <span class="tag">Your Growth Starts Here</span>
+
+        <h1>
+            Believe in Your <span>Preparation.</span>
+        </h1>
+
+        <p>
+            Every successful placement journey begins with a small step.
+            Stay consistent, improve your skills and prepare yourself
+            for the opportunities waiting ahead.
+        </p>
+    </section>
+
+    <section class="quote-card">
+
+        <div class="quote-label">A Thought for Today</div>
+
+        <div id="quoteText">
+            Success is the sum of small efforts repeated day in and day out.
+        </div>
+
+        <div id="quoteAuthor">— Robert Collier</div>
+
+        <button class="quote-button" onclick="generateQuote()">
+            ✨ Inspire Me Again
+        </button>
+
+    </section>
+
+    <section class="section-heading">
+        <h2>Build Your Placement Mindset</h2>
+        <p>Small habits today can create big career opportunities tomorrow.</p>
+    </section>
+
+    <section class="tips-grid">
+
+        <div class="tip-card">
+            <div class="tip-icon">🎯</div>
+            <h3>Set Clear Goals</h3>
+            <p>
+                Decide what you want to achieve. Set daily learning targets
+                and track your progress regularly.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">📚</div>
+            <h3>Learn Every Day</h3>
+            <p>
+                Spend time improving aptitude, programming, communication
+                and technical knowledge.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">💻</div>
+            <h3>Practice Coding</h3>
+            <p>
+                Solve coding problems regularly. Start with basic programs
+                and gradually move to advanced problems.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">🗣️</div>
+            <h3>Improve Communication</h3>
+            <p>
+                Practice speaking clearly, explaining your projects
+                and answering common HR questions.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">📈</div>
+            <h3>Track Your Progress</h3>
+            <p>
+                Review your quiz scores and identify weak areas.
+                Work consistently to improve them.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">🌱</div>
+            <h3>Stay Consistent</h3>
+            <p>
+                Do not compare your journey with others. Focus on
+                becoming better than you were yesterday.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="daily-card">
+        <div>
+            <h2>Your Next Step Matters</h2>
+            <p>
+                Make today's preparation count.
+                Open your study planner and complete one more task
+                towards your placement goal.
+            </p>
+        </div>
+
+        <a href="study-planner.html" class="daily-button">
+            Open Study Planner →
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal. Keep Learning. Keep Growing.
+</footer>
+
+<script>
+    const quotes = [
+        {
+            text: "Success is the sum of small efforts repeated day in and day out.",
+            author: "Robert Collier"
+        },
+        {
+            text: "The future depends on what you do today.",
+            author: "Mahatma Gandhi"
+        },
+        {
+            text: "Great things are done by a series of small things brought together.",
+            author: "Vincent van Gogh"
+        },
+        {
+            text: "It always seems impossible until it's done.",
+            author: "Nelson Mandela"
+        },
+        {
+            text: "Believe you can and you're halfway there.",
+            author: "Theodore Roosevelt"
+        },
+        {
+            text: "The secret of getting ahead is getting started.",
+            author: "Mark Twain"
+        },
+        {
+            text: "Your limitation—it’s only your imagination.",
+            author: "Anonymous"
+        },
+        {
+            text: "Don't watch the clock; do what it does. Keep going.",
+            author: "Sam Levenson"
+        },
+        {
+            text: "A little progress each day adds up to big results.",
+            author: "Anonymous"
+        },
+        {
+            text: "Dream big. Start small. Act now.",
+            author: "Robin Sharma"
+        }
+    ];
+
+    let previousQuoteIndex = -1;
+
+    function generateQuote() {
+        let randomIndex;
+
+        do {
+            randomIndex = Math.floor(Math.random() * quotes.length);
+        } while (randomIndex === previousQuoteIndex && quotes.length > 1);
+
+        previousQuoteIndex = randomIndex;
+
+        const quote = quotes[randomIndex];
+
+        document.getElementById("quoteText").textContent =
+            quote.text;
+
+        document.getElementById("quoteAuthor").textContent =
+            "— " + quote.author;
+    }
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Defence Simulator | Placement Preparation Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #2878A5;
+    --teal: #54A99A;
+    --gold: #D6AD72;
+    --dark: #253B4B;
+    --muted: #748493;
+    --bg: #F4F8FB;
+    --white: #FFFFFF;
+    --border: #E5EDF2;
+    --green: #23866B;
+    --red: #D45B5B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 40px auto 70px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #E8F3F8, #EDF7F4);
+    border: 1px solid #DCEAEF;
+    border-radius: 24px;
+    padding: 42px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "01";
+    position: absolute;
+    right: 40px;
+    top: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 150px;
+    font-weight: 800;
+    color: rgba(40,120,165,.06);
+}
+
+.tag {
+    display: inline-block;
+    color: var(--blue);
+    background: white;
+    border: 1px solid #D9E9F1;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.2;
+    margin-bottom: 13px;
+    max-width: 650px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 23px;
+    box-shadow: 0 8px 28px rgba(37,59,75,.035);
+}
+
+.card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 23px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DCE5EB;
+    border-radius: 11px;
+    background: #FBFDFE;
+    color: var(--dark);
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40,120,165,.09);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.7;
+}
+
+.primary-btn {
+    background: var(--blue);
+    color: white;
+    padding: 14px 23px;
+    border-radius: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #1F658B;
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #EDF4F7;
+    color: var(--dark);
+    padding: 13px 20px;
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+.secondary-btn:hover {
+    background: #DFEAF0;
+}
+
+.danger-btn {
+    background: #FFF0F0;
+    color: var(--red);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 9px;
+    margin: 24px 0;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    background: #E8EEF2;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.step.active .step-circle {
+    background: var(--blue);
+    color: white;
+}
+
+.step.completed .step-circle {
+    background: var(--teal);
+    color: white;
+}
+
+.step-name {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 7px;
+    background: #E9EFF3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    transition: width .3s;
+}
+
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.round-label {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.question-number {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.question-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(21px, 3vw, 28px);
+    line-height: 1.45;
+    margin-bottom: 13px;
+}
+
+.question-context {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    background: #F4F8FA;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.answer-label {
+    margin-bottom: 10px;
+}
+
+.answer-box {
+    min-height: 190px;
+}
+
+.answer-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+.question-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.feedback-box {
+    background: #F1F8F5;
+    border: 1px solid #D7EDE2;
+    border-radius: 13px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.feedback-box h3 {
+    color: var(--green);
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.feedback-box p {
+    color: #526B61;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.result-score {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(120deg, #EAF4F9, #EDF8F4);
+    border-radius: 17px;
+    margin: 20px 0;
+}
+
+.score-number {
+    font-family: 'Manrope', sans-serif;
+    font-size: 55px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.score-caption {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.result-stat {
+    background: #F7FAFC;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.result-stat strong {
+    display: block;
+    font-size: 23px;
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+.result-stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.review-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-item h3 {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.review-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 6px;
+}
+
+.review-score {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #EAF4F9;
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.history-row:last-child {
+    border: none;
+}
+
+.history-row strong {
+    color: var(--blue);
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+        margin-top: 22px;
+    }
+
+    .hero {
+        padding: 28px 23px;
+    }
+
+    .hero::after {
+        font-size: 90px;
+        right: 15px;
+    }
+
+    .card {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 18px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-actions {
+        flex-direction: column;
+    }
+
+    .question-actions button {
+        width: 100%;
+    }
+}
+
+@media print {
+    .navbar, .footer, .question-actions, .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        Placement <span>Preparation Portal</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">ADVANCED INTERVIEW PRACTICE</span>
+        <h1>Project Defence Simulator</h1>
+        <p>
+            Practise explaining your academic or personal project like a real
+            technical interview. Face questions about your idea, technology,
+            architecture, challenges and decisions.
+        </p>
+    </section>
+
+    <!-- SETUP SECTION -->
+
+    <section class="card" id="setupSection">
+
+        <h2>Configure Your Project</h2>
+
+        <p class="card-description">
+            Enter your project information to begin a personalised practice session.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group full">
+                <label for="projectName">Project Name *</label>
+                <input type="text" id="projectName"
+                       placeholder="Example: Placement Preparation Portal">
+            </div>
+
+            <div class="form-group">
+                <label for="projectType">Project Type</label>
+                <select id="projectType">
+                    <option value="Academic">Academic Project</option>
+                    <option value="Final Year">Final Year Project</option>
+                    <option value="Personal">Personal Project</option>
+                    <option value="Internship">Internship Project</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label for="projectDescription">Project Description *</label>
+                <textarea id="projectDescription"
+                    placeholder="Explain what your project does, who uses it and what problem it solves..."></textarea>
+            </div>
+
+            <div class="form-group full">
+                <label for="technologies">Technologies Used *</label>
+                <input type="text" id="technologies"
+                    placeholder="Example: HTML, CSS, JavaScript, Node.js, MongoDB">
+            </div>
+
+            <div class="form-group full">
+                <label for="yourRole">Your Contribution *</label>
+                <textarea id="yourRole"
+                    placeholder="Explain what you personally developed, designed or implemented..."></textarea>
+            </div>
+
+            <div class="form-group full">
+                <label for="challenges">One Major Challenge You Faced</label>
+                <textarea id="challenges"
+                    placeholder="Describe a technical problem you faced and how you tried to solve it..."></textarea>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="startSimulation()">
+            Start Project Defence →
+        </button>
+
+    </section>
+
+    <!-- SIMULATOR SECTION -->
+
+    <section class="card hidden" id="simulatorSection">
+
+        <div class="question-top">
+            <span class="round-label" id="roundLabel">PROJECT INTRODUCTION</span>
+            <span class="question-number" id="questionNumber">Question 1 of 6</span>
+        </div>
+
+        <div class="steps" id="steps"></div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 class="question-title" id="questionTitle"></h2>
+
+        <div class="question-context" id="questionContext"></div>
+
+        <label class="answer-label" for="answerInput">
+            Your Answer
+        </label>
+
+        <textarea
+            class="answer-box"
+            id="answerInput"
+            placeholder="Write your answer here. Explain your thinking clearly and use examples from your project..."
+        ></textarea>
+
+        <p class="answer-hint">
+            Tip: Explain the concept, describe what you did, and give a practical
+            example from your project. Longer answers are not automatically better.
+        </p>
+
+        <div class="question-actions">
+            <button class="secondary-btn" onclick="exitSimulation()">
+                Exit Practice
+            </button>
+
+            <button class="primary-btn" onclick="submitAnswer()">
+                Submit Answer →
+            </button>
+        </div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+            <h3 id="feedbackTitle">Answer Feedback</h3>
+            <p id="feedbackText"></p>
+            <br>
+            <button class="primary-btn" onclick="nextQuestion()">
+                Continue →
+            </button>
+        </div>
+
+    </section>
+
+    <!-- RESULTS SECTION -->
+
+    <section class="card hidden" id="resultSection">
+
+        <span class="tag">SIMULATION COMPLETED</span>
+
+        <h2>Project Defence Report</h2>
+
+        <p class="card-description" id="resultProjectName"></p>
+
+        <div class="result-score">
+            <div class="score-number" id="finalScore">0%</div>
+            <div class="score-caption">Overall Answer Quality Score</div>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-stat">
+                <strong id="totalAnswered">0</strong>
+                <span>Questions Answered</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="averageScore">0%</strong>
+                <span>Average Score</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="strongAnswers">0</strong>
+                <span>Strong Answers</span>
+            </div>
+        </div>
+
+        <h2>Performance Analysis</h2>
+        <p class="card-description">
+            Review the feedback for every answer and identify what to improve.
+        </p>
+
+        <div id="reviewList"></div>
+
+        <br>
+
+        <h2>Improvement Recommendations</h2>
+        <div id="recommendations"></div>
+
+        <br>
+
+        <div class="question-actions no-print">
+            <button class="secondary-btn" onclick="window.print()">
+                Print Report
+            </button>
+
+            <button class="secondary-btn" onclick="showHistory()">
+                View Attempt History
+            </button>
+
+            <button class="primary-btn" onclick="restartSimulation()">
+                Practise Again
+            </button>
+        </div>
+
+    </section>
+
+    <!-- HISTORY SECTION -->
+
+    <section class="card hidden" id="historySection">
+
+        <h2>Previous Attempts</h2>
+
+        <p class="card-description">
+            Your previous Project Defence Simulator scores are saved in this browser.
+        </p>
+
+        <div id="historyList"></div>
+
+        <br>
+
+        <button class="secondary-btn" onclick="closeHistory()">
+            Back to Report
+        </button>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Placement Preparation Portal · Project Defence Simulator
+</footer>
+
+<script>
+
+/* =========================================
+   PROJECT DEFENCE SIMULATOR
+========================================= */
+
+const HISTORY_KEY = "pppProjectDefenceHistory";
+
+let project = {};
+let currentQuestion = 0;
+let answers = [];
+let questionBank = [];
+
+/* =========================================
+   QUESTION BANK
+========================================= */
+
+function createQuestions() {
+
+    return [
+
+        {
+            round: "PROJECT INTRODUCTION",
+            title: "Explain your project as if you were presenting it to an interviewer.",
+            context: "Introduce the project, the problem it solves, its target users and its main purpose.",
+            type: "introduction"
+        },
+
+        {
+            round: "PROBLEM UNDERSTANDING",
+            title: "What specific problem does your project solve, and why is solving it important?",
+            context: "The interviewer wants to understand whether you know the actual problem instead of simply describing the features.",
+            type: "problem"
+        },
+
+        {
+            round: "TECHNOLOGY & IMPLEMENTATION",
+            title: "Why did you choose these technologies for your project?",
+            context: "Technologies entered: " + "TECH_STACK",
+            type: "technology"
+        },
+
+        {
+            round: "ARCHITECTURE & LOGIC",
+            title: "Explain the overall architecture and working flow of your project.",
+            context: "Describe how the frontend, backend, database and other components communicate, wherever applicable.",
+            type: "architecture"
+        },
+
+        {
+            round: "CHALLENGES & PROBLEM SOLVING",
+            title: "What was the most difficult technical challenge you faced, and how did you approach it?",
+            context: "Your project challenge: " + "CHALLENGE",
+            type: "challenge"
+        },
+
+        {
+            round: "PROJECT DEFENCE",
+            title: "If an interviewer says your project already exists in the market, how would you defend its value?",
+            context: "Explain the differences, practical value, limitations and possible improvements. Avoid claiming that your project is completely unique without evidence.",
+            type: "defence"
+        }
+
+    ];
+
+}
+
+/* =========================================
+   START SIMULATION
+========================================= */
+
+function startSimulation() {
+
+    const name = document.getElementById("projectName").value.trim();
+    const description = document.getElementById("projectDescription").value.trim();
+    const technologies = document.getElementById("technologies").value.trim();
+    const role = document.getElementById("yourRole").value.trim();
+    const challenge = document.getElementById("challenges").value.trim();
+
+    if (!name || !description || !technologies || !role) {
+        alert("Please fill in all required fields before starting.");
+        return;
+    }
+
+    project = {
+        name,
+        description,
+        technologies,
+        role,
+        challenge,
+        type: document.getElementById("projectType").value,
+        difficulty: document.getElementById("difficulty").value
+    };
+
+    questionBank = createQuestions();
+
+    questionBank[2].context =
+        "Technologies entered: " + project.technologies;
+
+    questionBank[4].context =
+        project.challenge
+        ? "Your stated challenge: " + project.challenge
+        : "Describe a real technical challenge from your project.";
+
+    currentQuestion = 0;
+    answers = [];
+
+    document.getElementById("setupSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.add("hidden");
+    document.getElementById("historySection").classList.add("hidden");
+    document.getElementById("simulatorSection").classList.remove("hidden");
+
+    renderQuestion();
+}
+
+/* =========================================
+   DISPLAY QUESTION
+========================================= */
+
+function renderQuestion() {
+
+    const q = questionBank[currentQuestion];
+
+    document.getElementById("roundLabel").textContent = q.round;
+    document.getElementById("questionNumber").textContent =
+        "Question " + (currentQuestion + 1) + " of " + questionBank.length;
+
+    document.getElementById("questionTitle").textContent = q.title;
+    document.getElementById("questionContext").textContent = q.context;
+
+    document.getElementById("answerInput").value = "";
+
+    document.getElementById("feedbackBox").classList.add("hidden");
+
+    const progress =
+        (currentQuestion / questionBank.length) * 100;
+
+    document.getElementById("progressFill").style.width = progress + "%";
+
+    renderSteps();
+}
+
+/* =========================================
+   STEP INDICATOR
+========================================= */
+
+function renderSteps() {
+
+    const names = [
+        "Introduction",
+        "Problem",
+        "Technology",
+        "Architecture",
+        "Challenges",
+        "Defence"
+    ];
+
+    const container = document.getElementById("steps");
+
+    container.innerHTML = names.map((name, index) => {
+
+        let className = "step";
+
+        if (index < currentQuestion) {
+            className += " completed";
+        } else if (index === currentQuestion) {
+            className += " active";
+        }
+
+        return `
+            <div class="${className}">
+                <div class="step-circle">
+                    ${index < currentQuestion ? "✓" : index + 1}
+                </div>
+                <div class="step-name">${name}</div>
+            </div>
+        `;
+
+    }).join("");
+}
+
+/* =========================================
+   ANSWER EVALUATION
+   This is a basic rule-based practice rubric,
+   not an AI interview evaluation.
+========================================= */
+
+function evaluateAnswer(answer, type) {
+
+    const text = answer.toLowerCase().trim();
+    const words = text.split(/\s+/).filter(Boolean);
+    const wordCount = words.length;
+
+    let score = 0;
+    let strengths = [];
+    let improvements = [];
+
+    if (wordCount >= 35) {
+        score += 20;
+        strengths.push("You provided a reasonably detailed explanation.");
+    } else {
+        improvements.push("Explain your answer in more detail with a relevant project example.");
+    }
+
+    if (wordCount >= 70) {
+        score += 10;
+    }
+
+    const groups = {
+
+        introduction: [
+            ["project", "application", "system", "platform"],
+            ["problem", "purpose", "solution", "helps"],
+            ["users", "students", "people", "customer"]
+        ],
+
+        problem: [
+            ["problem", "issue", "challenge", "difficulty"],
+            ["solution", "solves", "improves", "reduces"],
+            ["user", "students", "people", "organization"]
+        ],
+
+        technology: [
+            ["because", "reason", "chosen", "selected"],
+            ["frontend", "backend", "database", "framework"],
+            ["performance", "security", "scalable", "maintain"]
+        ],
+
+        architecture: [
+            ["frontend", "backend", "database", "server"],
+            ["request", "response", "api", "connect"],
+            ["data", "flow", "process", "store"]
+        ],
+
+        challenge: [
+            ["problem", "error", "issue", "challenge"],
+            ["debug", "tested", "solution", "fixed"],
+            ["learned", "improved", "resolved", "understood"]
+        ],
+
+        defence: [
+            ["different", "value", "benefit", "advantage"],
+            ["user", "problem", "solution", "practical"],
+            ["improve", "future", "limitation", "feedback"]
+        ]
+
+    };
+
+    const requiredGroups = groups[type];
+
+    requiredGroups.forEach((group, index) => {
+
+        const found = group.some(word => text.includes(word));
+
+        if (found) {
+            score += 15;
+        } else {
+            if (index === 0) {
+                improvements.push("Explain the main concept more clearly.");
+            } else if (index === 1) {
+                improvements.push("Include how your project works or solves the problem.");
+            } else {
+                improvements.push("Add a practical example or relevant technical detail.");
+            }
+        }
+
+    });
+
+    const explanationWords = [
+        "because", "therefore", "for example",
+        "first", "then", "finally", "so that",
+        "which means", "as a result"
+    ];
+
+    if (explanationWords.some(word => text.includes(word))) {
+        score += 10;
+        strengths.push("You used explanation or reasoning language.");
+    } else {
+        improvements.push("Connect your points using clear reasoning and examples.");
+    }
+
+    const firstPersonWords = [
+        "i developed", "i implemented", "i designed",
+        "i created", "my role", "i worked"
+    ];
+
+    if (firstPersonWords.some(word => text.includes(word))) {
+        score += 10;
+        strengths.push("You described your personal contribution.");
+    }
+
+    score = Math.min(score, 100);
+
+    if (wordCount < 15) {
+        score = Math.min(score, 25);
+        improvements.push("Your answer is very short. Provide a complete explanation.");
+    }
+
+    if (improvements.length === 0) {
+        improvements.push("Continue practising with more specific technical examples.");
+    }
+
+    if (strengths.length === 0) {
+        strengths.push("You attempted the question. Build a more structured explanation.");
+    }
+
+    return {
+        score,
+        wordCount,
+        strengths,
+        improvements
+    };
+}
+
+/* =========================================
+   SUBMIT ANSWER
+========================================= */
+
+function submitAnswer() {
+
+    const answer = document.getElementById("answerInput").value.trim();
+
+    if (!answer) {
+        alert("Please write your answer before submitting.");
+        return;
+    }
+
+    const question = questionBank[currentQuestion];
+
+    const evaluation = evaluateAnswer(answer, question.type);
+
+    answers.push({
+        question: question.title,
+        round: question.round,
+        answer: answer,
+        score: evaluation.score,
+        wordCount: evaluation.wordCount,
+        strengths: evaluation.strengths,
+        improvements: evaluation.improvements
+    });
+
+    document.getElementById("feedbackTitle").textContent =
+        "Your Answer Score: " + evaluation.score + "%";
+
+    document.getElementById("feedbackText").innerHTML =
+        "<strong>What went well:</strong><br>" +
+        evaluation.strengths.map(item => "• " + escapeHTML(item)).join("<br>") +
+        "<br><br><strong>What to improve:</strong><br>" +
+        evaluation.improvements.map(item => "• " + escapeHTML(item)).join("<br>");
+
+    document.getElementById("feedbackBox").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width =
+        ((currentQuestion + 1) / questionBank.length * 100) + "%";
+
+    document.getElementById("feedbackBox").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+/* =========================================
+   NEXT QUESTION
+========================================= */
+
+function nextQuestion() {
+
+    if (currentQuestion < questionBank.length - 1) {
+
+        currentQuestion++;
+        renderQuestion();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        finishSimulation();
+
+    }
+
+}
+
+/* =========================================
+   COMPLETE SIMULATION
+========================================= */
+
+function finishSimulation() {
+
+    document.getElementById("simulatorSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+    const total = answers.length;
+
+    const totalScore = answers.reduce(
+        (sum, item) => sum + item.score, 0
+    );
+
+    const average = total ? Math.round(totalScore / total) : 0;
+
+    const strong = answers.filter(
+        item => item.score >= 70
+    ).length;
+
+    document.getElementById("finalScore").textContent = average + "%";
+    document.getElementById("totalAnswered").textContent = total;
+    document.getElementById("averageScore").textContent = average + "%";
+    document.getElementById("strongAnswers").textContent = strong;
+
+    document.getElementById("resultProjectName").textContent =
+        project.name + " · " + project.type + " · " + project.difficulty;
+
+    renderReview();
+    renderRecommendations(average);
+
+    saveAttempt(average, strong);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* =========================================
+   ANSWER REVIEW
+========================================= */
+
+function renderReview() {
+
+    const container = document.getElementById("reviewList");
+
+    container.innerHTML = answers.map((item, index) => {
+
+        return `
+            <div class="review-item">
+
+                <span class="review-score">
+                    Score: ${item.score}%
+                </span>
+
+                <h3>${index + 1}. ${escapeHTML(item.question)}</h3>
+
+                <p>
+                    <strong>Your answer:</strong><br>
+                    ${escapeHTML(item.answer)}
+                </p>
+
+                <p>
+                    <strong>Strengths:</strong><br>
+                    ${item.strengths.map(escapeHTML).join(" · ")}
+                </p>
+
+                <p>
+                    <strong>Improvements:</strong><br>
+                    ${item.improvements.map(escapeHTML).join(" · ")}
+                </p>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+/* =========================================
+   RECOMMENDATIONS
+========================================= */
+
+function renderRecommendations(average) {
+
+    const container = document.getElementById("recommendations");
+
+    let recommendations = [];
+
+    if (average >= 80) {
+
+        recommendations.push(
+            "Your answers performed well under this basic practice rubric. Continue practising detailed technical follow-up questions."
+        );
+
+    } else if (average >= 60) {
+
+        recommendations.push(
+            "You have a reasonable foundation. Improve technical explanations and add real examples from your project."
+        );
+
+    } else {
+
+        recommendations.push(
+            "Revise your project fundamentals. Practise explaining the problem, solution, technology choices and your own contribution."
+        );
+
+    }
+
+    const weakAnswers = answers.filter(item => item.score < 60);
+
+    if (weakAnswers.length > 0) {
+
+        recommendations.push(
+            "Revisit the " + weakAnswers.length +
+            " answer(s) that scored below 60% and rewrite them with clearer explanations."
+        );
+
+    }
+
+    if (!project.challenge) {
+
+        recommendations.push(
+            "Prepare one real technical challenge from your project and explain how you approached it."
+        );
+
+    }
+
+    recommendations.push(
+        "Practise explaining your architecture with a simple diagram or step-by-step working flow."
+    );
+
+    recommendations.push(
+        "Be honest about project limitations. Explain what you would improve in a future version."
+    );
+
+    container.innerHTML = recommendations.map(item => `
+        <div class="feedback-box" style="margin-bottom:10px;">
+            <p>${escapeHTML(item)}</p>
+        </div>
+    `).join("");
+
+}
+
+/* =========================================
+   SAVE ATTEMPT HISTORY
+========================================= */
+
+function saveAttempt(score, strong) {
+
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch (error) {
+        history = [];
+    }
+
+    history.unshift({
+        projectName: project.name,
+        score: score,
+        strongAnswers: strong,
+        date: new Date().toLocaleString()
+    });
+
+    history = history.slice(0, 30);
+
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+
+}
+
+/* =========================================
+   VIEW HISTORY
+========================================= */
+
+function showHistory() {
+
+    document.getElementById("resultSection").classList.add("hidden");
+    document.getElementById("historySection").classList.remove("hidden");
+
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch (error) {
+        history = [];
+    }
+
+    const container = document.getElementById("historyList");
+
+    if (history.length === 0) {
+
+        container.innerHTML =
+            "<p class='card-description'>No previous attempts found.</p>";
+
+        return;
+    }
+
+    container.innerHTML = history.map(item => `
+
+        <div class="history-row">
+            <div>
+                <strong>${escapeHTML(item.projectName)}</strong>
+                <br>
+                <span style="color:var(--muted);">${escapeHTML(item.date)}</span>
+            </div>
+
+            <strong>${item.score}%</strong>
+        </div>
+
+    `).join("");
+
+}
+
+/* =========================================
+   CLOSE HISTORY
+========================================= */
+
+function closeHistory() {
+
+    document.getElementById("historySection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+}
+
+/* =========================================
+   RESTART
+========================================= */
+
+function restartSimulation() {
+
+    document.getElementById("resultSection").classList.add("hidden");
+    document.getElementById("setupSection").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width = "0%";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* =========================================
+   EXIT
+========================================= */
+
+function exitSimulation() {
+
+    const confirmExit = confirm(
+        "Are you sure you want to exit? Your current answers will not be saved."
+    );
+
+    if (!confirmExit) return;
+
+    document.getElementById("simulatorSection").classList.add("hidden");
+    document.getElementById("setupSection").classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* =========================================
+   HTML ESCAPE
+========================================= */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(character) {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+</script>
+
+
+
+</body>
+</html>

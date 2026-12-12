@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aptitude Practice Quiz | Placement Preparation Portal</title>
+
+    <!-- MongoDB API connection -->
+    <script src="./api.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .question h3 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result {
+            display: none;
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        #result a {
+            color: #1d4ed8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #result a:hover {
+            text-decoration: underline;
+        }
+
+        #saveStatus {
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .question {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 Aptitude Practice Quiz</h1>
+    <p>Test your mathematical and problem-solving skills</p>
+</header>
+
+<div class="container">
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. What is 20% of 200?</h3>
+
+            <label>
+                <input type="radio" name="q1" value="a">
+                20
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                40
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                60
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="d">
+                80
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>2. A product costs ₹100 and is sold for ₹120. What is the profit?</h3>
+
+            <label>
+                <input type="radio" name="q2" value="a">
+                ₹10
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                ₹15
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                ₹20
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="d">
+                ₹25
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>3. What is the average of 10, 20 and 30?</h3>
+
+            <label>
+                <input type="radio" name="q3" value="a">
+                15
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                20
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                25
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="d">
+                30
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>4. How many hours are there in 2 days?</h3>
+
+            <label>
+                <input type="radio" name="q4" value="a">
+                12
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                24
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="c">
+                48
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="d">
+                72
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>5. What is the square of 12?</h3>
+
+            <label>
+                <input type="radio" name="q5" value="a">
+                124
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="b">
+                122
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="c">
+                142
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="d">
+                144
+            </label>
+        </div>
+
+        <button type="submit" id="submitButton">
+            Submit Quiz
+        </button>
+
+    </form>
+
+    <div id="result">
+        <h2>🎉 Quiz Completed!</h2>
+
+        <h1 id="scoreDisplay"></h1>
+
+        <h2 id="percentageDisplay"></h2>
+
+        <p id="saveStatus"></p>
+
+        <br>
+
+        <a href="quiz-history.html">
+            📚 View Quiz History
+        </a>
+
+        <br><br>
+
+        <a href="performance.html">
+            📊 View Performance
+        </a>
+
+        <br>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+<script>
+"use strict";
+
+const quizForm = document.getElementById("quizForm");
+const submitButton = document.getElementById("submitButton");
+
+const result = document.getElementById("result");
+const scoreDisplay = document.getElementById("scoreDisplay");
+const percentageDisplay = document.getElementById("percentageDisplay");
+const saveStatus = document.getElementById("saveStatus");
+
+// Correct answers
+const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "b",
+    q4: "c",
+    q5: "d"
+};
+
+quizForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (submitButton.disabled) {
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving Result...";
+
+    try {
+
+        let score = 0;
+        const selectedAnswers = {};
+
+        // Calculate score
+        for (const question in answers) {
+
+            const selected = document.querySelector(
+                'input[name="' + question + '"]:checked'
+            );
+
+            selectedAnswers[question] = selected
+                ? selected.value
+                : null;
+
+            if (
+                selected &&
+                selected.value === answers[question]
+            ) {
+                score++;
+            }
+        }
+
+        const total = 5;
+
+        const percentage = Math.round(
+            (score / total) * 100
+        );
+
+        const attemptDate = new Date();
+
+        // Quiz result object
+        const attempt = {
+            module: "Aptitude",
+            category: "aptitude",
+            score: score,
+            total: total,
+            percentage: percentage,
+            answers: selectedAnswers,
+            date: attemptDate.toLocaleString(),
+            timestamp: attemptDate.toISOString()
+        };
+
+        // Display result
+        result.style.display = "block";
+
+        scoreDisplay.textContent =
+            score + " / " + total;
+
+        percentageDisplay.textContent =
+            "Your Score: " + percentage + "%";
+
+        saveStatus.textContent =
+            "Saving your result to MongoDB...";
+
+        saveStatus.style.color = "#2563eb";
+
+        // Preserve browser-side score
+        localStorage.setItem(
+            "aptitudeScore",
+            percentage
+        );
+
+        // Preserve browser-side history
+        let history = [];
+
+        try {
+
+            history = JSON.parse(
+                localStorage.getItem("quizHistory") || "[]"
+            );
+
+            if (!Array.isArray(history)) {
+                history = [];
+            }
+
+        } catch (error) {
+
+            history = [];
+        }
+
+        history.unshift(attempt);
+
+        localStorage.setItem(
+            "quizHistory",
+            JSON.stringify(history)
+        );
+
+        // Check API availability
+        if (!window.PortalAPI) {
+            throw new Error(
+                "API file is not loaded. Check the api.js location."
+            );
+        }
+
+        // Generate a unique record ID
+        const recordId =
+            "aptitude-" +
+            Date.now() +
+            "-" +
+            Math.random().toString(36).substring(2, 8);
+
+        // Save result to MongoDB
+        await window.PortalAPI.save(
+            "aptitude",
+            recordId,
+            attempt
+        );
+
+        // Confirm successful MongoDB save
+        saveStatus.textContent =
+            "✓ Your aptitude result was saved successfully to MongoDB.";
+
+        saveStatus.style.color = "#166534";
+
+    } catch (error) {
+
+        console.error(
+            "Aptitude MongoDB Save Error:",
+            error
+        );
+
+        saveStatus.textContent =
+            "⚠ MongoDB save failed: " + error.message;
+
+        saveStatus.style.color = "#b91c1c";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Quiz";
+
+    }
+
+});
+</script>
+
+</body>
+</html>

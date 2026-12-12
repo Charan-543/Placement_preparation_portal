@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Placement Preparation Portal</title>
+
+<link rel="stylesheet" href="premium-theme.css">
+
+<style>
+body {
+    background: #f7fafc;
+    color: #253b4b;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.dashboard-container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.welcome-section {
+    background: linear-gradient(120deg,#2878a5,#54a99a);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    margin: 0 0 10px;
+}
+
+.welcome-section p {
+    margin: 0;
+    opacity: .9;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+}
+
+.category-title {
+    margin: 35px 0 18px;
+    color: #253b4b;
+    font-size: 20px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #e7edf1;
+    box-shadow: 0 5px 20px rgba(37,59,75,.05);
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(37,59,75,.1);
+}
+
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin: 0 0 10px;
+}
+
+.feature-card p {
+    color: #748493;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 12px;
+    background: #2878a5;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.feature-card a:hover {
+    background: #1d638b;
+}
+
+.ai-card {
+    background: linear-gradient(135deg,#edf7f7,#f0f6fb);
+    border: 1px solid #cfe5e4;
+}
+
+.ai-card a {
+    background: #2878a5;
+}
+
+.simulator-card {
+    background: linear-gradient(145deg,#ffffff,#f2f8fb);
+}
+
+.analysis-card {
+    background: linear-gradient(145deg,#ffffff,#f4f8f6);
+}
+
+.logout-area {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.logout-button {
+    background: #fff;
+    border: 1px solid #e2e8ed;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: #d9534f;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #fff3f2;
+}
+
+@media(max-width:600px) {
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .dashboard-container {
+        padding: 14px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+        <h1 id="welcomeStudent">Welcome, Student! 👋</h1>
+        <p>Your journey towards placement success starts here.</p>
+    </section>
+
+
+    <!-- CORE LEARNING TOOLS -->
+    <h2 class="section-title">Your Learning Dashboard</h2>
+
+    <h3 class="category-title">📚 Learning & Practice</h3>
+
+    <div class="feature-grid">
+
+        <!-- AI MENTOR -->
+        <div class="feature-card ai-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Placement Mentor</h3>
+            <p>
+                Get placement guidance, understand technical concepts,
+                practice interviews and interact using voice.
+            </p>
+            <a href="ai-placement-mentor.html">Open AI Mentor →</a>
+        </div>
+
+        <!-- APTITUDE -->
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Aptitude Practice</h3>
+            <p>Improve quantitative aptitude and problem-solving skills.</p>
+            <a href="aptitude.html">Start Practicing →</a>
+        </div>
+
+        <!-- REASONING -->
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Reasoning Practice</h3>
+            <p>Develop logical thinking and analytical abilities.</p>
+            <a href="reasoning.html">Start Practicing →</a>
+        </div>
+
+        <!-- CODING -->
+        <div class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Coding Practice</h3>
+            <p>Strengthen programming and problem-solving skills.</p>
+            <a href="coding.html">Start Coding →</a>
+        </div>
+
+        <!-- MOCK INTERVIEW -->
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Mock Interviews</h3>
+            <p>Practice interview questions and improve confidence.</p>
+            <a href="mock-interview.html">Start Interview →</a>
+        </div>
+
+        <!-- RESUME BUILDER -->
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Resume Builder</h3>
+            <p>Create a professional resume for job applications.</p>
+            <a href="resume-builder.html">Build Resume →</a>
+        </div>
+
+        <!-- PERFORMANCE -->
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Performance Analytics</h3>
+            <p>Monitor your learning progress and performance.</p>
+            <a href="performance.html">View Performance →</a>
+        </div>
+
+        <!-- STUDY PLANNER -->
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Study Planner</h3>
+            <p>Organize your daily preparation activities.</p>
+            <a href="study-planner.html">Open Planner →</a>
+        </div>
+
+    </div>
+
+
+    <!-- ADVANCED PLACEMENT TOOLS -->
+    <h3 class="category-title">🚀 Advanced Placement Preparation Tools</h3>
+
+    <div class="feature-grid">
+
+        <!-- PLACEMENT DRIVE SIMULATOR -->
+        <div class="feature-card simulator-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Placement Drive Reality Simulator</h3>
+            <p>
+                Experience simulated placement rounds, complete timed
+                assessments and review your performance.
+            </p>
+            <a href="placement-drive-simulator.html">
+                Start Simulation →
+            </a>
+        </div>
+
+        <!-- PROJECT DEFENCE -->
+        <div class="feature-card simulator-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Project Defence Simulator</h3>
+            <p>
+                Practise explaining your project, defending technical
+                decisions and answering project-related questions.
+            </p>
+            <a href="project-defence-simulator.html">
+                Defend My Project →
+            </a>
+        </div>
+
+        <!-- MISTAKE DNA -->
+        <div class="feature-card analysis-card">
+            <div class="feature-icon">🧬</div>
+            <h3>Mistake DNA Analyzer</h3>
+            <p>
+                Record your mistakes, identify repeated error patterns
+                and discover areas that need improvement.
+            </p>
+            <a href="mistake-dna-analyzer.html">
+                Analyze My Mistakes →
+            </a>
+        </div>
+
+        <!-- BLIND SPOT DETECTOR -->
+        <div class="feature-card analysis-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Blind Spot Detector</h3>
+            <p>
+                Assess your preparation across multiple categories
+                and identify topics that need more attention.
+            </p>
+            <a href="blind-spot-detector.html">
+                Find My Blind Spots →
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+    <div class="logout-area">
+        <button class="logout-button" id="logoutButton">
+            Logout
+        </button>
+    </div>
+
+</div>
+
+
+<script>
+
+// Display student name
+const studentName = localStorage.getItem("studentName");
+
+if (studentName) {
+    document.getElementById("welcomeStudent").textContent =
+        "Welcome, " + studentName + "! 👋";
+}
+
+
+// Logout
+document.getElementById("logoutButton").addEventListener("click", () => {
+
+    sessionStorage.removeItem("studentLoggedIn");
+
+    window.location.href = "login.html";
+
+});
+
+</script>
+
+
+
+</body>
+</html>

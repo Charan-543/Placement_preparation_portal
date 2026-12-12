@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./api.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Placement Mentor | Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <style>
+        :root {
+            --background: #F7FAFC;
+            --blue: #2878A5;
+            --teal: #54A99A;
+            --gold: #D6AD72;
+            --dark: #253B4B;
+            --muted: #748493;
+            --white: #FFFFFF;
+            --border: #E5EDF2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        header {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 10px 17px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #edf5f9;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 14px;
+            background: #e9f6f1;
+            color: #25836d;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #35a886;
+            border-radius: 50%;
+        }
+
+        .chat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(37, 59, 75, 0.06);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mentor-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mentor-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #eaf4f8;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .mentor-info h3 {
+            font-size: 15px;
+        }
+
+        .mentor-info p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .clear-btn {
+            border: none;
+            background: #fff2ef;
+            color: #bd6254;
+            padding: 9px 13px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .messages {
+            height: 480px;
+            overflow-y: auto;
+            padding: 24px;
+            background: #fbfdfe;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .welcome-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: auto;
+        }
+
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 22px;
+        }
+
+        .quick-prompts button {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 10px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 12px;
+        }
+
+        .quick-prompts button:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            max-width: 85%;
+        }
+
+        .message.user {
+            margin-left: auto;
+            align-items: flex-end;
+        }
+
+        .message.assistant {
+            margin-right: auto;
+            align-items: flex-start;
+        }
+
+        .message-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .bubble {
+            padding: 14px 17px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.75;
+            overflow-wrap: anywhere;
+        }
+
+        .user .bubble {
+            background: var(--blue);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .assistant .bubble {
+            background: white;
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+            width: 100%;
+        }
+
+        .bubble h1, .bubble h2, .bubble h3 {
+            font-family: 'Manrope', sans-serif;
+            margin: 12px 0 7px;
+        }
+
+        .bubble h1 { font-size: 21px; }
+        .bubble h2 { font-size: 18px; }
+        .bubble h3 { font-size: 16px; }
+
+        .bubble p {
+            margin: 7px 0;
+        }
+
+        .bubble ul, .bubble ol {
+            padding-left: 23px;
+            margin: 8px 0;
+        }
+
+        .bubble li {
+            margin: 4px 0;
+        }
+
+        .bubble pre {
+            background: #203746;
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .bubble code {
+            background: #edf3f6;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        .bubble pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .bubble table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .bubble th, .bubble td {
+            border: 1px solid var(--border);
+            padding: 8px;
+            text-align: left;
+        }
+
+        .bubble th {
+            background: #edf5f8;
+        }
+
+        .message-image {
+            display: block;
+            max-width: 230px;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .message-actions button {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .typing {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 10px 0;
+        }
+
+        .composer {
+            border-top: 1px solid var(--border);
+            padding: 17px;
+            background: white;
+        }
+
+        .image-preview {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: #f1f7fa;
+            padding: 10px;
+            border-radius: 11px;
+            margin-bottom: 12px;
+        }
+
+        .image-preview img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .image-details {
+            flex: 1;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .remove-image {
+            border: none;
+            background: #ffe9e5;
+            color: #b94f43;
+            border-radius: 8px;
+            padding: 8px 11px;
+            cursor: pointer;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 8px;
+            background: white;
+        }
+
+        .input-row:focus-within {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40,120,165,.08);
+        }
+
+        #messageInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 9px;
+            min-height: 42px;
+            max-height: 120px;
+            color: var(--dark);
+        }
+
+        .tool-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #edf5f8;
+            color: var(--blue);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .tool-btn:hover {
+            background: #dcecf3;
+        }
+
+        .send-btn {
+            background: var(--blue);
+            color: white;
+            width: 43px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: #1d628a;
+        }
+
+        .send-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .input-hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #bd5145;
+            font-size: 13px;
+            margin-top: 9px;
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 0 15px;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .messages {
+                height: 450px;
+                padding: 15px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            .chat-header {
+                padding: 14px;
+            }
+
+            .composer {
+                padding: 10px;
+            }
+
+            .input-row {
+                gap: 5px;
+            }
+
+            .tool-btn {
+                width: 35px;
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+<script src="./api.js"></script>
+
+    <div class="brand">Placement Preparation Portal</div>
+    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>AI Placement Mentor</h1>
+        <p>Your personal AI assistant for learning, coding, career guidance and much more.</p>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI Assistant
+        </div>
+    </section>
+
+    <section class="chat-card">
+
+        <div class="chat-header">
+            <div class="mentor-info">
+                <div class="mentor-icon">🤖</div>
+                <div>
+                    <h3>AI Learning Assistant</h3>
+                    <p>Ask questions or upload an image</p>
+                </div>
+            </div>
+
+            <button class="clear-btn" id="clearChat">Clear Chat</button>
+        </div>
+
+        <div class="messages" id="messages">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">👋</div>
+                <h2>Hello! How can I help you today?</h2>
+
+                <p>
+                    Ask me anything. I can explain concepts, solve programming
+                    problems, analyse screenshots, read notes and help you learn.
+                </p>
+
+                <div class="quick-prompts">
+                    <button onclick="usePrompt('Explain Java from basics with examples')">Learn Java</button>
+                    <button onclick="usePrompt('Explain data structures in simple language')">Data Structures</button>
+                    <button onclick="usePrompt('Help me prepare for a technical interview')">Interview Preparation</button>
+                    <button onclick="usePrompt('Explain how artificial intelligence works')">Learn AI</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="composer">
+
+            <div class="image-preview" id="imagePreview">
+                <img id="previewImage" alt="Selected image preview">
+
+                <div class="image-details">
+                    <strong id="imageName">Image selected</strong>
+                    <p>Ready to send to AI Mentor</p>
+                </div>
+
+                <button class="remove-image" id="removeImage">✕ Remove</button>
+            </div>
+
+            <div class="input-row">
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    hidden
+                >
+
+                <button
+                    class="tool-btn"
+                    id="addFileButton"
+                    title="Add Files"
+                    aria-label="Add image"
+                >📎</button>
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask anything or upload an image..."
+                    rows="1"
+                ></textarea>
+
+                <button
+                    class="tool-btn"
+                    id="voiceButton"
+                    title="Voice Input"
+                    aria-label="Voice input"
+                >🎤</button>
+
+                <button
+                    class="send-btn"
+                    id="sendButton"
+                    title="Send Message"
+                >➤</button>
+
+            </div>
+
+            <div class="input-hint">
+                📎 Add an image · 🎤 Speak your question · ➤ Send
+                <br>
+                Supported: JPG, PNG, WEBP, GIF · Maximum 8 MB
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const API_URL = "http://localhost:5000/api/ai-mentor";
+
+    const messages = document.getElementById("messages");
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+    const fileInput = document.getElementById("fileInput");
+    const addFileButton = document.getElementById("addFileButton");
+    const imagePreview = document.getElementById("imagePreview");
+    const previewImage = document.getElementById("previewImage");
+    const imageName = document.getElementById("imageName");
+    const removeImageButton = document.getElementById("removeImage");
+    const errorMessage = document.getElementById("errorMessage");
+
+    let selectedImage = null;
+    let conversationHistory = [];
+    let recognition = null;
+
+    function getStudentContext() {
+        return {
+            studentName: localStorage.getItem("studentName") || "Student",
+            quizHistory: localStorage.getItem("quizHistory") || "",
+            studyPlannerProgress: localStorage.getItem("studyPlannerProgress") || ""
+        };
+    }
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = "block";
+    }
+
+    function hideError() {
+        errorMessage.textContent = "";
+        errorMessage.style.display = "none";
+    }
+
+    function scrollToBottom() {
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function removeWelcome() {
+        const welcome = document.getElementById("welcome");
+        if (welcome) welcome.remove();
+    }
+
+    function usePrompt(prompt) {
+        messageInput.value = prompt;
+        messageInput.focus();
+    }
+
+    function addMessage(role, content, imageData = null) {
+        removeWelcome();
+
+        const message = document.createElement("div");
+        message.className = "message " + role;
+
+        const label = document.createElement("div");
+        label.className = "message-label";
+        label.textContent = role === "user" ? "You" : "AI Mentor";
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+
+        if (imageData) {
+            const image = document.createElement("img");
+            image.src = imageData;
+            image.className = "message-image";
+            image.alt = "Uploaded image";
+            bubble.appendChild(image);
+        }
+
+        if (role === "assistant") {
+            const contentDiv = document.createElement("div");
+
+            const html = window.marked
+                ? marked.parse(content || "")
+                : null;
+
+            contentDiv.innerHTML = html
+                ? DOMPurify.sanitize(html)
+                : DOMPurify.sanitize(content || "");
+
+            bubble.appendChild(contentDiv);
+        } else {
+            const text = document.createElement("div");
+            text.textContent = content;
+            bubble.appendChild(text);
+        }
+
+        message.appendChild(label);
+        message.appendChild(bubble);
+
+        if (role === "assistant") {
+            const actions = document.createElement("div");
+            actions.className = "message-actions";
+
+            const listenButton = document.createElement("button");
+            listenButton.textContent = "🔊 Listen";
+
+            listenButton.addEventListener("click", () => {
+                speakText(content);
+            });
+
+            actions.appendChild(listenButton);
+            message.appendChild(actions);
+        }
+
+        messages.appendChild(message);
+        scrollToBottom();
+
+        return message;
+    }
+
+    function showTyping() {
+        removeWelcome();
+
+        const typing = document.createElement("div");
+        typing.className = "typing";
+        typing.id = "typingIndicator";
+        typing.textContent = "AI Mentor is thinking...";
+
+        messages.appendChild(typing);
+        scrollToBottom();
+    }
+
+    function hideTyping() {
+        const typing = document.getElementById("typingIndicator");
+        if (typing) typing.remove();
+    }
+
+    function selectImage(file) {
+        hideError();
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            showError("Please select a JPG, PNG, WEBP or GIF image.");
+            return;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+            showError("Image size must be less than 8 MB.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            const dataURL = event.target.result;
+
+            selectedImage = {
+                mimeType: file.type,
+                data: dataURL.split(",")[1],
+                preview: dataURL,
+                name: file.name
+            };
+
+            previewImage.src = dataURL;
+            imageName.textContent = file.name;
+            imagePreview.style.display = "flex";
+        };
+
+        reader.onerror = function() {
+            showError("Unable to read this image. Please try another.");
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    function removeSelectedImage() {
+        selectedImage = null;
+        fileInput.value = "";
+        previewImage.src = "";
+        imagePreview.style.display = "none";
+    }
+
+    addFileButton.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        selectImage(file);
+    });
+
+    removeImageButton.addEventListener("click", removeSelectedImage);
+
+    async function sendMessage() {
+        const message = messageInput.value.trim();
+
+        if (!message && !selectedImage) {
+            showError("Please type a question or add an image.");
+            return;
+        }
+
+        hideError();
+
+        const imageToSend = selectedImage
+            ? {
+                mimeType: selectedImage.mimeType,
+                data: selectedImage.data
+            }
+            : null;
+
+        const imagePreviewToShow = selectedImage
+            ? selectedImage.preview
+            : null;
+
+        addMessage("user", message || "Please analyse this image.", imagePreviewToShow);
+
+        const userMessage = message || "Please analyse the uploaded image.";
+
+        messageInput.value = "";
+        removeSelectedImage();
+
+        sendButton.disabled = true;
+        showTyping();
+
+        try {
+            const payload = {
+                message: userMessage,
+                context: getStudentContext(),
+                history: conversationHistory.slice(-10),
+                image: imageToSend
+            };
+
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            hideTyping();
+
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "AI request failed.");
+            }
+
+            const reply = data.reply || data.response || data.message;
+
+            if (!reply) {
+                throw new Error("The AI returned an empty response.");
+            }
+
+            addMessage("assistant", reply);
+
+            conversationHistory.push(
+                { role: "user", content: userMessage },
+                { role: "assistant", content: reply }
+            );
+
+            conversationHistory = conversationHistory.slice(-10);
+
+        } catch (error) {
+            hideTyping();
+
+            addMessage(
+                "assistant",
+                "Sorry, I could not process your request.\n\n" +
+                "Error: " + error.message +
+                "\n\nPlease check whether your backend is running at port 5000."
+            );
+
+            console.error("AI Mentor Error:", error);
+
+        } finally {
+            sendButton.disabled = false;
+            messageInput.focus();
+        }
+    }
+
+    sendButton.addEventListener("click", sendMessage);
+
+    messageInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+
+    document.getElementById("clearChat").addEventListener("click", () => {
+        if (!confirm("Are you sure you want to clear this conversation?")) {
+            return;
+        }
+
+        conversationHistory = [];
+        messages.innerHTML = `
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">👋</div>
+                <h2>Hello! How can I help you today?</h2>
+                <p>Ask me anything. I can explain concepts, solve programming problems,
+                analyse screenshots, read notes and help you learn.</p>
+                <div class="quick-prompts">
+                    <button onclick="usePrompt('Explain Java from basics with examples')">Learn Java</button>
+                    <button onclick="usePrompt('Explain data structures in simple language')">Data Structures</button>
+                    <button onclick="usePrompt('Help me prepare for a technical interview')">Interview Preparation</button>
+                    <button onclick="usePrompt('Explain how artificial intelligence works')">Learn AI</button>
+                </div>
+            </div>
+        `;
+
+        removeSelectedImage();
+        hideError();
+        speechSynthesis.cancel();
+    });
+
+    // Voice input
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "en-IN";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onresult = function(event) {
+            messageInput.value = event.results[0][0].transcript;
+            messageInput.focus();
+        };
+
+        recognition.onerror = function() {
+            showError("Voice recognition failed. Please check microphone permission.");
+        };
+
+        recognition.onend = function() {
+            document.getElementById("voiceButton").textContent = "🎤";
+        };
+    }
+
+    document.getElementById("voiceButton").addEventListener("click", () => {
+        hideError();
+
+        if (!recognition) {
+            showError("Voice input is not supported in this browser. Try Chrome or Edge.");
+            return;
+        }
+
+        recognition.start();
+        document.getElementById("voiceButton").textContent = "🔴";
+    });
+
+    // Voice output
+    function speakText(text) {
+        if (!("speechSynthesis" in window)) {
+            showError("Voice output is not supported in this browser.");
+            return;
+        }
+
+        speechSynthesis.cancel();
+
+        const cleanText = text
+            .replace(/```[\s\S]*?```/g, " Code block omitted. ")
+            .replace(/[#*`_~>|]/g, " ")
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "en-IN";
+        utterance.rate = 1;
+        utterance.pitch = 1;
+
+        speechSynthesis.speak(utterance);
+    }
+</script>
+
+
+
+</body>
+</html>
