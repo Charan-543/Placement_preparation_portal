@@ -41,3 +41,4 @@ database-integration-backup*/
 *.zip
 
 backend/server-before-database-integration.js
+.vercel
