@@ -4,7 +4,8 @@
     const API_BASE = "https://placement-preparation-portal-api-xop0.onrender.com/api";
     const STORAGE_PREFIX = "browser:";
     const EXCLUDED_KEYS = new Set([
-        "authToken"
+        "authToken",
+        "quizHistory"
     ]);
 
     let syncTimer = null;

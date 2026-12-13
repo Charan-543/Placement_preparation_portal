@@ -991,9 +991,20 @@ footer .copyright {
                 </div>
             </a>
 
+            <!-- ADMIN DASHBOARD - ADMIN ACCOUNTS ONLY -->
+            <a href="admin.html" class="quick-card" id="adminQuickCard" style="display:none;">
+                <div class="quick-icon">🛡️</div>
+                <div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Manage portal administration and review student contact messages.</p>
+                    <span class="quick-link">Open Admin Dashboard →</span>
+                </div>
+            </a>
+
         </div>
 
-    </div>
+
+            </div>
 </section>
 
 
@@ -1579,5 +1590,25 @@ footer .copyright {
 
 
 
+<script>
+    (async function showAdminShortcut() {
+        const card = document.getElementById("adminQuickCard");
+
+        if (!card || !window.PortalAPI || !PortalAPI.getToken()) {
+            return;
+        }
+
+        try {
+            const result = await PortalAPI.request("/me");
+
+            if (result && result.success && result.student &&
+                result.student.role === "admin") {
+                card.style.display = "";
+            }
+        } catch (error) {
+            console.warn("Admin shortcut check failed:", error.message);
+        }
+    })();
+</script>
 </body>
 </html>

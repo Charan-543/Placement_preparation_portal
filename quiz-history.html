@@ -748,8 +748,6 @@
         refreshButton.disabled = true;
         syncStatus.textContent = "Loading your quiz history...";
 
-        const localRecords = loadLocalHistory();
-
         try {
 
             if (!window.PortalAPI) {
@@ -760,24 +758,24 @@
                 throw new Error("Please log in to view your saved quiz history.");
             }
 
+            // Load only records belonging to the authenticated student.
             mongoRecords = await loadMongoHistory();
 
-            quizHistory = combineHistory(
-                localRecords,
-                mongoRecords
-            );
+            quizHistory = mongoRecords.slice();
 
             syncStatus.textContent =
-                "✓ Quiz history loaded from your MongoDB account.";
+                "Quiz history loaded successfully from your MongoDB account.";
 
         } catch (error) {
 
             console.error("Quiz history loading error:", error);
 
-            quizHistory = localRecords;
+            // Never display shared browser history as student-specific data.
+            mongoRecords = [];
+            quizHistory = [];
 
             syncStatus.textContent =
-                "⚠ Could not load MongoDB history. Showing browser-saved attempts. " +
+                "Unable to load your MongoDB quiz history. " +
                 error.message;
 
         }
@@ -986,7 +984,7 @@
 
             // Keep an empty local history so old browser history
             // is not restored by the compatibility synchronizer.
-            localStorage.setItem("quizHistory", "[]");
+// Shared browser quiz history is intentionally left untouched.
 
             mongoRecords = [];
             quizHistory = [];

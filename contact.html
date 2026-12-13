@@ -467,7 +467,7 @@
 
                 <div class="info-item">
 
-                    <div class="info-icon">✉️</div>
+                    <div class="info-icon">&#9993;</div>
 
                     <div>
                         <h3>Email Support</h3>
@@ -479,7 +479,7 @@
 
                 <div class="info-item">
 
-                    <div class="info-icon">🎓</div>
+                    <div class="info-icon">&#127891;</div>
 
                     <div>
                         <h3>Student Support</h3>
@@ -494,7 +494,7 @@
 
                 <div class="info-item">
 
-                    <div class="info-icon">💡</div>
+                    <div class="info-icon">&#128161;</div>
 
                     <div>
                         <h3>Suggestions</h3>
@@ -589,7 +589,7 @@
 
 
                     <button type="submit" class="submit-btn">
-                        Send Message →
+                        Send Message &#8594;
                     </button>
 
                     <div id="formMessage" class="form-message"
@@ -663,7 +663,7 @@
 
 
         <a href="dashboard.html" class="back-btn">
-            ← Back to Dashboard
+            &#8592;
         </a>
 
     </main>
@@ -678,7 +678,7 @@
         <p>Learn better. Practise smarter. Prepare confidently.</p>
 
         <p style="margin-top:10px;">
-            © 2026 Placement Preparation Portal. All rights reserved.
+            Â© 2026 Placement Preparation Portal. All rights reserved.
         </p>
 
     </footer>
@@ -686,115 +686,116 @@
 
     <!-- CONTACT FORM SCRIPT -->
 
-    <script>
+    <!-- CONTACT FORM SCRIPT -->
 
-        const contactForm = document.getElementById("contactForm");
-        const formMessage = document.getElementById("formMessage");
+<script>
+    "use strict";
 
-        // Autofill logged-in student details
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = contactForm.querySelector(
+        'button[type="submit"]'
+    );
 
-        document.getElementById("name").value =
-            localStorage.getItem("studentName") || "";
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const subjectField = document.getElementById("subject");
+    const messageField = document.getElementById("message");
 
-        document.getElementById("email").value =
-            localStorage.getItem("studentEmail") || "";
+    // Display the logged-in student's details.
+    nameField.value = localStorage.getItem("studentName") || "";
+    emailField.value = localStorage.getItem("studentEmail") || "";
 
+    // Submit the message to MongoDB through the backend API.
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-        contactForm.addEventListener("submit", function(event) {
+        const subject = subjectField.value.trim();
+        const message = messageField.value.trim();
 
-            event.preventDefault();
-
-            const name =
-                document.getElementById("name").value.trim();
-
-            const email =
-                document.getElementById("email").value.trim();
-
-            const subject =
-                document.getElementById("subject").value;
-
-            const message =
-                document.getElementById("message").value.trim();
-
-
-            if (!name || !email || !subject || !message) {
-
-                showMessage(
-                    "Please fill in all the required fields.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-
-            if (message.length < 10) {
-
-                showMessage(
-                    "Please enter a message containing at least 10 characters.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-
-            const feedback = {
-
-                id: Date.now(),
-
-                name: name,
-
-                email: email,
-
-                subject: subject,
-
-                message: message,
-
-                date: new Date().toISOString()
-
-            };
-
-
-            const savedMessages =
-                JSON.parse(localStorage.getItem("contactMessages")) || [];
-
-            savedMessages.push(feedback);
-
-            localStorage.setItem(
-                "contactMessages",
-                JSON.stringify(savedMessages)
+        if (!window.PortalAPI) {
+            showMessage(
+                "Unable to connect to the server. Please refresh the page.",
+                "error"
             );
+            return;
+        }
 
+        if (!PortalAPI.getToken()) {
+            showMessage(
+                "Please log in to your student account before sending a message.",
+                "error"
+            );
+            return;
+        }
+
+        if (!subject || !message) {
+            showMessage(
+                "Please fill in all the required fields.",
+                "error"
+            );
+            return;
+        }
+
+        if (message.length < 10) {
+            showMessage(
+                "Please enter a message containing at least 10 characters.",
+                "error"
+            );
+            return;
+        }
+
+        if (message.length > 5000) {
+            showMessage(
+                "Your message cannot exceed 5000 characters.",
+                "error"
+            );
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            const result = await PortalAPI.request("/contact", {
+                method: "POST",
+                body: JSON.stringify({
+                    subject: subject,
+                    message: message
+                })
+            });
 
             showMessage(
-                "Thank you, " + name +
-                "! Your message has been saved in this browser.",
+                result.message ||
+                "Your message has been submitted successfully!",
                 "success"
             );
 
-            contactForm.reset();
+            // Clear only the subject and message.
+            // Keep the student's displayed details.
+            subjectField.value = "";
+            messageField.value = "";
 
-            document.getElementById("name").value =
-                localStorage.getItem("studentName") || "";
+        } catch (error) {
+            showMessage(
+                error.message ||
+                "Unable to send your message. Please try again.",
+                "error"
+            );
 
-            document.getElementById("email").value =
-                localStorage.getItem("studentEmail") || "";
-
-        });
-
-
-        function showMessage(message, type) {
-
-            formMessage.textContent = message;
-
-            formMessage.className = "form-message " + type;
-
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message &#8594;";
         }
+    });
 
-    </script>
+    function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = "form-message " + type;
+    }
+</script>
+
+
 
 
 

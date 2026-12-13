@@ -716,8 +716,8 @@
 
         // Read quiz history
 
-        const quizHistory =
-            JSON.parse(localStorage.getItem("quizHistory")) || [];
+        let quizHistory = [];
+        let performanceDataLoaded = false;
 
         const studentName =
             localStorage.getItem("studentName") || "Student";
@@ -726,7 +726,66 @@
             localStorage.getItem("studentEmail") || "Not provided";
 
 
-        // Calculate percentage safely
+        // Load quiz history belonging only to the logged-in student.
+        async function loadPerformance() {
+
+            try {
+
+                if (!window.PortalAPI || !window.PortalAPI.getToken()) {
+                    throw new Error("Please log in to view your performance.");
+                }
+
+                const categories = ["aptitude", "reasoning", "coding"];
+
+                const responses = await Promise.all(
+                    categories.map(category => window.PortalAPI.get(category))
+                );
+
+                quizHistory = responses.flatMap((result, index) => {
+
+                    const records = Array.isArray(result.records)
+                        ? result.records
+                        : [];
+
+                    return records
+                        .filter(record =>
+                            record &&
+                            record.data &&
+                            typeof record.data === "object"
+                        )
+                        .map(record => ({
+                            ...record.data,
+                            module: record.data.module || categories[index],
+                            _sortDate: record.updatedAt ||
+                                       record.data.timestamp ||
+                                       record.data.date ||
+                                       ""
+                        }));
+
+                });
+
+                quizHistory.sort((a, b) =>
+                    new Date(a._sortDate || 0) -
+                    new Date(b._sortDate || 0)
+                );
+
+                performanceDataLoaded = true;
+
+            } catch (error) {
+
+                console.error("Performance loading error:", error);
+
+                const container =
+                    document.getElementById("historyContainer");
+
+                if (container) {
+                    container.textContent =
+                        "Unable to load your performance from the server. " +
+                        error.message;
+                }
+
+            }
+
 
         function getPercentage(quiz) {
 
@@ -1014,6 +1073,11 @@
 
         function downloadReport() {
 
+            if (!performanceDataLoaded) {
+                alert("Performance data is unavailable. Please log in and try again.");
+                return;
+            }
+
             if (!window.jspdf) {
                 alert("PDF library could not load. Please check your internet connection.");
                 return;
@@ -1076,6 +1140,12 @@
             doc.save("Placement-Preparation-Performance-Report.pdf");
 
         }
+
+        window.downloadReport = downloadReport;
+
+        }
+
+        loadPerformance();
 
     </script>
 
