@@ -1,9 +1,5 @@
 const mongoose = require("mongoose");
 
-// ==========================================
-// STUDENT DATABASE MODEL
-// ==========================================
-
 const studentSchema = new mongoose.Schema({
 
     name: {
@@ -35,7 +31,6 @@ const studentSchema = new mongoose.Schema({
         default: "3rd Year"
     },
 
-    // Profile information
     college: {
         type: String,
         default: ""
@@ -44,15 +39,17 @@ const studentSchema = new mongoose.Schema({
     branch: {
         type: String,
         default: ""
+    },
+
+    role: {
+        type: String,
+        enum: ["student", "admin"],
+        default: "student"
     }
 
 }, {
     timestamps: true
 });
-
-// ==========================================
-// CREATE STUDENT MODEL
-// ==========================================
 
 const Student = mongoose.model("Student", studentSchema);
 

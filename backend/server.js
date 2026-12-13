@@ -1,4 +1,4 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
@@ -13,6 +13,7 @@ const liveSessionRouter = require("./routes/live-session");
 const resumeAnalyzerRouter = require("./routes/resume-analyzer");
 const profileRouter = require("./routes/profile");
 const studentDataRouter = require("./routes/student-data");
+const contactRouter = require("./routes/contact");
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use("/api", liveSessionRouter);
 app.use("/api", resumeAnalyzerRouter);
 app.use("/api", profileRouter);
 app.use("/api", studentDataRouter);
+app.use("/api", contactRouter);
 
 // ======================================
 // GEMINI CONNECTION
@@ -693,6 +695,8 @@ app.get("/api/me", authenticateStudent, (req, res) => {
             name: req.student.name,
 
             email: req.student.email,
+
+            role: req.student.role,
 
             course: req.student.course,
 
