@@ -1,465 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptitude Practice Quiz | Placement Preparation Portal</title>
+<script src="./api.js"></script>
 
-    <title>Aptitude Practice Quiz | Placement Preparation Portal</title>
-
-    <!-- MongoDB API connection -->
-    <script src="./api.js"></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: #172554;
-            color: white;
-            padding: 25px 15px;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0 0 10px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        .question {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px #00000010;
-        }
-
-        .question h3 {
-            color: #2563eb;
-            margin-top: 0;
-        }
-
-        label {
-            display: block;
-            margin: 14px 0;
-            cursor: pointer;
-        }
-
-        input[type="radio"] {
-            margin-right: 8px;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        #result {
-            display: none;
-            background: white;
-            padding: 25px;
-            margin-top: 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 3px 10px #00000010;
-        }
-
-        #result a {
-            color: #1d4ed8;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        #result a:hover {
-            text-decoration: underline;
-        }
-
-        #saveStatus {
-            font-size: 15px;
-            font-weight: bold;
-            margin-top: 15px;
-            overflow-wrap: anywhere;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 12px;
-            }
-
-            .question {
-                padding: 17px;
-            }
-        }
-    </style>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b}
+header{background:#172554;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0 0 10px}
+.container{max-width:850px;margin:30px auto;padding:20px}
+.quiz-info,.question,#result{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 10px #00000010}
+.quiz-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.question h3{color:#2563eb;margin-top:0}
+label{display:block;margin:14px 0;cursor:pointer;line-height:1.5}
+input[type=radio]{margin-right:8px}
+button{background:#2563eb;color:white;padding:14px 28px;border:0;border-radius:7px;cursor:pointer;font-size:16px}
+button:hover{background:#1d4ed8}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none;text-align:center}
+#scoreDisplay{font-size:38px;color:#172554}
+#percentageDisplay{color:#2563eb}
+#saveStatus{font-size:14px;font-weight:bold;margin-top:15px;overflow-wrap:anywhere}
+#result a,.back-link{color:#1d4ed8;font-weight:bold;text-decoration:none}
+#result a:hover,.back-link:hover{text-decoration:underline}
+.explanation{display:none;margin-top:15px;padding:13px;background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;line-height:1.6}
+.correct{color:#15803d;font-weight:bold}
+.incorrect{color:#b91c1c;font-weight:bold}
+.progress{height:8px;background:#dbeafe;border-radius:10px;overflow:hidden;width:100%;margin-top:10px}
+.progress-bar{height:100%;width:0;background:#2563eb;transition:width .3s}
+@media(max-width:600px){.container{padding:12px}.question{padding:17px}}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>📊 Aptitude Practice Quiz</h1>
-    <p>Test your mathematical and problem-solving skills</p>
+<h1 id="pageTitle">Aptitude Practice Quiz</h1>
+<p id="pageDescription">Test your mathematical and problem-solving skills</p>
 </header>
 
 <div class="container">
 
-    <form id="quizForm">
+<div class="quiz-info">
+<strong id="topicName">Loading topic...</strong>
+<strong>15 Questions</strong>
+<strong>4 Options Each</strong>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
 
-        <div class="question">
-            <h3>1. What is 20% of 200?</h3>
+<form id="quizForm">
+<div id="questionsContainer"></div>
+<button type="submit" id="submitButton">Submit Quiz</button>
+</form>
 
-            <label>
-                <input type="radio" name="q1" value="a">
-                20
-            </label>
+<div id="result">
+<h2>Quiz Completed!</h2>
+<h1 id="scoreDisplay"></h1>
+<h2 id="percentageDisplay"></h2>
+<p id="saveStatus"></p>
+<p id="answerSummary"></p>
 
-            <label>
-                <input type="radio" name="q1" value="b">
-                40
-            </label>
-
-            <label>
-                <input type="radio" name="q1" value="c">
-                60
-            </label>
-
-            <label>
-                <input type="radio" name="q1" value="d">
-                80
-            </label>
-        </div>
-
-        <div class="question">
-            <h3>2. A product costs ₹100 and is sold for ₹120. What is the profit?</h3>
-
-            <label>
-                <input type="radio" name="q2" value="a">
-                ₹10
-            </label>
-
-            <label>
-                <input type="radio" name="q2" value="b">
-                ₹15
-            </label>
-
-            <label>
-                <input type="radio" name="q2" value="c">
-                ₹20
-            </label>
-
-            <label>
-                <input type="radio" name="q2" value="d">
-                ₹25
-            </label>
-        </div>
-
-        <div class="question">
-            <h3>3. What is the average of 10, 20 and 30?</h3>
-
-            <label>
-                <input type="radio" name="q3" value="a">
-                15
-            </label>
-
-            <label>
-                <input type="radio" name="q3" value="b">
-                20
-            </label>
-
-            <label>
-                <input type="radio" name="q3" value="c">
-                25
-            </label>
-
-            <label>
-                <input type="radio" name="q3" value="d">
-                30
-            </label>
-        </div>
-
-        <div class="question">
-            <h3>4. How many hours are there in 2 days?</h3>
-
-            <label>
-                <input type="radio" name="q4" value="a">
-                12
-            </label>
-
-            <label>
-                <input type="radio" name="q4" value="b">
-                24
-            </label>
-
-            <label>
-                <input type="radio" name="q4" value="c">
-                48
-            </label>
-
-            <label>
-                <input type="radio" name="q4" value="d">
-                72
-            </label>
-        </div>
-
-        <div class="question">
-            <h3>5. What is the square of 12?</h3>
-
-            <label>
-                <input type="radio" name="q5" value="a">
-                124
-            </label>
-
-            <label>
-                <input type="radio" name="q5" value="b">
-                122
-            </label>
-
-            <label>
-                <input type="radio" name="q5" value="c">
-                142
-            </label>
-
-            <label>
-                <input type="radio" name="q5" value="d">
-                144
-            </label>
-        </div>
-
-        <button type="submit" id="submitButton">
-            Submit Quiz
-        </button>
-
-    </form>
-
-    <div id="result">
-        <h2>🎉 Quiz Completed!</h2>
-
-        <h1 id="scoreDisplay"></h1>
-
-        <h2 id="percentageDisplay"></h2>
-
-        <p id="saveStatus"></p>
-
-        <br>
-
-        <a href="quiz-history.html">
-            📚 View Quiz History
-        </a>
-
-        <br><br>
-
-        <a href="performance.html">
-            📊 View Performance
-        </a>
-
-        <br>
-
-        <a href="index.html" class="back-link">
-            ← Back to Home
-        </a>
-    </div>
+<br>
+<a href="quiz-history.html">View Quiz History</a>
+<br><br>
+<a href="performance.html">View Performance</a>
+<br><br>
+<a href="aptitude.html">Try Another Topic</a>
+<br><br>
+<a href="index.html">Home</a>
+</div>
 
 </div>
 
 <script>
 "use strict";
 
-const quizForm = document.getElementById("quizForm");
-const submitButton = document.getElementById("submitButton");
+const quizData = {
 
+percentage: {
+name:"Percentage",
+description:"Practice percentage calculations, increases and decreases.",
+questions:[
+["What is 20% of 250?",["25","40","50","60"],2,"20% = 20/100. Therefore, 250 × 20/100 = 50."],
+["A number is increased from 100 to 120. Find the percentage increase.",["10%","15%","20%","25%"],2,"Increase = 120 - 100 = 20. Percentage = 20/100 × 100 = 20%."],
+["What is 35% of 200?",["50","60","70","80"],2,"35/100 × 200 = 70."],
+["Convert 0.75 into a percentage.",["7.5%","25%","50%","75%"],3,"Multiply the decimal by 100. 0.75 × 100 = 75%."],
+["A student scores 80 marks out of 100. What is the percentage?",["60%","70%","80%","90%"],2,"Percentage = (80/100) × 100 = 80%."],
+["What is 15% of 400?",["40","50","60","70"],2,"15/100 × 400 = 60."],
+["A price of Rs. 500 is reduced by 10%. Find the new price.",["Rs. 400","Rs. 425","Rs. 450","Rs. 475"],2,"10% of 500 = 50. New price = 500 - 50 = Rs. 450."],
+["If 40% of a number is 80, find the number.",["100","150","200","250"],2,"Number = 80 × 100/40 = 200."],
+["What percentage of 50 is 10?",["10%","15%","20%","25%"],2,"(10/50) × 100 = 20%."],
+["A number increases by 25% from 200. Find the new number.",["225","240","250","275"],2,"25% of 200 = 50. New number = 250."],
+["Convert 3/5 into a percentage.",["30%","40%","50%","60%"],3,"3/5 × 100 = 60%."],
+["A value decreases from 400 to 300. Find the percentage decrease.",["20%","25%","30%","35%"],1,"Decrease = 100. Percentage decrease = 100/400 × 100 = 25%."],
+["What is 12.5% of 800?",["80","90","100","120"],2,"12.5% = 1/8. 800/8 = 100."],
+["A student gets 450 out of 600. Find the percentage.",["65%","70%","75%","80%"],2,"450/600 × 100 = 75%."],
+["If 60% of a number is 150, find 20% of that number.",["30","40","50","60"],2,"Number = 150 × 100/60 = 250. 20% of 250 = 50."]
+]
+},
+
+"profit-loss":{
+name:"Profit and Loss",
+description:"Practice cost price, selling price, profit, loss and discounts.",
+questions:[
+["Cost price is Rs. 100 and selling price is Rs. 120. Find the profit.",["Rs. 10","Rs. 15","Rs. 20","Rs. 25"],2,"Profit = Selling Price - Cost Price = 120 - 100 = Rs. 20."],
+["An item bought for Rs. 500 is sold for Rs. 450. Find the loss.",["Rs. 25","Rs. 40","Rs. 50","Rs. 60"],2,"Loss = 500 - 450 = Rs. 50."],
+["An item costs Rs. 200 and is sold for Rs. 250. Find profit percentage.",["20%","25%","30%","35%"],1,"Profit = 50. Profit percentage = 50/200 × 100 = 25%."],
+["An item costs Rs. 400 and is sold for Rs. 360. Find loss percentage.",["5%","10%","15%","20%"],1,"Loss = 40. Loss percentage = 40/400 × 100 = 10%."],
+["An article is sold for Rs. 600 at a profit of 20%. Find its cost price.",["Rs. 450","Rs. 480","Rs. 500","Rs. 520"],2,"CP = 600 × 100/120 = Rs. 500."],
+["An item is sold for Rs. 720 at a loss of 10%. Find its cost price.",["Rs. 750","Rs. 780","Rs. 800","Rs. 820"],2,"CP = 720 × 100/90 = Rs. 800."],
+["Find the selling price of an item costing Rs. 800 at 15% profit.",["Rs. 880","Rs. 900","Rs. 920","Rs. 940"],2,"SP = 800 × 115/100 = Rs. 920."],
+["A product marked Rs. 1000 gets a 10% discount. Find the selling price.",["Rs. 800","Rs. 850","Rs. 900","Rs. 950"],2,"Discount = Rs. 100. Selling price = Rs. 900."],
+["A shopkeeper buys 10 pens for Rs. 100 and sells each for Rs. 12. Find total profit.",["Rs. 10","Rs. 15","Rs. 20","Rs. 25"],2,"Total SP = 120. Profit = 120 - 100 = Rs. 20."],
+["An article is sold for Rs. 480 at a 20% loss. Find CP.",["Rs. 550","Rs. 575","Rs. 600","Rs. 625"],2,"CP = 480 × 100/80 = Rs. 600."],
+["A product costs Rs. 250 and is sold for Rs. 300. Find profit percentage.",["10%","15%","20%","25%"],2,"Profit = 50. Percentage = 50/250 × 100 = 20%."],
+["The marked price is Rs. 2000. A discount of 15% is given. Find the price.",["Rs. 1600","Rs. 1650","Rs. 1700","Rs. 1750"],2,"Discount = 300. Price = Rs. 1700."],
+["If profit is Rs. 80 on a cost price of Rs. 400, find profit percentage.",["10%","15%","20%","25%"],2,"80/400 × 100 = 20%."],
+["An article is sold for Rs. 900 at a profit of 50%. Find CP.",["Rs. 500","Rs. 550","Rs. 600","Rs. 650"],2,"CP = 900 × 100/150 = Rs. 600."],
+["A trader sells an item for Rs. 540 after a 10% loss. Find CP.",["Rs. 550","Rs. 580","Rs. 600","Rs. 620"],2,"CP = 540 × 100/90 = Rs. 600."]
+]
+},
+
+"time-work":{
+name:"Time and Work",
+description:"Practice work efficiency, combined work and time calculations.",
+questions:[
+["A can complete a job in 10 days. What part does A complete in one day?",["1/5","1/10","1/15","1/20"],1,"One day's work = 1/10."],
+["A completes work in 12 days and B in 12 days. How long together?",["4 days","5 days","6 days","8 days"],2,"Combined rate = 1/12 + 1/12 = 1/6. Time = 6 days."],
+["A completes work in 10 days and B in 15 days. Find their combined time.",["5 days","6 days","8 days","10 days"],1,"Rate = 1/10 + 1/15 = 1/6. Time = 6 days."],
+["If 5 workers finish a job in 10 days, how long will 10 workers take?",["2 days","5 days","10 days","20 days"],1,"Workers × Days = constant. 5 × 10 = 10 × 5."],
+["A can finish work in 20 days. How much work is completed in 5 days?",["1/2","1/3","1/4","1/5"],2,"5/20 = 1/4 of the work."],
+["A and B together finish work in 6 days. Their daily work rate is:",["1/3","1/4","1/5","1/6"],3,"One day's combined work = 1/6."],
+["12 workers finish work in 8 days. How many days will 6 workers take?",["8","12","16","20"],2,"12 × 8 = 6 × days. Days = 16."],
+["A does a job in 8 days and B in 24 days. Together they finish in:",["4 days","5 days","6 days","8 days"],2,"Rate = 1/8 + 1/24 = 1/6."],
+["If 4 machines produce 100 items in a day, how many will 8 machines produce?",["100","150","200","250"],2,"Twice the machines produce twice the items: 200."],
+["A can complete work in 15 days. B can complete it in 30 days. Together they take:",["5 days","10 days","15 days","20 days"],1,"Rate = 1/15 + 1/30 = 1/10."],
+["20 workers complete a task in 12 days. How many workers are needed to complete it in 6 days?",["20","30","40","50"],2,"20 × 12 = workers × 6. Workers = 40."],
+["A completes half a job in 5 days. How many days for the full job?",["5","8","10","15"],2,"If half takes 5 days, full work takes 10 days."],
+["A and B together finish work in 4 days. A alone takes 12 days. B alone takes:",["4 days","5 days","6 days","8 days"],2,"B's rate = 1/4 - 1/12 = 1/6."],
+["6 workers finish a job in 15 days. How long will 10 workers take?",["6 days","9 days","12 days","15 days"],1,"6 × 15 = 10 × days. Days = 9."],
+["A does 1/5 of a job in one day. How many days for the complete job?",["4","5","6","10"],1,"Time = 1 ÷ (1/5) = 5 days."]
+]
+},
+
+"speed-distance":{
+name:"Speed, Time and Distance",
+description:"Practice speed, distance, travel time and average speed.",
+questions:[
+["A car travels 120 km in 2 hours. Find its speed.",["40 km/h","50 km/h","60 km/h","70 km/h"],2,"Speed = Distance/Time = 120/2 = 60 km/h."],
+["A person travels at 40 km/h for 3 hours. Find distance.",["100 km","110 km","120 km","130 km"],2,"Distance = Speed × Time = 40 × 3 = 120 km."],
+["How long does it take to travel 150 km at 50 km/h?",["2 hours","3 hours","4 hours","5 hours"],1,"Time = Distance/Speed = 150/50 = 3 hours."],
+["Convert 72 km/h into m/s.",["10","15","20","25"],2,"72 × 5/18 = 20 m/s."],
+["Convert 10 m/s into km/h.",["18","24","30","36"],3,"10 × 18/5 = 36 km/h."],
+["A train travels 300 km in 5 hours. Find average speed.",["40 km/h","50 km/h","60 km/h","70 km/h"],2,"300/5 = 60 km/h."],
+["A car travels 60 km in the first hour and 40 km in the second hour. Find average speed.",["40 km/h","45 km/h","50 km/h","60 km/h"],2,"Total distance = 100 km. Total time = 2 hours. Average = 50 km/h."],
+["A 100 m train crosses a pole in 10 seconds. Find speed.",["5 m/s","10 m/s","15 m/s","20 m/s"],1,"Speed = 100/10 = 10 m/s."],
+["A person walks at 5 km/h for 4 hours. Distance covered?",["10 km","15 km","20 km","25 km"],2,"Distance = 5 × 4 = 20 km."],
+["A vehicle covers 240 km at 80 km/h. Find travel time.",["2 hours","3 hours","4 hours","5 hours"],1,"Time = 240/80 = 3 hours."],
+["A car travels 100 km in 2 hours and 150 km in 3 hours. Average speed?",["40 km/h","45 km/h","50 km/h","55 km/h"],2,"Total distance = 250 km; total time = 5 hours. Average = 50 km/h."],
+["Two vehicles move in opposite directions at 40 and 50 km/h. Relative speed?",["10 km/h","40 km/h","50 km/h","90 km/h"],3,"Opposite-direction relative speed = 40 + 50 = 90 km/h."],
+["Two vehicles move in the same direction at 70 and 50 km/h. Relative speed?",["10 km/h","20 km/h","50 km/h","120 km/h"],1,"Same-direction relative speed = 70 - 50 = 20 km/h."],
+["A train 150 m long crosses a pole in 15 seconds. Find speed.",["5 m/s","10 m/s","15 m/s","20 m/s"],1,"Speed = 150/15 = 10 m/s."],
+["A bus travels at 60 km/h. How far does it travel in 30 minutes?",["20 km","25 km","30 km","40 km"],2,"30 minutes = 0.5 hours. Distance = 60 × 0.5 = 30 km."]
+]
+},
+
+"number-system":{
+name:"Number System",
+description:"Practice divisibility, factors, multiples, primes and number properties.",
+questions:[
+["Which of the following is a prime number?",["9","15","17","21"],2,"17 has exactly two factors: 1 and 17."],
+["Find the HCF of 12 and 18.",["3","6","9","12"],1,"The highest common factor of 12 and 18 is 6."],
+["Find the LCM of 4 and 6.",["8","10","12","24"],2,"Multiples: 4, 8, 12... and 6, 12... LCM = 12."],
+["Which number is divisible by 3?",["124","125","126","127"],2,"Sum of digits of 126 = 9, which is divisible by 3."],
+["What is the smallest prime number?",["0","1","2","3"],2,"2 is the smallest prime number and the only even prime."],
+["How many factors does 12 have?",["4","5","6","8"],2,"Factors are 1, 2, 3, 4, 6 and 12. Total = 6."],
+["What is the remainder when 17 is divided by 5?",["1","2","3","4"],1,"17 = 5 × 3 + 2. Remainder = 2."],
+["Which of these is an even number?",["13","17","21","24"],3,"24 is divisible by 2."],
+["Find the square of 15.",["125","200","225","250"],2,"15 × 15 = 225."],
+["Find the cube of 3.",["9","18","27","36"],2,"3 × 3 × 3 = 27."],
+["Which number is divisible by 9?",["123","126","135","142"],2,"Digit sum of 135 = 9, so it is divisible by 9."],
+["Find the HCF of 20 and 30.",["5","10","15","20"],1,"The highest common factor is 10."],
+["Find the LCM of 5 and 8.",["20","30","35","40"],3,"The smallest common multiple is 40."],
+["What is the successor of 999?",["998","999","1000","1001"],2,"Successor means the next number: 999 + 1 = 1000."],
+["What is the smallest three-digit number?",["10","99","100","101"],2,"The smallest three-digit whole number is 100."]
+]
+},
+
+averages:{
+name:"Averages",
+description:"Practice average calculations, combined averages and missing values.",
+questions:[
+["Find the average of 10, 20 and 30.",["15","20","25","30"],1,"Average = (10 + 20 + 30)/3 = 20."],
+["Find the average of 5, 10, 15 and 20.",["10","12.5","15","17.5"],1,"Total = 50. Average = 50/4 = 12.5."],
+["The average of 4 numbers is 20. Find their total.",["60","70","80","90"],2,"Total = Average × Number = 20 × 4 = 80."],
+["The average of 5 numbers is 10. If 20 is added, find the new average.",["10","11","11.67","12"],2,"Old total = 50. New total = 70. New average = 70/6 = 11.67 approximately."],
+["The average age of 3 people is 20. Find their total age.",["40","50","60","70"],2,"Total age = 20 × 3 = 60."],
+["Find the average of 2, 4, 6, 8 and 10.",["4","5","6","7"],2,"Total = 30. Average = 30/5 = 6."],
+["The average of 6 numbers is 15. Find their sum.",["60","75","90","100"],2,"Sum = 6 × 15 = 90."],
+["The average of 10 and 20 is:",["10","12","15","20"],2,"Average = (10 + 20)/2 = 15."],
+["The average of 4 numbers is 25. Three numbers total 60. Find the fourth.",["30","35","40","45"],2,"Total = 4 × 25 = 100. Fourth number = 100 - 60 = 40."],
+["A student scores 60, 70 and 80. Find the average.",["65","70","75","80"],1,"Average = 210/3 = 70."],
+["The average of 8 numbers is 12. What is their total?",["84","90","96","100"],2,"Total = 8 × 12 = 96."],
+["The average of 5 numbers is 18. If one number is 10, find the average of the remaining four.",["18","19","20","21"],2,"Total = 90. Remaining total = 80. Average = 80/4 = 20."],
+["The average of 3 consecutive numbers is 12. Find the middle number.",["10","11","12","13"],2,"For three consecutive numbers, the average is the middle number."],
+["The average of 20 students is 50 marks. Find total marks.",["500","800","1000","1200"],2,"Total = 20 × 50 = 1000."],
+["The average of 6, 8 and x is 10. Find x.",["12","14","16","18"],2,"Total required = 30. x = 30 - 6 - 8 = 16."]
+]
+}
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const topic = params.get("topic");
+const quiz = quizData[topic];
+
+const quizForm = document.getElementById("quizForm");
+const questionsContainer = document.getElementById("questionsContainer");
+const submitButton = document.getElementById("submitButton");
 const result = document.getElementById("result");
 const scoreDisplay = document.getElementById("scoreDisplay");
 const percentageDisplay = document.getElementById("percentageDisplay");
 const saveStatus = document.getElementById("saveStatus");
+const progressBar = document.getElementById("progressBar");
 
-// Correct answers
-const answers = {
-    q1: "b",
-    q2: "c",
-    q3: "b",
-    q4: "c",
-    q5: "d"
-};
+if (!quiz) {
+document.getElementById("pageTitle").textContent = "Aptitude Quiz";
+document.getElementById("pageDescription").textContent = "Please select a valid aptitude topic.";
+document.getElementById("topicName").textContent = "Topic not found";
+quizForm.style.display = "none";
+} else {
 
-quizForm.addEventListener("submit", async function(event) {
+document.title = quiz.name + " Quiz | Placement Preparation Portal";
+document.getElementById("pageTitle").textContent = quiz.name + " Quiz";
+document.getElementById("pageDescription").textContent = quiz.description;
+document.getElementById("topicName").textContent = quiz.name + " Practice Test";
 
-    event.preventDefault();
+quiz.questions.forEach((question,index)=>{
 
-    if (submitButton.disabled) {
-        return;
-    }
+const card = document.createElement("div");
+card.className = "question";
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Saving Result...";
+const heading = document.createElement("h3");
+heading.textContent = (index+1) + ". " + question[0];
+card.appendChild(heading);
 
-    try {
+question[1].forEach((option,optionIndex)=>{
 
-        let score = 0;
-        const selectedAnswers = {};
+const label = document.createElement("label");
+const radio = document.createElement("input");
 
-        // Calculate score
-        for (const question in answers) {
+radio.type = "radio";
+radio.name = "q" + (index+1);
+radio.value = String(optionIndex);
+radio.addEventListener("change",updateProgress);
 
-            const selected = document.querySelector(
-                'input[name="' + question + '"]:checked'
-            );
-
-            selectedAnswers[question] = selected
-                ? selected.value
-                : null;
-
-            if (
-                selected &&
-                selected.value === answers[question]
-            ) {
-                score++;
-            }
-        }
-
-        const total = 5;
-
-        const percentage = Math.round(
-            (score / total) * 100
-        );
-
-        const attemptDate = new Date();
-
-        // Quiz result object
-        const attempt = {
-            module: "Aptitude",
-            category: "aptitude",
-            score: score,
-            total: total,
-            percentage: percentage,
-            answers: selectedAnswers,
-            date: attemptDate.toLocaleString(),
-            timestamp: attemptDate.toISOString()
-        };
-
-        // Display result
-        result.style.display = "block";
-
-        scoreDisplay.textContent =
-            score + " / " + total;
-
-        percentageDisplay.textContent =
-            "Your Score: " + percentage + "%";
-
-        saveStatus.textContent =
-            "Saving your result to MongoDB...";
-
-        saveStatus.style.color = "#2563eb";
-
-        // Preserve browser-side score
-        localStorage.setItem(
-            "aptitudeScore",
-            percentage
-        );
-
-        // Preserve browser-side history
-        let history = [];
-
-        try {
-
-            history = JSON.parse(
-                localStorage.getItem("quizHistory") || "[]"
-            );
-
-            if (!Array.isArray(history)) {
-                history = [];
-            }
-
-        } catch (error) {
-
-            history = [];
-        }
-
-        history.unshift(attempt);
-
-        localStorage.setItem(
-            "quizHistory",
-            JSON.stringify(history)
-        );
-
-        // Check API availability
-        if (!window.PortalAPI) {
-            throw new Error(
-                "API file is not loaded. Check the api.js location."
-            );
-        }
-
-        // Generate a unique record ID
-        const recordId =
-            "aptitude-" +
-            Date.now() +
-            "-" +
-            Math.random().toString(36).substring(2, 8);
-
-        // Save result to MongoDB
-        await window.PortalAPI.save(
-            "aptitude",
-            recordId,
-            attempt
-        );
-
-        // Confirm successful MongoDB save
-        saveStatus.textContent =
-            "✓ Your aptitude result was saved successfully to MongoDB.";
-
-        saveStatus.style.color = "#166534";
-
-    } catch (error) {
-
-        console.error(
-            "Aptitude MongoDB Save Error:",
-            error
-        );
-
-        saveStatus.textContent =
-            "⚠ MongoDB save failed: " + error.message;
-
-        saveStatus.style.color = "#b91c1c";
-
-    } finally {
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Quiz";
-
-    }
+label.appendChild(radio);
+label.appendChild(document.createTextNode(" " + String.fromCharCode(65+optionIndex) + ". " + option));
+card.appendChild(label);
 
 });
+
+const explanation = document.createElement("div");
+explanation.className = "explanation";
+explanation.id = "explanation" + index;
+card.appendChild(explanation);
+
+questionsContainer.appendChild(card);
+
+});
+
+function updateProgress(){
+const answered = quizForm.querySelectorAll('input[type="radio"]:checked').length;
+progressBar.style.width = (answered/quiz.questions.length*100) + "%";
+}
+
+quizForm.addEventListener("submit",async function(event){
+
+event.preventDefault();
+
+if(submitButton.disabled)return;
+
+const unanswered = quizForm.querySelectorAll('.question').length -
+quizForm.querySelectorAll('input[type="radio"]:checked').length;
+
+if(unanswered>0){
+alert("Please answer all " + quiz.questions.length + " questions before submitting. Remaining: " + unanswered);
+return;
+}
+
+submitButton.disabled = true;
+submitButton.textContent = "Calculating Result...";
+
+let score = 0;
+const selectedAnswers = {};
+
+quiz.questions.forEach((question,index)=>{
+
+const selected = quizForm.querySelector('input[name="q'+(index+1)+'"]:checked');
+const correct = selected && Number(selected.value) === question[2];
+
+selectedAnswers["q"+(index+1)] = selected ? selected.value : null;
+
+if(correct)score++;
+
+const explanation = document.getElementById("explanation"+index);
+explanation.style.display = "block";
+
+explanation.innerHTML =
+(correct
+? '<span class="correct">Correct answer!</span> '
+: '<span class="incorrect">Incorrect answer.</span> ') +
+'Correct option: ' + String.fromCharCode(65+question[2]) +
+'. ' + question[1][question[2]] +
+'<br><strong>Explanation:</strong> ' + question[3];
+
+});
+
+const total = quiz.questions.length;
+const percentage = Math.round(score/total*100);
+const attemptDate = new Date();
+
+const attempt = {
+module:quiz.name,
+topic:topic,
+category:"aptitude",
+score:score,
+total:total,
+percentage:percentage,
+answers:selectedAnswers,
+date:attemptDate.toLocaleString(),
+timestamp:attemptDate.toISOString()
+};
+
+scoreDisplay.textContent = score + " / " + total;
+percentageDisplay.textContent = "Your Score: " + percentage + "%";
+document.getElementById("answerSummary").textContent =
+"Correct answers: " + score + " | Incorrect answers: " + (total-score);
+
+result.style.display = "block";
+result.scrollIntoView({behavior:"smooth"});
+
+localStorage.setItem("aptitudeScore",percentage);
+
+let history = [];
+try{
+history = JSON.parse(localStorage.getItem("quizHistory") || "[]");
+if(!Array.isArray(history))history=[];
+}catch(error){history=[];}
+
+history.unshift(attempt);
+localStorage.setItem("quizHistory",JSON.stringify(history));
+
+saveStatus.textContent = "Saving your result to MongoDB...";
+saveStatus.style.color = "#2563eb";
+
+try{
+
+if(!window.PortalAPI){
+throw new Error("API file is not loaded. Check api.js.");
+}
+
+const recordId =
+"aptitude-" + topic + "-" + Date.now() + "-" +
+Math.random().toString(36).substring(2,8);
+
+await window.PortalAPI.save("aptitude",recordId,attempt);
+
+saveStatus.textContent = "Your " + quiz.name + " result was saved successfully to MongoDB.";
+saveStatus.style.color = "#166534";
+
+}catch(error){
+
+console.error("Aptitude MongoDB Save Error:",error);
+saveStatus.textContent = "MongoDB save failed: " + error.message;
+saveStatus.style.color = "#b91c1c";
+
+}finally{
+
+submitButton.textContent = "Quiz Submitted";
+}
+
+});
+
+}
 </script>
 
 </body>

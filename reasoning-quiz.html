@@ -1,341 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reasoning Quiz</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logical Reasoning Quiz | Placement Preparation Portal</title>
+<script src="./api.js"></script>
+<link rel="stylesheet" href="premium-theme.css">
 
-    <script src="./api.js"></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: #172554;
-            color: white;
-            padding: 22px;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        .question {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px #00000010;
-        }
-
-        .question h3 {
-            color: #2563eb;
-        }
-
-        label {
-            display: block;
-            margin: 12px 0;
-            cursor: pointer;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            padding: 13px 25px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        #result {
-            display: none;
-            background: #dcfce7;
-            padding: 25px;
-            margin-top: 25px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        #result a {
-            color: #1d4ed8;
-            font-weight: bold;
-        }
-    </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',Arial,sans-serif;background:#f4f8fb;color:#253b4b}
+header{padding:24px 6%;background:#fff;border-bottom:1px solid #e4edf2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:20px;font-weight:800;color:#2878a5;text-decoration:none}
+nav a{margin:0 10px;color:#526978;text-decoration:none;font-weight:600;font-size:14px}
+.container{max-width:950px;width:92%;margin:35px auto}
+.hero{text-align:center;padding:25px}
+.hero h1{font-size:32px;color:#2878a5}
+.hero p{color:#657b89}
+.panel,.question,.result{background:white;border:1px solid #e4edf2;border-radius:15px;padding:24px;margin-bottom:20px;box-shadow:0 5px 20px #173b5010}
+select{padding:13px;border:1px solid #ccdce5;border-radius:9px;width:100%;font-size:15px;background:white}
+.question h3{font-size:17px;line-height:1.6}
+.option{display:block;padding:12px;margin:9px 0;border:1px solid #e1eaf0;border-radius:9px;cursor:pointer}
+.option:hover{background:#f1f8fc}
+.option input{margin-right:10px}
+button{background:#2878a5;color:white;border:0;border-radius:9px;padding:13px 24px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none}
+.score{font-size:34px;font-weight:800;color:#2878a5}
+.explanation{display:none;margin-top:12px;padding:12px;background:#f0f8f5;border-radius:8px;line-height:1.6}
+.correct{color:#16834a;font-weight:800}
+.incorrect{color:#c0392b;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.actions a{color:#2878a5;font-weight:700;text-decoration:none;padding:12px}
+#saveStatus{margin-top:15px;font-weight:600}
+.progress{height:8px;background:#e5edf2;border-radius:20px;margin:15px 0;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:#2878a5}
+@media(max-width:600px){header{padding:18px}.hero h1{font-size:25px}.question{padding:17px}}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>🧠 Reasoning Practice Quiz</h1>
-    <p>Test your logical thinking skills</p>
+<a href="index.html" class="logo">Placement Preparation Portal</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="reasoning.html">Reasoning</a>
+<a href="quiz-history.html">Quiz History</a>
+<a href="performance.html">Performance</a>
+</nav>
 </header>
 
-<div class="container">
+<main class="container">
+
+<section class="hero">
+<h1>Logical Reasoning Practice</h1>
+<p>Improve your analytical thinking with topic-wise placement practice.</p>
+</section>
+
+<section class="panel">
+<label for="topicSelect"><strong>Select Reasoning Topic</strong></label>
+<br><br>
+<select id="topicSelect">
+<option value="number-series">Number Series</option>
+<option value="coding-decoding">Coding and Decoding</option>
+<option value="blood-relations">Blood Relations</option>
+<option value="direction-sense">Direction Sense</option>
+<option value="seating-arrangement">Seating Arrangement</option>
+<option value="analogy">Analogy</option>
+</select>
+<p id="topicDescription"></p>
+<p><strong>15 Questions | 4 Options | Explanations</strong></p>
+<div class="progress"><span id="progressBar"></span></div>
+<p id="progressText">0 of 15 answered</p>
+</section>
 
 <form id="quizForm">
-
-    <div class="question">
-        <h3>1. Find the next number: 2, 4, 6, 8, ?</h3>
-        <label><input type="radio" name="r1" value="a"> 9</label>
-        <label><input type="radio" name="r1" value="b"> 10</label>
-        <label><input type="radio" name="r1" value="c"> 12</label>
-        <label><input type="radio" name="r1" value="d"> 14</label>
-    </div>
-
-    <div class="question">
-        <h3>2. Find the odd one out.</h3>
-        <label><input type="radio" name="r2" value="a"> Apple</label>
-        <label><input type="radio" name="r2" value="b"> Mango</label>
-        <label><input type="radio" name="r2" value="c"> Banana</label>
-        <label><input type="radio" name="r2" value="d"> Carrot</label>
-    </div>
-
-    <div class="question">
-        <h3>3. If CAT = DBU, then DOG = ?</h3>
-        <label><input type="radio" name="r3" value="a"> EPH</label>
-        <label><input type="radio" name="r3" value="b"> CNG</label>
-        <label><input type="radio" name="r3" value="c"> FPH</label>
-        <label><input type="radio" name="r3" value="d"> EOG</label>
-    </div>
-
-    <div class="question">
-        <h3>4. Find the next number: 5, 10, 15, 20, ?</h3>
-        <label><input type="radio" name="r4" value="a"> 22</label>
-        <label><input type="radio" name="r4" value="b"> 24</label>
-        <label><input type="radio" name="r4" value="c"> 25</label>
-        <label><input type="radio" name="r4" value="d"> 30</label>
-    </div>
-
-    <div class="question">
-        <h3>5. A is taller than B. B is taller than C. Who is shortest?</h3>
-        <label><input type="radio" name="r5" value="a"> A</label>
-        <label><input type="radio" name="r5" value="b"> B</label>
-        <label><input type="radio" name="r5" value="c"> C</label>
-        <label><input type="radio" name="r5" value="d"> Cannot say</label>
-    </div>
-
-    <div class="question">
-        <h3>6. Find the missing number: 3, 6, 12, 24, ?</h3>
-        <label><input type="radio" name="r6" value="a"> 30</label>
-        <label><input type="radio" name="r6" value="b"> 36</label>
-        <label><input type="radio" name="r6" value="c"> 48</label>
-        <label><input type="radio" name="r6" value="d"> 50</label>
-    </div>
-
-    <div class="question">
-        <h3>7. If today is Monday, what day will it be after 3 days?</h3>
-        <label><input type="radio" name="r7" value="a"> Wednesday</label>
-        <label><input type="radio" name="r7" value="b"> Thursday</label>
-        <label><input type="radio" name="r7" value="c"> Friday</label>
-        <label><input type="radio" name="r7" value="d"> Saturday</label>
-    </div>
-
-    <div class="question">
-        <h3>8. Find the odd number.</h3>
-        <label><input type="radio" name="r8" value="a"> 4</label>
-        <label><input type="radio" name="r8" value="b"> 9</label>
-        <label><input type="radio" name="r8" value="c"> 16</label>
-        <label><input type="radio" name="r8" value="d"> 20</label>
-    </div>
-
-    <div class="question">
-        <h3>9. Complete the series: A, C, E, G, ?</h3>
-        <label><input type="radio" name="r9" value="a"> H</label>
-        <label><input type="radio" name="r9" value="b"> I</label>
-        <label><input type="radio" name="r9" value="c"> J</label>
-        <label><input type="radio" name="r9" value="d"> K</label>
-    </div>
-
-    <div class="question">
-        <h3>10. Which is the largest?</h3>
-        <label><input type="radio" name="r10" value="a"> 0.5</label>
-        <label><input type="radio" name="r10" value="b"> 0.25</label>
-        <label><input type="radio" name="r10" value="c"> 0.75</label>
-        <label><input type="radio" name="r10" value="d"> 0.1</label>
-    </div>
-
-    <button type="submit" id="submitButton">Submit Quiz</button>
-
+<div id="questionsContainer"></div>
+<button type="submit" id="submitButton">Submit Quiz</button>
 </form>
 
-<div id="result"></div>
-
+<section class="result" id="result">
+<h2>Quiz Completed!</h2>
+<div class="score" id="scoreDisplay">0 / 15</div>
+<h3 id="percentageDisplay"></h3>
+<p id="answerSummary"></p>
+<p id="saveStatus"></p>
+<div id="reviewContainer"></div>
+<div class="actions">
+<a href="reasoning.html">← Reasoning Topics</a>
+<a href="quiz-history.html">Quiz History</a>
+<a href="performance.html">Performance</a>
+<a href="index.html">Home</a>
 </div>
+</section>
+
+</main>
 
 <script>
-"use strict";
+const quizData = {
 
-const quizForm = document.getElementById("quizForm");
-const result = document.getElementById("result");
-const submitButton = document.getElementById("submitButton");
+"number-series":{
+name:"Number Series",
+description:"Find patterns and identify missing numbers.",
+questions:[
+["2, 4, 6, 8, ?",["9","10","12","14"],1,"Each number increases by 2."],
+["3, 6, 12, 24, ?",["30","36","48","50"],2,"Each number is multiplied by 2."],
+["5, 10, 15, 20, ?",["22","24","25","30"],2,"Add 5 each time."],
+["1, 4, 9, 16, ?",["20","24","25","36"],2,"These are squares: 1², 2², 3², 4², 5²."],
+["2, 6, 12, 20, ?",["24","28","30","32"],2,"The pattern is 1×2, 2×3, 3×4, 4×5, 5×6."],
+["100, 90, 80, 70, ?",["50","55","60","65"],2,"Subtract 10 each time."],
+["1, 1, 2, 3, 5, ?",["6","7","8","9"],2,"Each number is the sum of the previous two."],
+["7, 14, 28, 56, ?",["84","98","112","120"],2,"Multiply by 2."],
+["4, 9, 14, 19, ?",["22","23","24","25"],2,"Add 5 each time."],
+["2, 5, 10, 17, ?",["24","25","26","27"],2,"Add consecutive odd numbers: 3, 5, 7, 9."],
+["81, 27, 9, 3, ?",["0","1","2","6"],1,"Divide by 3 each time."],
+["11, 22, 33, 44, ?",["50","55","60","66"],1,"Add 11 each time."],
+["1, 8, 27, 64, ?",["100","125","144","216"],1,"These are cubes: 1³, 2³, 3³, 4³, 5³."],
+["50, 45, 40, 35, ?",["25","28","30","32"],2,"Subtract 5 each time."],
+["2, 3, 5, 8, 12, ?",["15","16","17","18"],2,"Add 1, 2, 3, 4, then 5."]
+]},
 
-// Original 10-question answer key preserved.
-const answers = {
-    r1: "b",
-    r2: "d",
-    r3: "a",
-    r4: "c",
-    r5: "c",
-    r6: "c",
-    r7: "b",
-    r8: "d",
-    r9: "b",
-    r10: "c"
+"coding-decoding":{
+name:"Coding and Decoding",
+description:"Understand letter shifts and word coding.",
+questions:[
+["If CAT is coded as DBU, how is DOG coded?",["EPH","CNG","FPH","EOG"],0,"Each letter moves one position forward."],
+["If BAT is coded as CBU, how is PEN coded?",["QFO","ODM","QEN","RFO"],0,"B→C, A→B, T→U. Similarly P→Q, E→F, N→O."],
+["If A=1, B=2, C=3, what is the value of DOG?",["24","25","26","27"],2,"D=4, O=15, G=7. Total = 26."],
+["If SUN is coded as TVO, how is MOON coded?",["NPPO","NQPO","MPPO","OPPQ"],0,"Each letter moves one position forward."],
+["If BOOK is coded as CPPL, how is PEN coded?",["QFO","QEM","RFO","PFO"],0,"Each letter is shifted forward by one."],
+["If APPLE is coded as BQQMF, how is MANGO coded?",["NBOHP","NBOGP","MBOHP","OCNHP"],0,"Each letter moves one position forward."],
+["If CAT = 24 using letter positions, what is DOG?",["24","25","26","27"],2,"D+O+G = 4+15+7 = 26."],
+["If each letter moves backward by one, what is the code for DOG?",["CNF","EPH","CNG","DNG"],0,"D→C, O→N, G→F."],
+["If RED is coded as 18-5-4, how is BLUE coded?",["2-12-21-5","3-12-21-5","2-11-21-5","2-12-20-5"],0,"Use each letter's alphabetical position."],
+["If FISH becomes GJTI, what does BIRD become?",["CJSE","CJRD","AHQC","DKTF"],0,"Each letter moves forward by one."],
+["If ACE is coded as 135, how is BAD coded?",["214","124","241","412"],0,"B=2, A=1, D=4."],
+["If TABLE is coded as UBCMF, how is CHAIR coded?",["DIBJS","DIBIR","EIBJS","DHCJS"],0,"Every letter is shifted forward by one."],
+["If Z=26, Y=25, what is the value of CAB?",["5","6","7","8"],1,"C=3, A=1, B=2. Total = 6."],
+["If RAM is coded as SBN, how is FAN coded?",["GBO","GBN","FBO","HBO"],0,"Each letter moves forward by one."],
+["If KING is coded as LJOH, how is QUEEN coded?",["RVFFO","RVFEO","QVFEO","RVGFO"],0,"Each letter moves forward by one."]
+]},
+
+"blood-relations":{
+name:"Blood Relations",
+description:"Solve family relationship questions.",
+questions:[
+["A is the father of B. B is the sister of C. How is A related to C?",["Brother","Father","Uncle","Grandfather"],1,"B and C are siblings, so A is also C's father."],
+["P is the mother of Q. Q is the father of R. How is P related to R?",["Mother","Aunt","Grandmother","Sister"],2,"P is the mother of R's father."],
+["A is the brother of B. B is the mother of C. How is A related to C?",["Father","Uncle","Brother","Grandfather"],1,"A is the brother of C's mother."],
+["X is the son of Y. Y is the daughter of Z. How is X related to Z?",["Son","Grandson","Brother","Nephew"],1,"Y is Z's daughter, so X is Z's grandson."],
+["M is the wife of N. N is the father of P. How is M related to P?",["Sister","Mother","Aunt","Grandmother"],1,"M is married to P's father."],
+["A is the daughter of B. B is the son of C. How is A related to C?",["Daughter","Granddaughter","Sister","Niece"],1,"A is the daughter of C's son."],
+["R is the father of S. S is the mother of T. How is R related to T?",["Father","Uncle","Grandfather","Brother"],2,"R is the father of T's mother."],
+["K is the sister of L. L is the son of M. How is K related to M?",["Daughter","Mother","Aunt","Niece"],0,"K and L are siblings, and L is M's son."],
+["A is the mother of B. B is the brother of C. How is A related to C?",["Aunt","Mother","Sister","Grandmother"],1,"B and C are siblings."],
+["P is the father of Q. Q is the daughter of R. How is P related to R?",["Brother","Husband","Son","Father"],1,"P and R are Q's parents."],
+["T is the son of U. U is the sister of V. How is V related to T?",["Parent","Uncle or Aunt","Brother","Grandparent"],1,"V is the sibling of T's parent."],
+["A is the brother of B. B is the father of C. How is A related to C?",["Uncle","Father","Brother","Cousin"],0,"A is the brother of C's father."],
+["D is the mother of E. E is the mother of F. How is D related to F?",["Aunt","Sister","Grandmother","Mother"],2,"D is the mother of F's mother."],
+["X is the father of Y. Y is the sister of Z. How is X related to Z?",["Father","Uncle","Brother","Grandfather"],0,"Y and Z are siblings."],
+["A is the son of B. B is the sister of C. How is C related to A?",["Parent's sibling","Parent","Grandparent","Child"],0,"C is the sibling of A's mother or father."]
+]},
+
+"direction-sense":{
+name:"Direction Sense",
+description:"Practice directions, turns and distances.",
+questions:[
+["A person faces north and turns right. Which direction is he facing?",["West","East","South","North"],1,"A right turn from north points east."],
+["A person walks 5 km north and then 5 km south. Where is he now?",["5 km north","5 km south","Starting point","10 km north"],2,"The opposite movements cancel each other."],
+["Ravi faces east and turns left. Which direction does he face?",["North","South","West","East"],0,"A left turn from east points north."],
+["A person faces south and turns right. Which direction?",["East","West","North","South"],1,"A right turn from south points west."],
+["A man walks 3 km east and 4 km north. What is his shortest distance from the start?",["5 km","6 km","7 km","8 km"],0,"Using the 3-4-5 right triangle, distance is 5 km."],
+["A person faces west and turns left. Which direction?",["North","South","East","West"],1,"A left turn from west points south."],
+["A man walks 10 m north, then 10 m east. In which direction is he from the starting point?",["North-west","North-east","South-east","South-west"],1,"He is north and east of the starting point."],
+["Facing north, a person turns 180 degrees. Which direction?",["East","West","South","North"],2,"A 180-degree turn points in the opposite direction."],
+["A person walks 4 km south and 3 km west. What is the shortest distance?",["5 km","6 km","7 km","8 km"],0,"The 3-4-5 triangle gives 5 km."],
+["Facing east, a person turns right twice. Which direction?",["North","South","East","West"],3,"East→South→West."],
+["A person faces north, turns left, then left again. Which direction?",["East","West","South","North"],2,"North→West→South."],
+["A man walks 6 m east and 8 m north. What is his distance from the start?",["10 m","12 m","14 m","16 m"],0,"The 6-8-10 triangle gives 10 m."],
+["Facing south, turn left. Which direction?",["East","West","North","South"],0,"A left turn from south points east."],
+["A person walks north, then turns right. Which direction is he walking?",["West","East","South","North"],1,"Right from north is east."],
+["A person faces west and turns 270 degrees clockwise. Which direction?",["North","South","East","West"],1,"West→North→East→South. A 270° clockwise turn from west ends at south."]
+]},
+
+"seating-arrangement":{
+name:"Seating Arrangement",
+description:"Solve simple circular and linear arrangement problems.",
+questions:[
+["A, B and C sit in a row. B is between A and C. Who is in the middle?",["A","B","C","Cannot say"],1,"B is explicitly between A and C."],
+["Five people sit in a row. A is at the left end. Who can occupy the right end?",["A","Any other person","Only A","Nobody"],1,"A occupies the left end, so another person can occupy the right end."],
+["P and Q sit next to each other, with P on the left. Who is on P's right?",["Q","P","Nobody","Cannot say"],0,"Q is immediately or generally to P's right, according to the stated order."],
+["A, B, C sit in a row. A is left of B and B is left of C. Who is at the right end?",["A","B","C","Cannot say"],2,"The order is A-B-C."],
+["Four people sit in a row. X is first and Y is last. How many seats are between them?",["1","2","3","0"],1,"Four positions: X, _, _, Y. Two seats are between them."],
+["A sits between B and C. Which arrangement is possible?",["B-A-C","A-B-C","C-B-A","B-C-A"],0,"A is between B and C in B-A-C."],
+["In a row facing north, R and S sit next to each other, with R on the left. Who is to the right of R?",["S","R","Nobody","Cannot say"],0,"S is to R's right."],
+["A is second from the left in a row of five. How many people are to A's left?",["0","1","2","3"],1,"Second from the left means one person is before A."],
+["If P is at the extreme right, where is P?",["First","Middle","Last","Second"],2,"Extreme right means the last position."],
+["Five people sit in a row. C is in the middle. What position is C?",["First","Second","Third","Fourth"],2,"The middle position among five is third."],
+["A is left of B. C is right of B. Who is in the middle?",["A","B","C","Cannot say"],1,"The order is A-B-C."],
+["Six people sit in a row. How many occupy positions before the fifth person?",["3","4","5","2"],1,"Four positions come before position five."],
+["In a row of seven, what is the middle position?",["Third","Fourth","Fifth","Sixth"],1,"The middle of seven positions is position four."],
+["P is third from the left and second from the right. How many people are there?",["4","5","6","7"],0,"Two people are before P and one is after P. Total = 2 + 1 + 1 = 4."],
+["A, B, C, D sit in a row. D is at the right end and A is at the left end. Who can sit in the middle?",["Only A","B and C","Only D","Nobody"],1,"B and C occupy the two middle positions."]
+]},
+
+"analogy":{
+name:"Analogy",
+description:"Identify relationships between words, letters and numbers.",
+questions:[
+["Bird : Fly :: Fish : ?",["Run","Swim","Walk","Jump"],1,"A bird flies; a fish swims."],
+["Doctor : Hospital :: Teacher : ?",["Court","School","Bank","Shop"],1,"A doctor works in a hospital; a teacher works in a school."],
+["Pen : Write :: Knife : ?",["Cut","Read","Draw","Cook"],0,"A pen is used to write; a knife is used to cut."],
+["Day : Night :: Hot : ?",["Warm","Cold","Sun","Light"],1,"Day and night are opposites; hot and cold are opposites."],
+["Puppy : Dog :: Kitten : ?",["Cow","Cat","Horse","Goat"],1,"A puppy is a young dog; a kitten is a young cat."],
+["2 : 4 :: 3 : ?",["6","8","9","12"],0,"The second number is twice the first."],
+["Hand : Glove :: Foot : ?",["Cap","Shoe","Shirt","Ring"],1,"A glove is worn on a hand; a shoe is worn on a foot."],
+["Book : Read :: Food : ?",["Cook","Eat","Buy","Serve"],1,"A book is read; food is eaten."],
+["Eye : See :: Ear : ?",["Touch","Hear","Smell","Taste"],1,"Eyes are used to see; ears are used to hear."],
+["Monday : Tuesday :: Friday : ?",["Thursday","Saturday","Sunday","Wednesday"],1,"Tuesday follows Monday; Saturday follows Friday."],
+["4 : 16 :: 5 : ?",["20","25","30","15"],1,"The number is squared: 4²=16 and 5²=25."],
+["India : New Delhi :: Japan : ?",["Beijing","Tokyo","Seoul","Bangkok"],1,"New Delhi is India's capital; Tokyo is Japan's capital."],
+["Author : Book :: Composer : ?",["Painting","Music","Building","Machine"],1,"An author creates books; a composer creates music."],
+["Cow : Calf :: Horse : ?",["Puppy","Cub","Foal","Lamb"],2,"A calf is a young cow; a foal is a young horse."],
+["3 : 27 :: 4 : ?",["16","32","64","81"],2,"The number is cubed: 3³=27 and 4³=64."]
+]}
+
 };
 
-quizForm.addEventListener("submit", async function(event) {
+const topicSelect=document.getElementById("topicSelect");
+const form=document.getElementById("quizForm");
+const container=document.getElementById("questionsContainer");
+const result=document.getElementById("result");
+const submitButton=document.getElementById("submitButton");
+const progressBar=document.getElementById("progressBar");
+const progressText=document.getElementById("progressText");
 
-    event.preventDefault();
+const topicNames={
+"number-series":"Number Series",
+"coding-decoding":"Coding and Decoding",
+"blood-relations":"Blood Relations",
+"direction-sense":"Direction Sense",
+"seating-arrangement":"Seating Arrangement",
+"analogy":"Analogy"
+};
 
-    if (submitButton.disabled) {
-        return;
-    }
+let submitted=false;
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Saving Result...";
+function loadTopic(){
+submitted=false;
+result.style.display="none";
+submitButton.disabled=false;
+submitButton.textContent="Submit Quiz";
+container.innerHTML="";
 
-    let score = 0;
-    const selectedAnswers = {};
+const topic=topicSelect.value;
+const quiz=quizData[topic];
 
-    for (let question in answers) {
+document.getElementById("topicDescription").textContent=quiz.description;
 
-        const selected = document.querySelector(
-            'input[name="' + question + '"]:checked'
-        );
+quiz.questions.forEach((q,i)=>{
+const card=document.createElement("section");
+card.className="question";
 
-        selectedAnswers[question] = selected
-            ? selected.value
-            : null;
+const heading=document.createElement("h3");
+heading.textContent=(i+1)+". "+q[0];
+card.appendChild(heading);
 
-        if (selected && selected.value === answers[question]) {
-            score++;
-        }
-    }
-
-    const total = 10;
-    const percentage = Math.round((score / total) * 100);
-    const attemptDate = new Date();
-
-    const attempt = {
-        module: "Reasoning",
-        category: "reasoning",
-        score: score,
-        total: total,
-        percentage: percentage,
-        answers: selectedAnswers,
-        date: attemptDate.toLocaleString(),
-        timestamp: attemptDate.toISOString()
-    };
-
-    // Preserve existing browser-side score.
-    localStorage.setItem("reasoningScore", percentage);
-
-    // Preserve existing quiz history.
-    let history = [];
-
-    try {
-
-        history = JSON.parse(
-            localStorage.getItem("quizHistory") || "[]"
-        );
-
-        if (!Array.isArray(history)) {
-            history = [];
-        }
-
-    } catch (error) {
-        history = [];
-    }
-
-    history.unshift(attempt);
-
-    localStorage.setItem(
-        "quizHistory",
-        JSON.stringify(history)
-    );
-
-    // Display result.
-    result.style.display = "block";
-
-    result.innerHTML = `
-        <h2>🎉 Quiz Completed!</h2>
-        <h1>${score} / ${total}</h1>
-        <h2>Your Score: ${percentage}%</h2>
-
-        <p>Your result has been saved in this browser.</p>
-
-        <p id="saveStatus">Saving your result to MongoDB...</p>
-
-        <br>
-
-        <a href="quiz-history.html">📚 View Quiz History</a>
-
-        <br><br>
-
-        <a href="performance.html">📊 View Performance</a>
-    `;
-
-    const statusElement = document.getElementById("saveStatus");
-
-    // Save result to the authenticated student's MongoDB account.
-    try {
-
-        if (!window.PortalAPI) {
-            throw new Error("Portal API is not loaded.");
-        }
-
-        const recordId =
-            "reasoning-" +
-            Date.now() +
-            "-" +
-            Math.random().toString(36).slice(2, 8);
-
-        await window.PortalAPI.save(
-            "reasoning",
-            recordId,
-            attempt
-        );
-
-        statusElement.textContent =
-            "✓ Reasoning result saved successfully to MongoDB.";
-
-        statusElement.style.color = "#166534";
-
-    } catch (error) {
-
-        console.error("Reasoning MongoDB save error:", error);
-
-        statusElement.textContent =
-            "⚠ Browser save successful, but MongoDB save failed: " +
-            error.message;
-
-        statusElement.style.color = "#b91c1c";
-
-    } finally {
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Quiz";
-
-    }
-
+q[1].forEach((option,j)=>{
+const label=document.createElement("label");
+label.className="option";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="q"+i;
+radio.value=j;
+label.appendChild(radio);
+label.appendChild(document.createTextNode(option));
+card.appendChild(label);
 });
+
+const explanation=document.createElement("div");
+explanation.className="explanation";
+explanation.id="explanation"+i;
+card.appendChild(explanation);
+container.appendChild(card);
+});
+
+updateProgress();
+}
+
+function updateProgress(){
+const total=quizData[topicSelect.value].questions.length;
+const answered=form.querySelectorAll('input[type="radio"]:checked').length;
+progressText.textContent=answered+" of "+total+" answered";
+progressBar.style.width=(answered/total*100)+"%";
+}
+
+form.addEventListener("change",updateProgress);
+
+topicSelect.addEventListener("change",()=>{
+const url=new URL(window.location.href);
+url.searchParams.set("topic",topicSelect.value);
+history.replaceState(null,"",url);
+loadTopic();
+});
+
+form.addEventListener("submit",async function(e){
+e.preventDefault();
+if(submitted)return;
+
+const topic=topicSelect.value;
+const quiz=quizData[topic];
+const total=quiz.questions.length;
+const selectedAnswers={};
+let score=0;
+let unanswered=0;
+
+quiz.questions.forEach((q,i)=>{
+const selected=form.querySelector('input[name="q'+i+'"]:checked');
+if(!selected)unanswered++;
+});
+
+if(unanswered){
+alert("Please answer all "+total+" questions before submitting.");
+return;
+}
+
+submitted=true;
+
+quiz.questions.forEach((q,i)=>{
+const selected=form.querySelector('input[name="q'+i+'"]:checked');
+const chosen=Number(selected.value);
+const correct=chosen===q[2];
+
+selectedAnswers["q"+(i+1)]=chosen;
+if(correct)score++;
+
+const explanation=document.getElementById("explanation"+i);
+explanation.style.display="block";
+explanation.innerHTML=
+(correct?'<span class="correct">Correct!</span> ':'<span class="incorrect">Incorrect.</span> ')+
+"Correct answer: "+q[1][q[2]]+
+"<br><strong>Explanation:</strong> "+q[3];
+});
+
+const percentage=Math.round(score/total*100);
+const attemptDate=new Date();
+
+const attempt={
+module:quiz.name,
+topic:topic,
+category:"reasoning",
+score:score,
+total:total,
+percentage:percentage,
+answers:selectedAnswers,
+date:attemptDate.toLocaleString(),
+timestamp:attemptDate.toISOString()
+};
+
+document.getElementById("scoreDisplay").textContent=score+" / "+total;
+document.getElementById("percentageDisplay").textContent="Your Score: "+percentage+"%";
+document.getElementById("answerSummary").textContent=
+"Correct answers: "+score+" | Incorrect answers: "+(total-score);
+
+result.style.display="block";
+result.scrollIntoView({behavior:"smooth"});
+
+localStorage.setItem("reasoningScore",percentage);
+
+let history=[];
+try{
+history=JSON.parse(localStorage.getItem("quizHistory")||"[]");
+if(!Array.isArray(history))history=[];
+}catch(error){history=[];}
+
+history.unshift(attempt);
+localStorage.setItem("quizHistory",JSON.stringify(history));
+
+const review=document.getElementById("reviewContainer");
+review.innerHTML="<h3>Answer Review</h3>";
+
+quiz.questions.forEach((q,i)=>{
+const item=document.createElement("p");
+item.textContent=(i+1)+". "+q[0]+" — Correct answer: "+q[1][q[2]];
+review.appendChild(item);
+});
+
+submitButton.disabled=true;
+submitButton.textContent="Quiz Submitted";
+
+const saveStatus=document.getElementById("saveStatus");
+saveStatus.textContent="Saving your result to MongoDB...";
+saveStatus.style.color="#2878a5";
+
+try{
+if(!window.PortalAPI){
+throw new Error("API file is not loaded. Check api.js.");
+}
+
+if(!window.PortalAPI.getToken()){
+throw new Error("Please log in before saving your result.");
+}
+
+const recordId=
+"reasoning-"+topic+"-"+Date.now()+"-"+
+Math.random().toString(36).substring(2,8);
+
+await window.PortalAPI.save("reasoning",recordId,attempt);
+
+saveStatus.textContent="Your "+quiz.name+" result was saved successfully to MongoDB.";
+saveStatus.style.color="#16834a";
+
+}catch(error){
+console.error("Reasoning MongoDB Save Error:",error);
+saveStatus.textContent="MongoDB save failed: "+error.message;
+saveStatus.style.color="#b91c1c";
+}
+});
+
+const params=new URLSearchParams(window.location.search);
+const requestedTopic=params.get("topic");
+if(requestedTopic&&quizData[requestedTopic]){
+topicSelect.value=requestedTopic;
+}
+loadTopic();
 </script>
 
 </body>

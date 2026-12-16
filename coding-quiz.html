@@ -1,298 +1,933 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coding Quiz</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Practice | Placement Preparation Portal</title>
 
-    <script src="./api.js"></script>
+<script src="./api.js"></script>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+:root {
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --green:#16a34a;
+    --red:#dc2626;
+}
 
-        body {
-            margin: 0;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-        header {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
 
-        .container {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 20px;
-        }
+header {
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
 
-        .question {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px #00000010;
-        }
+header h1 {
+    font-size:21px;
+    color:var(--primary);
+}
 
-        .question h3 {
-            color: #2563eb;
-        }
+header a {
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:600;
+}
 
-        label {
-            display: block;
-            margin: 12px 0;
-            cursor: pointer;
-        }
+.container {
+    max-width:1050px;
+    margin:35px auto;
+    padding:0 18px;
+}
 
-        button {
-            background: #2563eb;
-            color: white;
-            padding: 13px 25px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-        }
+.hero {
+    text-align:center;
+    margin-bottom:30px;
+}
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+.hero h2 {
+    font-size:32px;
+    margin-bottom:10px;
+}
 
-        #result {
-            display: none;
-            background: #dcfce7;
-            padding: 25px;
-            margin-top: 25px;
-            border-radius: 12px;
-            text-align: center;
-        }
+.hero p {
+    color:var(--muted);
+    line-height:1.6;
+}
 
-        #result a {
-            color: #1d4ed8;
-            font-weight: bold;
-        }
-    </style>
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:22px;
+    box-shadow:0 8px 30px rgba(15,23,42,.045);
+}
+
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+    margin-top:22px;
+}
+
+.category {
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    cursor:pointer;
+    transition:.2s;
+    background:#fff;
+}
+
+.category:hover,.category.active {
+    border-color:var(--primary);
+    background:#eff6ff;
+    transform:translateY(-2px);
+}
+
+.category h3 {
+    margin-bottom:9px;
+    font-size:17px;
+}
+
+.category p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+}
+
+.category .count {
+    display:inline-block;
+    margin-top:13px;
+    font-size:12px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+button {
+    border:none;
+    cursor:pointer;
+    border-radius:9px;
+    padding:12px 20px;
+    font-size:14px;
+    font-weight:700;
+    transition:.2s;
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.primary-btn {
+    background:var(--primary);
+    color:#fff;
+}
+
+.primary-btn:hover {
+    background:var(--primary-dark);
+}
+
+.secondary-btn {
+    background:#eaf0f8;
+    color:#334155;
+}
+
+.hidden {
+    display:none !important;
+}
+
+.quiz-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.badge {
+    background:#eff6ff;
+    color:var(--primary);
+    padding:8px 12px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.progress-track {
+    height:9px;
+    background:#e8edf5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:18px 0 25px;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--primary);
+    transition:.3s;
+}
+
+.question-number {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.question-text {
+    font-size:21px;
+    line-height:1.5;
+    margin-bottom:22px;
+}
+
+.options {
+    display:grid;
+    gap:12px;
+}
+
+.option {
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover {
+    border-color:var(--primary);
+    background:#f8fbff;
+}
+
+.option.selected {
+    border-color:var(--primary);
+    background:#eff6ff;
+}
+
+.option.correct {
+    border-color:var(--green);
+    background:#f0fdf4;
+}
+
+.option.wrong {
+    border-color:var(--red);
+    background:#fef2f2;
+}
+
+.option input {
+    accent-color:var(--primary);
+}
+
+.navigation {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.feedback {
+    margin-top:18px;
+    padding:15px;
+    border-radius:10px;
+    line-height:1.6;
+    background:#f1f5f9;
+}
+
+.feedback.good {
+    background:#f0fdf4;
+    color:#166534;
+}
+
+.feedback.bad {
+    background:#fef2f2;
+    color:#991b1b;
+}
+
+.result-header {
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.score-circle {
+    width:145px;
+    height:145px;
+    border-radius:50%;
+    border:9px solid #dbeafe;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    margin:20px auto;
+}
+
+.score-circle strong {
+    font-size:35px;
+    color:var(--primary);
+}
+
+.score-circle span {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.result-stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;
+    margin:25px 0;
+}
+
+.stat {
+    background:#f8fafc;
+    padding:18px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stat strong {
+    display:block;
+    font-size:23px;
+    margin-bottom:5px;
+}
+
+.stat span {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.review-item {
+    padding:18px 0;
+    border-bottom:1px solid var(--border);
+    line-height:1.6;
+}
+
+.review-item:last-child {
+    border-bottom:none;
+}
+
+.review-item p {
+    margin:8px 0;
+}
+
+.correct-text {
+    color:var(--green);
+    font-weight:bold;
+}
+
+.wrong-text {
+    color:var(--red);
+    font-weight:bold;
+}
+
+#saveStatus {
+    margin-top:15px;
+    font-size:13px;
+    text-align:center;
+    line-height:1.5;
+}
+
+.footer-actions {
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+@media(max-width:600px) {
+    .hero h2 {font-size:25px;}
+    .card {padding:20px;}
+    .question-text {font-size:18px;}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>💻 Coding Practice Quiz</h1>
-    <p>Test your programming knowledge</p>
+    <h1>💻 Coding Practice</h1>
+    <a href="coding.html">← Back to Coding Practice</a>
 </header>
 
-<div class="container">
+<main class="container">
 
-    <form id="quizForm">
+    <section class="hero">
+        <h2>Improve Your Coding Skills</h2>
+        <p>Practice topic-wise questions, understand explanations and track your progress.</p>
+    </section>
 
-        <div class="question">
-            <h3>1. Which language is used for web development?</h3>
-            <label><input type="radio" name="c1" value="a"> C</label>
-            <label><input type="radio" name="c1" value="b"> JavaScript</label>
-            <label><input type="radio" name="c1" value="c"> Assembly</label>
-            <label><input type="radio" name="c1" value="d"> COBOL</label>
+    <section id="setup" class="card">
+        <h2>Select Your Practice Topic</h2>
+        <p style="color:#64748b;margin-top:8px;">
+            Each topic contains 15 multiple-choice questions.
+        </p>
+
+        <div class="category-grid" id="categoryGrid"></div>
+
+        <div style="text-align:center;margin-top:25px;">
+            <button class="primary-btn" id="startBtn" disabled>
+                Start Practice →
+            </button>
+        </div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+
+        <div class="quiz-top">
+            <span class="badge" id="topicBadge"></span>
+            <span class="badge" id="questionCounter"></span>
         </div>
 
-        <div class="question">
-            <h3>2. Which symbol is used to end a statement in Java?</h3>
-            <label><input type="radio" name="c2" value="a"> :</label>
-            <label><input type="radio" name="c2" value="b"> ,</label>
-            <label><input type="radio" name="c2" value="c"> ;</label>
-            <label><input type="radio" name="c2" value="d"> .</label>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <div class="question">
-            <h3>3. Which keyword is used to create a class in Java?</h3>
-            <label><input type="radio" name="c3" value="a"> function</label>
-            <label><input type="radio" name="c3" value="b"> class</label>
-            <label><input type="radio" name="c3" value="c"> define</label>
-            <label><input type="radio" name="c3" value="d"> object</label>
+        <p class="question-number" id="questionNumber"></p>
+        <h2 class="question-text" id="questionText"></h2>
+
+        <div class="options" id="options"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div class="navigation">
+            <button class="secondary-btn" id="previousBtn">← Previous</button>
+            <button class="primary-btn" id="nextBtn">Next →</button>
         </div>
 
-        <div class="question">
-            <h3>4. Which data type stores whole numbers in Java?</h3>
-            <label><input type="radio" name="c4" value="a"> String</label>
-            <label><input type="radio" name="c4" value="b"> Boolean</label>
-            <label><input type="radio" name="c4" value="c"> int</label>
-            <label><input type="radio" name="c4" value="d"> char</label>
+    </section>
+
+    <section id="result" class="card hidden">
+
+        <div class="result-header">
+            <h2>Practice Completed!</h2>
+            <p style="color:#64748b;margin-top:8px;" id="resultTopic"></p>
+
+            <div class="score-circle">
+                <strong id="percentage">0%</strong>
+                <span>Your Score</span>
+            </div>
+
+            <h3 id="resultMessage"></h3>
         </div>
 
-        <div class="question">
-            <h3>5. What is the output of 10 + 20 in Java?</h3>
-            <label><input type="radio" name="c5" value="a"> 1020</label>
-            <label><input type="radio" name="c5" value="b"> 10</label>
-            <label><input type="radio" name="c5" value="c"> 200</label>
-            <label><input type="radio" name="c5" value="d"> 30</label>
+        <div class="result-stats">
+            <div class="stat">
+                <strong id="correctCount">0</strong>
+                <span>Correct Answers</span>
+            </div>
+            <div class="stat">
+                <strong id="wrongCount">0</strong>
+                <span>Wrong Answers</span>
+            </div>
+            <div class="stat">
+                <strong id="totalCount">15</strong>
+                <span>Total Questions</span>
+            </div>
         </div>
 
-        <button type="submit" id="submitButton">
-            Submit Quiz
-        </button>
+        <div id="saveStatus">Saving your result...</div>
 
-    </form>
+        <h3 style="margin-top:30px;">Answer Review</h3>
+        <div id="reviewList" style="margin-top:15px;"></div>
 
-    <div id="result"></div>
+        <div class="footer-actions">
+            <button class="primary-btn" id="retryBtn">Practice Again</button>
+            <button class="secondary-btn" onclick="location.href='coding.html'">
+                Coding Topics
+            </button>
+            <button class="secondary-btn" onclick="location.href='quiz-history.html'">
+                Quiz History
+            </button>
+            <button class="secondary-btn" onclick="location.href='performance.html'">
+                Performance
+            </button>
+        </div>
 
-</div>
+    </section>
+
+</main>
 
 <script>
-"use strict";
+const questionBank = {
 
-const quizForm = document.getElementById("quizForm");
-const result = document.getElementById("result");
-const submitButton = document.getElementById("submitButton");
+"basic-programs": {
+    name:"Basic Programs",
+    icon:"💻",
+    description:"Variables, operators, conditions and basic programming concepts.",
+    questions:[
 
-// Original coding quiz answer key preserved.
-const answers = {
-    c1: "b",
-    c2: "c",
-    c3: "b",
-    c4: "c",
-    c5: "d"
+["Which symbol is commonly used for assignment in programming?",["==","=","!=","<="],1,"The = operator assigns a value to a variable."],
+["Which data type stores whole numbers in Java?",["String","boolean","int","char"],2,"The int data type stores integer values."],
+["What is the output of 5 + 3 * 2?",["16","13","11","10"],2,"Multiplication happens before addition. 5 + 6 = 11."],
+["Which Java statement displays output?",["Scanner","System.out.println()","import","return"],1,"System.out.println() displays output and moves to a new line."],
+["Which operator checks equality in Java?",["=","==","!=","&&"],1,"The == operator compares two values for equality."],
+["What is the result of 10 % 3?",["0","1","2","3"],1,"The modulo operator returns the remainder. 10 divided by 3 leaves 1."],
+["Which data type stores true or false?",["int","float","boolean","String"],2,"Boolean stores either true or false."],
+["What is the first index of an array in Java?",["1","-1","0","Depends on size"],2,"Java arrays use zero-based indexing."],
+["Which keyword is used to make a decision in Java?",["if","class","import","package"],0,"The if statement executes code when a condition is true."],
+["What does ++ do to a variable?",["Decreases by 1","Increases by 1","Multiplies by 2","Sets to zero"],1,"The increment operator increases a variable by one."],
+["Which is a valid Java variable name?",["2number","my-number","myNumber","class"],2,"myNumber is valid. Identifiers cannot start with digits or use reserved keywords."],
+["What is the output of 8 > 5?",["false","true","8","5"],1,"8 is greater than 5, so the result is true."],
+["Which keyword exits a method and optionally sends a value back?",["break","continue","return","static"],2,"return ends method execution and can return a value."],
+["Which operator represents logical AND in Java?",["||","&&","!","%"],1,"The && operator returns true when both conditions are true."],
+["What is the output of 4 * 3 + 2?",["20","14","18","24"],1,"Multiplication happens first: 12 + 2 = 14."]
+
+]},
+
+"loops-patterns": {
+    name:"Loops and Patterns",
+    icon:"🔁",
+    description:"For loops, while loops, nested loops and number patterns.",
+    questions:[
+
+["Which loop is generally used when the number of iterations is known?",["for","while","do-while","switch"],0,"A for loop is commonly used when the iteration count is known."],
+["How many times does this loop run: for(int i=0;i<5;i++)?",["4","5","6","Infinite"],1,"The values are 0, 1, 2, 3 and 4: five iterations."],
+["Which loop executes its body at least once?",["for","while","do-while","foreach"],2,"A do-while loop checks its condition after executing the body."],
+["What does break do inside a loop?",["Skips one iteration","Terminates the loop","Restarts the loop","Pauses the loop"],1,"break immediately exits the nearest loop."],
+["What does continue do?",["Ends the program","Exits the loop","Skips the current iteration","Repeats the previous iteration"],2,"continue skips the remaining statements in the current iteration."],
+["What is the output of: for(int i=1;i<=3;i++) System.out.print(i);",["123","012","1234","321"],0,"The loop prints 1, then 2, then 3."],
+["How many times does while(false) execute?",["Once","Twice","Zero","Infinite"],2,"The condition is false before the first iteration."],
+["Which structure is used to print a triangle pattern?",["Only if","Nested loops","Only switch","Only methods"],1,"Nested loops are commonly used for rows and columns in patterns."],
+["What is the output of: for(int i=1;i<=3;i++) System.out.print(i*2);",["123","246","369","222"],1,"The loop prints 2, 4 and 6."],
+["How many rows are printed by for(int i=1;i<=5;i++)?",["4","5","6","Infinite"],1,"The loop runs for i values 1 through 5."],
+["Which loop checks its condition before executing the body?",["while","do-while only","Both while and for","Neither"],2,"Both while and for loops check their conditions before each iteration."],
+["What is the output of: for(int i=5;i>2;i--) System.out.print(i);",["543","432","5432","234"],0,"The loop prints 5, 4 and 3."],
+["Which loop is best suited to repeatedly process input until a condition changes?",["while","switch","if","class"],0,"A while loop repeats as long as its condition remains true."],
+["What is the output of: for(int i=1;i<=3;i++){for(int j=1;j<=2;j++) System.out.print('*');}",["***","******","*****","**"],1,"The inner loop prints two stars for each of the three outer iterations."],
+["What happens if a loop condition never becomes false and there is no exit?",["Syntax error always","Infinite loop","Loop runs once","Compiler stops it"],1,"A loop can continue indefinitely if its condition never becomes false."]
+
+]},
+
+"arrays": {
+    name:"Arrays",
+    icon:"📊",
+    description:"Array declaration, indexing, searching, sorting and operations.",
+    questions:[
+
+["What is an array?",["A collection of elements","A loop","A condition","A method"],0,"An array stores multiple values of the same type in indexed positions."],
+["What is the index of the first element in a Java array?",["1","0","-1","2"],1,"Java array indexing starts from zero."],
+["How do you find the length of an array named a in Java?",["a.length()","a.size","a.length","length(a)"],2,"Java arrays use the length property, not a method."],
+["What is the last valid index of an array of size 5?",["5","4","3","6"],1,"The valid indices are 0 through 4."],
+["Which is a valid integer array declaration in Java?",["int a[];","array int a;","integer a;","a int[];"],0,"int a[]; is a valid Java array declaration."],
+["What is the output of int[] a={2,4,6}; System.out.println(a[1]);",["2","4","6","1"],1,"Index 1 refers to the second element, which is 4."],
+["Which algorithm checks elements one by one?",["Binary search","Linear search","Merge sort","Quick sort"],1,"Linear search checks elements sequentially."],
+["Binary search requires the array to be:",["Unsorted","Sorted","Empty","Reversed only"],1,"Binary search works on sorted data."],
+["What is the time complexity of accessing an array element by index?",["O(n)","O(log n)","O(1)","O(n²)"],2,"Direct array indexing takes constant time, O(1)."],
+["Which algorithm repeatedly compares adjacent elements?",["Bubble sort","Binary search","Linear search","DFS"],0,"Bubble sort compares adjacent elements and swaps them when needed."],
+["What is the sum of elements {2,3,4}?",["7","8","9","10"],2,"2 + 3 + 4 = 9."],
+["What happens when you access an invalid Java array index?",["Returns zero","Returns null","ArrayIndexOutOfBoundsException","Always compiles with warning"],2,"Accessing an index outside the valid range causes an ArrayIndexOutOfBoundsException."],
+["How many elements can int[] a = new int[6] store?",["5","6","7","Depends on values"],1,"The declared array size is six."],
+["Which sorting algorithm repeatedly selects the smallest remaining element?",["Bubble sort","Selection sort","Linear search","Binary search"],1,"Selection sort selects the smallest remaining element in each pass."],
+["What is the time complexity of linear search in the worst case?",["O(1)","O(log n)","O(n)","O(n²)"],2,"In the worst case, linear search checks all n elements."]
+
+]},
+
+"strings": {
+    name:"Strings",
+    icon:"🔤",
+    description:"String methods, comparison, character handling and manipulation.",
+    questions:[
+
+["What is a String in Java?",["A loop","A sequence of characters","An integer","A boolean"],1,"A String represents a sequence of characters."],
+["Which method returns the length of a Java String?",["size()","length()","count()","getSize()"],1,"The length() method returns the number of characters."],
+["Which method converts a string to uppercase?",["toUpperCase()","upper()","uppercase()","toCapital()"],0,"toUpperCase() returns a string with uppercase characters."],
+["Which method compares the contents of two Java strings?",["==","equals()","compare","same()"],1,"equals() compares the contents of two strings."],
+["What is the output of \"Hello\".charAt(1)?",["H","e","l","o"],1,"String indexing starts at zero, so index 1 is 'e'."],
+["Which method extracts part of a string?",["substring()","extract()","part()","sliceText()"],0,"substring() returns a selected portion of a string."],
+["What does trim() do in Java?",["Removes all letters","Removes leading and trailing whitespace","Converts to lowercase","Reverses a string"],1,"trim() removes whitespace from the beginning and end."],
+["Which operator joins two strings in Java?",["*","+","%","/"],1,"The + operator concatenates strings."],
+["What is the output of \"Java\".toLowerCase()?",["JAVA","java","Java","jAVA"],1,"toLowerCase() converts letters to lowercase."],
+["Which method checks whether a string contains a sequence?",["contains()","includesText()","has()","findAll()"],0,"contains() checks whether a specified character sequence exists."],
+["What does \"program\".length() return?",["6","7","8","9"],1,"The word program contains seven characters."],
+["Which method checks whether a string starts with given text?",["startsWith()","begin()","first()","startText()"],0,"startsWith() checks the beginning of a string."],
+["What is the result of \"cat\".equals(\"Cat\")?",["true","false","Cat","Error"],1,"equals() is case-sensitive, so these strings are different."],
+["Which method replaces characters or sequences in a string?",["change()","replace()","modify()","swap()"],1,"replace() returns a string with matching characters or sequences replaced."],
+["Why are Java Strings called immutable?",["They cannot be created","Their contents cannot be changed after creation","They contain numbers only","They are always empty"],1,"String operations create new strings rather than changing the original object."]
+
+]},
+
+"functions-recursion": {
+    name:"Functions and Recursion",
+    icon:"⚙️",
+    description:"Methods, parameters, return values, recursion and scope.",
+    questions:[
+
+["What is a method in Java?",["A reusable block of code","An array","A data type","A package"],0,"A method groups instructions that can be called when needed."],
+["Which keyword sends a value back from a method?",["break","return","continue","static"],1,"return sends a result back to the calling code."],
+["What is a parameter?",["A value received by a method","A loop","A class name","A compiler"],0,"A parameter is a variable declared in a method definition."],
+["What is a recursive function?",["A function that calls itself","A function without a name","A function that never returns","A function with no parameters"],0,"Recursion happens when a method calls itself."],
+["What is a base case in recursion?",["The stopping condition","The first import","The class name","The return type"],0,"The base case stops recursion and prevents endless calls."],
+["Which method is the usual entry point of a Java application?",["start()","run()","main()","init()"],2,"The main method is the standard Java application entry point."],
+["What does method overloading mean?",["Same method name with different parameter lists","Deleting a method","Calling a method once","Changing a variable"],0,"Overloading allows multiple methods with the same name but different parameters."],
+["Can a Java method return an int value?",["Yes","No","Only in interfaces","Only in loops"],0,"A method can declare int as its return type."],
+["Which keyword is used to define a class-level method that can be called without an object?",["private","static","final","void"],1,"A static method belongs to the class rather than an individual object."],
+["What is the output of a method that returns 5 + 3?",["5","3","8","53"],2,"The expression 5 + 3 evaluates to 8."],
+["What happens if recursion has no suitable stopping condition?",["It always returns zero","It may cause StackOverflowError","It runs exactly twice","It becomes a loop automatically"],1,"Uncontrolled recursive calls can exhaust the call stack."],
+["What is the purpose of method parameters?",["To pass information into a method","To stop a program","To create packages","To sort arrays"],0,"Parameters allow methods to receive input values."],
+["Which keyword indicates that a method does not return a value?",["null","empty","void","static"],2,"void indicates that a method does not return a value."],
+["What is factorial of 4?",["10","12","24","16"],2,"4 factorial is 4 × 3 × 2 × 1 = 24."],
+["What is the output of this recursive definition: f(1)=1 and f(n)=n+f(n-1); f(3)?",["3","5","6","9"],2,"f(3) = 3 + f(2) = 3 + 2 + 1 = 6."]
+
+]},
+
+"data-structures": {
+    name:"Data Structures",
+    icon:"🧩",
+    description:"Stacks, queues, linked lists, trees, graphs and complexity.",
+    questions:[
+
+["Which data structure follows LIFO?",["Queue","Stack","Tree","Graph"],1,"A stack follows Last In, First Out."],
+["Which data structure follows FIFO?",["Stack","Queue","Tree","Heap"],1,"A queue follows First In, First Out."],
+["Which operation inserts an element into a stack?",["Dequeue","Push","Pop","Peek"],1,"Push inserts an element onto the top of a stack."],
+["Which operation removes an element from a queue?",["Push","Pop","Dequeue","Insert"],2,"Dequeue removes an element from the front of a queue."],
+["Which data structure consists of nodes connected by links?",["Array only","Linked list","Integer","String"],1,"A linked list contains nodes connected through references or links."],
+["Which data structure is commonly used for function call management?",["Stack","Queue","Graph","Hash table"],0,"The call stack manages active function calls."],
+["What is the root in a tree?",["The last node","The topmost node","A leaf only","An edge"],1,"The root is the topmost node of a tree."],
+["What is a leaf node in a tree?",["A node with no children","The root","A node with two parents","An edge"],0,"A leaf node has no children."],
+["Which data structure stores key-value pairs?",["Stack","Queue","Hash map","Linked list"],2,"A hash map stores data as key-value pairs."],
+["Which traversal visits the left subtree, root, then right subtree in a binary tree?",["Preorder","Inorder","Postorder","Level order"],1,"Inorder traversal follows Left, Root, Right."],
+["What is the average-case lookup time in a well-designed hash table?",["O(n²)","O(n)","O(1)","O(log n)"],2,"Hash tables provide average-case constant-time lookup."],
+["Which algorithm is commonly used to find the shortest path in a graph with non-negative edge weights?",["Bubble sort","Dijkstra's algorithm","Linear search","Selection sort"],1,"Dijkstra's algorithm finds shortest paths with non-negative edge weights."],
+["Which data structure is commonly used in Breadth-First Search?",["Stack","Queue","Heap only","Array only"],1,"BFS uses a queue to explore nodes level by level."],
+["What is the time complexity of accessing an array element by index?",["O(n)","O(1)","O(log n)","O(n²)"],1,"Array index access is constant time."],
+["Which data structure is useful for implementing undo operations?",["Stack","Queue","Graph","Tree"],0,"Undo operations commonly use a stack to reverse the most recent action first."]
+
+]}
 };
 
-quizForm.addEventListener("submit", async function(event) {
+const setup = document.getElementById("setup");
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
 
-    event.preventDefault();
+let selectedCategory = null;
+let activeCategory = null;
+let currentQuestion = 0;
+let userAnswers = [];
+let completed = false;
 
-    if (submitButton.disabled) {
+const params = new URLSearchParams(window.location.search);
+const requestedTopic = params.get("topic");
+
+function renderCategories() {
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = "";
+
+    Object.entries(questionBank).forEach(([key,category]) => {
+        const div = document.createElement("div");
+        div.className = "category";
+        div.dataset.key = key;
+
+        div.innerHTML = `
+            <h3>${category.icon} ${category.name}</h3>
+            <p>${category.description}</p>
+            <span class="count">${category.questions.length} Questions</span>
+        `;
+
+        div.addEventListener("click",() => selectCategory(key));
+        grid.appendChild(div);
+    });
+
+    if(requestedTopic && questionBank[requestedTopic]) {
+        selectCategory(requestedTopic);
+        startQuiz();
+    }
+}
+
+function selectCategory(key) {
+    selectedCategory = key;
+
+    document.querySelectorAll(".category").forEach(card => {
+        card.classList.toggle("active",card.dataset.key === key);
+    });
+
+    document.getElementById("startBtn").disabled = false;
+}
+
+function startQuiz() {
+    if(!selectedCategory) return;
+
+    activeCategory = questionBank[selectedCategory];
+    currentQuestion = 0;
+    userAnswers = new Array(activeCategory.questions.length).fill(null);
+    completed = false;
+
+    setup.classList.add("hidden");
+    result.classList.add("hidden");
+    quiz.classList.remove("hidden");
+
+    document.getElementById("topicBadge").textContent = activeCategory.name;
+
+    renderQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQuestion() {
+    const question = activeCategory.questions[currentQuestion];
+
+    document.getElementById("questionCounter").textContent =
+        `Question ${currentQuestion + 1} of ${activeCategory.questions.length}`;
+
+    document.getElementById("questionNumber").textContent =
+        `QUESTION ${currentQuestion + 1}`;
+
+    document.getElementById("questionText").textContent = question[0];
+
+    document.getElementById("progressFill").style.width =
+        `${((currentQuestion + 1) / activeCategory.questions.length) * 100}%`;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    question[1].forEach((option,index) => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        if(userAnswers[currentQuestion] === index) {
+            label.classList.add("selected");
+        }
+
+        label.innerHTML = `
+            <input type="radio" name="answer" value="${index}"
+                ${userAnswers[currentQuestion] === index ? "checked" : ""}>
+            <span>${String.fromCharCode(65 + index)}. ${option}</span>
+        `;
+
+        label.addEventListener("click",() => {
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+        });
+
+        options.appendChild(label);
+    });
+
+    document.getElementById("feedback").classList.add("hidden");
+
+    document.getElementById("previousBtn").disabled =
+        currentQuestion === 0;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.textContent =
+        currentQuestion === activeCategory.questions.length - 1
+            ? "Submit Quiz ✓"
+            : "Next →";
+}
+
+function nextQuestion() {
+    if(userAnswers[currentQuestion] === null) {
+        alert("Please select an answer before continuing.");
         return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Saving Result...";
-
-    let score = 0;
-    const selectedAnswers = {};
-
-    for (let question in answers) {
-
-        const selected = document.querySelector(
-            'input[name="' + question + '"]:checked'
-        );
-
-        selectedAnswers[question] = selected
-            ? selected.value
-            : null;
-
-        if (selected && selected.value === answers[question]) {
-            score++;
-        }
+    if(currentQuestion === activeCategory.questions.length - 1) {
+        finishQuiz();
+        return;
     }
 
-    const total = 5;
-    const percentage = Math.round((score / total) * 100);
-    const attemptDate = new Date();
+    currentQuestion++;
+    renderQuestion();
+}
+
+function previousQuestion() {
+    if(currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+    }
+}
+
+function finishQuiz() {
+    if(userAnswers[currentQuestion] === null) {
+        alert("Please select an answer before submitting.");
+        return;
+    }
+
+    completed = true;
+
+    const questions = activeCategory.questions;
+    let correct = 0;
+
+    questions.forEach((question,index) => {
+        if(userAnswers[index] === question[2]) {
+            correct++;
+        }
+    });
+
+    const total = questions.length;
+    const wrong = total - correct;
+    const percentage = Math.round((correct / total) * 100);
+
+    quiz.classList.add("hidden");
+    result.classList.remove("hidden");
+
+    document.getElementById("resultTopic").textContent =
+        activeCategory.name;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("correctCount").textContent = correct;
+    document.getElementById("wrongCount").textContent = wrong;
+    document.getElementById("totalCount").textContent = total;
+
+    let message = "Keep practising. You can improve!";
+
+    if(percentage >= 80) {
+        message = "Excellent work! Outstanding performance!";
+    } else if(percentage >= 60) {
+        message = "Good job! Keep improving!";
+    } else if(percentage >= 40) {
+        message = "Good effort! Revise and try again.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    renderReview();
+    saveResult(correct,total,percentage);
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderReview() {
+    const review = document.getElementById("reviewList");
+    review.innerHTML = "";
+
+    activeCategory.questions.forEach((question,index) => {
+        const selected = userAnswers[index];
+        const answer = question[2];
+        const isCorrect = selected === answer;
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+
+        const title = document.createElement("strong");
+        title.textContent = `${index + 1}. ${question[0]}`;
+
+        const yourAnswer = document.createElement("p");
+        yourAnswer.textContent = "Your answer: " +
+            (selected === null ? "Not answered" : question[1][selected]);
+
+        yourAnswer.className = isCorrect ? "correct-text" : "wrong-text";
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.textContent = "Correct answer: " + question[1][answer];
+        correctAnswer.className = "correct-text";
+
+        const explanation = document.createElement("p");
+        explanation.textContent = "Explanation: " + question[3];
+
+        div.append(title,yourAnswer,correctAnswer,explanation);
+        review.appendChild(div);
+    });
+}
+
+async function saveResult(correct,total,percentage) {
+    const saveStatus = document.getElementById("saveStatus");
 
     const attempt = {
-        module: "Coding",
-        category: "coding",
-        score: score,
-        total: total,
-        percentage: percentage,
-        answers: selectedAnswers,
-        date: attemptDate.toLocaleString(),
-        timestamp: attemptDate.toISOString()
+        module:"Coding",
+        topic:activeCategory.name,
+        category:"coding",
+        score:correct,
+        total:total,
+        percentage:percentage,
+        answers:activeCategory.questions.map((question,index) => ({
+            question:question[0],
+            selectedAnswer:userAnswers[index] === null
+                ? "Not answered"
+                : question[1][userAnswers[index]],
+            correctAnswer:question[1][question[2]],
+            isCorrect:userAnswers[index] === question[2]
+        })),
+        date:new Date().toISOString(),
+        timestamp:Date.now()
     };
 
-    // Preserve existing localStorage score.
-    localStorage.setItem("codingScore", percentage);
-
-    // Preserve existing quiz history.
-    let history = [];
-
+    // Maintain compatibility with existing browser history.
     try {
+        localStorage.setItem("codingScore",String(correct));
 
-        history = JSON.parse(
+        const history = JSON.parse(
             localStorage.getItem("quizHistory") || "[]"
         );
 
-        if (!Array.isArray(history)) {
-            history = [];
-        }
+        history.push({
+            ...attempt,
+            _source:"localStorage"
+        });
 
-    } catch (error) {
-        history = [];
+        localStorage.setItem("quizHistory",JSON.stringify(history));
+    } catch(error) {
+        console.warn("Browser history could not be saved:",error);
     }
 
-    history.unshift(attempt);
+    const recordId =
+        "coding-" + selectedCategory + "-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2,8);
 
-    localStorage.setItem(
-        "quizHistory",
-        JSON.stringify(history)
-    );
+    saveStatus.textContent = "Saving your result to MongoDB...";
 
-    // Display quiz result.
-    result.style.display = "block";
-
-    result.innerHTML = `
-        <h2>🎉 Quiz Completed!</h2>
-        <h1>${score} / ${total}</h1>
-        <h2>Your Score: ${percentage}%</h2>
-
-        <p>Your result has been saved in this browser.</p>
-
-        <p id="saveStatus">Saving your result to MongoDB...</p>
-
-        <br>
-
-        <a href="quiz-history.html">📚 View Quiz History</a>
-
-        <br><br>
-
-        <a href="performance.html">📊 View Performance</a>
-    `;
-
-    const statusElement = document.getElementById("saveStatus");
-
-    // Save result to authenticated student's MongoDB account.
     try {
-
-        if (!window.PortalAPI) {
-            throw new Error("Portal API is not loaded.");
+        if(!window.PortalAPI ||
+           typeof window.PortalAPI.save !== "function") {
+            throw new Error("Portal API is unavailable.");
         }
 
-        const recordId =
-            "coding-" +
-            Date.now() +
-            "-" +
-            Math.random().toString(36).slice(2, 8);
+        await window.PortalAPI.save("coding",recordId,attempt);
 
-        await window.PortalAPI.save(
-            "coding",
-            recordId,
-            attempt
-        );
+        saveStatus.textContent =
+            "✓ Your result was successfully saved to MongoDB.";
 
-        statusElement.textContent =
-            "✓ Coding result saved successfully to MongoDB.";
+        saveStatus.style.color = "#16834a";
 
-        statusElement.style.color = "#166534";
+    } catch(error) {
+        console.error("MongoDB save failed:",error);
 
-    } catch (error) {
+        saveStatus.textContent =
+            "⚠ Browser history saved, but MongoDB saving failed. " +
+            "Please log in and check your connection.";
 
-        console.error("Coding MongoDB save error:", error);
-
-        statusElement.textContent =
-            "⚠ Browser save successful, but MongoDB save failed: " +
-            error.message;
-
-        statusElement.style.color = "#b91c1c";
-
-    } finally {
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Quiz";
-
+        saveStatus.style.color = "#dc2626";
     }
+}
 
+document.getElementById("startBtn").addEventListener("click",startQuiz);
+
+document.getElementById("nextBtn").addEventListener("click",nextQuestion);
+
+document.getElementById("previousBtn").addEventListener("click",previousQuestion);
+
+document.getElementById("retryBtn").addEventListener("click",() => {
+    startQuiz();
 });
+
+renderCategories();
 </script>
 
 </body>

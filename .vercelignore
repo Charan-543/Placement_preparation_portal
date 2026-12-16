@@ -1,0 +1,18 @@
+﻿.env
+.env.*
+**/.env
+**/.env.*
+node_modules/
+**/node_modules/
+*.log
+dist/
+build/
+.vercel/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*-backup*
+*-before-*
+*.zip
+witch -c deployment

@@ -859,7 +859,7 @@ footer .copyright {
             </p>
 
             <div class="hero-buttons">
-                <a href="register.html" class="btn btn-primary">
+                <a href="login.html" class="btn btn-primary" onclick="if(!window.PortalAPI||!PortalAPI.getToken()){location.href='login.html';return false;}PortalAPI.request('/me').then(r=>location.href=r&&r.success&&r.student?'dashboard.html':'login.html').catch(()=>location.href='login.html');return false;">
                     Start Preparing →
                 </a>
 
